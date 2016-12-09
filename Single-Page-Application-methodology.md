@@ -40,7 +40,7 @@ CONTROLLER
 		$rootScope.clientConfig = config;
 	};
 
-}]);
+    }]);
 
 SERVICE
 
@@ -109,4 +109,4 @@ SERVICE
 		setClientInfo: setClientInfo,
 		getClientInfo: getClientInfo
 	};
-}]);
+    }]);
