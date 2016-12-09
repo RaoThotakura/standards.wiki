@@ -1,4 +1,3 @@
-# Asynchronous Connect API
 
 This API standardizes an AJAX call while separating each task into its javascript form before constructing the URL endpoint and then making a backend call.
 
