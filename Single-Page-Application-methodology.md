@@ -206,7 +206,7 @@ UI ROUTER
 					}]
 				}
 		})
-             .state('expandproject_1_0': {
+               .state('expandproject_1_0': {
 			parent:'expandclient_1_0',
 			url:'/expandproject/:ClientID/:ClientName',				 
                         templateUrl:'expandproject_view_1_0.html',
