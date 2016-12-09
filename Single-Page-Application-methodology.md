@@ -1,4 +1,4 @@
-``# Sample MVC Application
+# MVC Application Structure
 
 This note clarifies the standard way of utilizing the client level model, view and controller in terms of what tasks are meant across each layer.
 
@@ -113,7 +113,7 @@ SERVICE
 
 VIEW
 
-<section class="clients" ng-if="ctrl.vm.expanded">
+    <section class="clients" ng-if="ctrl.vm.expanded">
 		<header>
 			<h3><strong>Clients for user:</strong></h3>
 			<span class="addnew"><a href="" target="R" title="Add Client">Add Client</a></span>
