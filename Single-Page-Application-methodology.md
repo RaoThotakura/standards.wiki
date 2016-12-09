@@ -1,4 +1,4 @@
-# Sample MVC Application
+``# Sample MVC Application
 
 This note clarifies the standard way of utilizing the client level model, view and controller in terms of what tasks are meant across each layer.
 
