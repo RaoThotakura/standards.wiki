@@ -121,7 +121,9 @@ VIEW
 		<uib-accordion close-others="true">
 			<div ng-repeat="client in ctrl.vm.clients">
 				<span class="buttonrow left">
-					<a href="" ng-click="ctrl.setupclient({ClientID: client.clientid,ClientName:client.clientname,SetDef: true})" target="_self" title="Set {{client.clientid}} - {{client.clientname}} as default.client">
+					<a href="" ng-click="ctrl.setupclient({ClientID:  
+       client.clientid,ClientName:client.clientname,SetDef: true})" target="_self" title="Set {{client.clientid}} -  
+        {{client.clientname}} as default.client">
 						<span class="glyphicon glyphicon-flag"></span>
 					</a>
 				</span>
@@ -129,15 +131,19 @@ VIEW
 					<uib-accordion-group>
 						<uib-accordion-heading>
 							<p class="actions">
-								<a ui-sref="addproject_1_0({ClientID: client.clientid,ClientName:client.clientname}) target="_self" title="Add project to client {{client.clientid}} - {{client.clientname}}">
+								<a ui-sref="addproject_1_0({ClientID: 
+      client.clientid,ClientName:client.clientname}) target="_self" title="Add project to client {{client.clientid}} - 
+      {{client.clientname}}">
 									<span class="glyphicon glyphicon-plus"></span>
 								</a>
 								<span class="spacer"></span>
-								<a ui-sref="expandproject_1_0({ClientID: client.clientid,ClientName:client.clientname}) target="_self" title="Expand to project">
+								<a ui-sref="expandproject_1_0({ClientID: 
+      client.clientid,ClientName:client.clientname}) target="_self" title="Expand to project">
 									<span class="glyphicon glyphicon-expand"></span>
 								</a>
 								<span class="client">
-									<strong> {{client.clientid}} - {{client.clientname}}</strong>
+									<strong> {{client.clientid}} - 
+      {{client.clientname}}</strong>
 								</span>
 							</p>
 						</uib-accordion-heading>
