@@ -1,0 +1,100 @@
+# Sample MVC Application
+
+This note clarifies the standard way of utilizing the client level model, view and controller in terms of what tasks are meant across each layer.
+
+For a best use case scenario, a task is broken down into a data model which holds dynamic data that is exactly needed for a particular view module and nothing more than that. The data model associates the exact business view with its business data. This involves consuming a large data packet coming from a back end producer and then condensing it into a form that is sufficient for a view. This is done by mapping using filter or any other processing logic within the data model. The controller marries the data model data with the view model and exposes the view model properties onto the view. So that means controller does exactly what is meant to do and view as well. No processing logic would be permitted within the view and controller as well. That way the render time is improved in terms of performance. 
+
+Here is a code sample that illustrates this concept.
+
+CONTROLLER
+"use strict";
+autodcd.controller('clientController',['$rootScope','$scope','clientService','$filter','expanded_client',function($rootScope,$scope,clientService,$filter,expanded_client) {
+	var ctrl = this;
+	ctrl.vm = {
+		clients:[],
+		expanded: false,
+		client:''
+	};
+	ctrl.setupclient = setupclient;
+	init();
+	function init() {
+		ctrl.vm.expanded = expanded_client.value;
+		var promise = clientService.populateData();
+		promise.then(function(result) {
+				ctrl.vm.clients = result.map;
+		}),(function (reason) {
+			console.log("error data " + reason);
+		});
+	};
+	function setupclient(config) {
+		$rootScope.clientConfig = config;
+	};
+}]);
+
+SERVICE
+
+"use strict";
+
+autodcdApp.service('clientService',['$http','$q',function($http,$q) {
+
+	var clientConfig = {};
+	function populateData() {
+		var options = {
+			method: 'GET',
+			url: "http://localhost:8080/examples/ServeJSON?pid=map&task=disp_client",
+			headers: {'Content-Type':'application/json'},
+			responseType:'json',
+			cache:false,
+			transformResponse: [function(data) {
+					return data;
+			}]
+	};
+	var context = {
+		options: options
+	};
+	return context.deferred = angular.isDefined(context.deferred) || $q.defer(),$http(context.options).then(
+		angular.bind(this.handleSuccess,context),angular.bind(this,handleFailure,context)), 
+		context.deferred.promise;
+	};
+	function handleSuccess(context.response) {
+		var result = response.data;
+		transformSuccess(context,result);
+	};
+	function handleFailure(context,response) {
+		var result = response.data;
+		transformFailure(context.result);
+	};
+	function transformSuccess(context,result) {
+		var modelled = [];
+		modelled=result.CLIENTS;
+		for (var i=0; i<modelled.length;i++) {
+			modelled[i].clientid = modelled[i].clientid;
+			modelled[i].clientname=modelled[i].clientname;
+			modelled[i].seturl=modelled[i].seturl;
+			modelled[i].addprojecturl=modelled[i]. addprojecturl;
+			modelled[i].expandurl=modelled[i]. expandurl;
+		}
+		var resultObj = {
+			status:result.status,
+			map:modeled,
+			data:void(),
+			headers: result.headers
+		};
+		context.deferred.resolve(resultObj);
+	};
+	function transformFailure(deferred,result) {
+		context.deferred.reject(result);
+	};
+	function setClientInfo(config) {
+		clientConfig=config;
+	};
+	function getClientInfo() {
+		return clientConfig;
+	};
+
+	return {
+		populateData: populateData,
+		setClientInfo: setClientInfo,
+		getClientInfo: getClientInfo
+	};
+}]);
