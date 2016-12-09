@@ -12,8 +12,10 @@ CONTROLLER
 
 autoData.controller('clientController',
 
-['$rootScope','$scope','clientService','$filter','expanded_client',function($rootScope,$scope,clientService,$filter,expanded_client) 
+['$rootScope','$scope','clientService','$filter',
+'expanded_client',
 
+function($rootScope,$scope,clientService,$filter,expanded_client) 
 {
 	var ctrl = this;
 
