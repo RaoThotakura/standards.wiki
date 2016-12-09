@@ -8,13 +8,11 @@ Here is a code sample that illustrates this concept.
 
 CONTROLLER
 
-"use strict";
+    "use strict";
 
-autoData.controller('clientController',
-['$rootScope','$scope','clientService','$filter',
-'expanded_client',
-function($rootScope,$scope,clientService,$filter,expanded_client) 
-{
+    autoData.controller('clientController',['$rootScope','$scope','clientService','$filter','expanded_client', 
+    function($rootScope,$scope,clientService,$filter,expanded_client) 
+     {
 	var ctrl = this;
 
 	ctrl.vm = {
@@ -46,9 +44,9 @@ function($rootScope,$scope,clientService,$filter,expanded_client)
 
 SERVICE
 
-"use strict";
+    "use strict";
 
-autoData.service('clientService',['$http','$q',function($http,$q) {
+     autoData.service('clientService',['$http','$q',function($http,$q) {
 
 	var clientConfig = {};
 
