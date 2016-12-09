@@ -110,3 +110,39 @@ SERVICE
 		getClientInfo: getClientInfo
 	};
     }]);
+
+VIEW
+
+<section class="clients" ng-if="ctrl.vm.expanded">
+		<header>
+			<h3><strong>Clients for user:</strong></h3>
+			<span class="addnew"><a href="" target="R" title="Add Client">Add Client</a></span>
+		</header>
+		<uib-accordion close-others="true">
+			<div ng-repeat="client in ctrl.vm.clients">
+				<span class="buttonrow left">
+					<a href="" ng-click="ctrl.setupclient({ClientID: client.clientid,ClientName:client.clientname,SetDef: true})" target="_self" title="Set {{client.clientid}} - {{client.clientname}} as default.client">
+						<span class="glyphicon glyphicon-flag"></span>
+					</a>
+				</span>
+				<span class="buttonrow right">
+					<uib-accordion-group>
+						<uib-accordion-heading>
+							<p class="actions">
+								<a ui-sref="addproject_1_0({ClientID: client.clientid,ClientName:client.clientname}) target="_self" title="Add project to client {{client.clientid}} - {{client.clientname}}">
+									<span class="glyphicon glyphicon-plus"></span>
+								</a>
+								<span class="spacer"></span>
+								<a ui-sref="expandproject_1_0({ClientID: client.clientid,ClientName:client.clientname}) target="_self" title="Expand to project">
+									<span class="glyphicon glyphicon-expand"></span>
+								</a>
+								<span class="client">
+									<strong> {{client.clientid}} - {{client.clientname}}</strong>
+								</span>
+							</p>
+						</uib-accordion-heading>
+					</uib-accordion-group>
+				</span>
+			</div>
+		</uib-accordion>
+	</section>
