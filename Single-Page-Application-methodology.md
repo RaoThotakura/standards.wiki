@@ -7,17 +7,28 @@ For a best use case scenario, a task is broken down into a data model which hold
 Here is a code sample that illustrates this concept.
 
 CONTROLLER
+
 "use strict";
-autodcd.controller('clientController',['$rootScope','$scope','clientService','$filter','expanded_client',function($rootScope,$scope,clientService,$filter,expanded_client) {
+
+autoData.controller('clientController',
+
+['$rootScope','$scope','clientService','$filter','expanded_client',function($rootScope,$scope,clientService,$filter,expanded_client) 
+
+{
 	var ctrl = this;
+
 	ctrl.vm = {
 		clients:[],
 		expanded: false,
 		client:''
 	};
+
 	ctrl.setupclient = setupclient;
+
 	init();
+
 	function init() {
+
 		ctrl.vm.expanded = expanded_client.value;
 		var promise = clientService.populateData();
 		promise.then(function(result) {
@@ -26,18 +37,21 @@ autodcd.controller('clientController',['$rootScope','$scope','clientService','$f
 			console.log("error data " + reason);
 		});
 	};
+
 	function setupclient(config) {
 		$rootScope.clientConfig = config;
 	};
+
 }]);
 
 SERVICE
 
 "use strict";
 
-autodcdApp.service('clientService',['$http','$q',function($http,$q) {
+autoData.service('clientService',['$http','$q',function($http,$q) {
 
 	var clientConfig = {};
+
 	function populateData() {
 		var options = {
 			method: 'GET',
