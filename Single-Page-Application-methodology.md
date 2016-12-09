@@ -6,7 +6,7 @@ For a best use case scenario, a task is broken down into a data model which hold
 
 Here is a code sample that illustrates this concept.
 
-CONTROLLER
+CONTROLLER / VIEW MODEL
 
     "use strict";
 
@@ -42,7 +42,7 @@ CONTROLLER
 
     }]);
 
-SERVICE
+SERVICE / MODEL
 
     "use strict";
 
