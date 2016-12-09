@@ -152,3 +152,76 @@ VIEW
 			</div>
 		</uib-accordion>
 	</section>
+
+UI ROUTER
+
+    "use strict";
+
+    autoData.config(function routeConfig('$stateProvider,$urlRouterProvider) {
+	$urlRouterProvider.otherwise('home');
+	$stateProvider
+		.state('expandclient_1_0':{
+					url:'/expandclient',
+					templateUrl: 'expand_client_view_1_0.html',
+					controller: 'clientController',
+					controllerAs:'ctrl',
+					resolve: {
+						expanded_client: function() { 
+							return { value: true }; 
+						}	
+		})
+		.state('setupclient': {
+				parent:'expandclient_1_0',
+				url:'/setupclient/:ClientID/:ClientName',
+				templateUrl:'login_inside_1_0.html',
+				controller: 'loginController',
+				controllerAs: 'ctrl',
+				resolve: {
+					set_client: function() {
+						return { value: true};
+					},
+					Client: ['$stateParams', function($stateParams) {
+						return { 
+							id: $stateParams.ClientID,
+							value:$stateParams:ClientName
+						};
+					}],
+					set_project: function() {
+						return { value: false};
+					},
+					project: ['$stateParams', function($stateParams) {
+						return { 
+							id: $stateParams.projectID,
+							value:$stateParams:projectName
+						};
+					}],
+					set_study: function() {
+						return { value: false};
+					},
+					study: ['$stateParams', function($stateParams) {
+						return { 
+							id: $stateParams.studyID,
+							value:$stateParams:studyName
+						};
+					}],
+				}
+		})
+                .state('expandproject_1_0': {
+				parent:'expandclient_1_0',
+				url:'/expandproject/:ClientID/:ClientName',
+				templateUrl:'expandproject_view_1_0.html',
+				controller: 'projectController',
+				controllerAs: 'ctrl',
+				resolve: {
+					expanded_project: function() {
+						return { value: true };
+					},
+					Client: ['$stateParams', function($stateParams) {
+						return { 
+							id: $stateParams.ClientID,
+							value:$stateParams:ClientName
+						};
+					}]
+				}
+		})
+     });
