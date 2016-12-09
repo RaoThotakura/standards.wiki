@@ -1,4 +1,4 @@
-# Pagination behavior within a Single Page Application model
+# MVVM Application Structure
 
 Pagination feature in a full page model is a challenge given the enormous amount of data that is served from a backend data provider. This can involve a multitude of server calls needed to repaint the UI along with maintaining existing format and behavior intact. How this can be simplified using a MVVM approach in a single page application setting is demonstrated here by considering KNOCKOUT MVVM Framework as a use case.
 
