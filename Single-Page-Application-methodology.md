@@ -203,16 +203,16 @@ UI ROUTER
 							id: $stateParams.studyID,
 							value:$stateParams:studyName
 						};
-					}],
+					}]
 				}
 		})
-                .state('expandproject_1_0': {
-				parent:'expandclient_1_0',
-				url:'/expandproject/:ClientID/:ClientName',
-				templateUrl:'expandproject_view_1_0.html',
-				controller: 'projectController',
-				controllerAs: 'ctrl',
-				resolve: {
+             .state('expandproject_1_0': {
+			parent:'expandclient_1_0',
+			url:'/expandproject/:ClientID/:ClientName',				 
+                        templateUrl:'expandproject_view_1_0.html',
+			controller: 'projectController',
+			controllerAs: 'ctrl',
+			resolve: {
 					expanded_project: function() {
 						return { value: true };
 					},
