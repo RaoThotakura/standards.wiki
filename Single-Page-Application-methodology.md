@@ -11,10 +11,8 @@ CONTROLLER
 "use strict";
 
 autoData.controller('clientController',
-
 ['$rootScope','$scope','clientService','$filter',
 'expanded_client',
-
 function($rootScope,$scope,clientService,$filter,expanded_client) 
 {
 	var ctrl = this;
