@@ -164,7 +164,7 @@ With the markup and presentation rendering a prototype of the control, the neede
     .controller('binaryController', ['$scope', '$document',function(scope,document) {	
 	var ctrl=this;
 	ctrl.vm = {
-	    status:' '
+	    status:''
 	};
 	ctrl.update = update;
 	init();
