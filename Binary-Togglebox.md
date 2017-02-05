@@ -4,13 +4,12 @@ Experiences that involve rendering binary states in a single foundation element 
 The binary toggle box is a wrapper on top of the traditional check box. This page describes the basic assets for accomplishing a two state check box that presents the same experience as that of a native spinner control.
 
 ## HTML
-    <div class="onoffswitch">
-	<input type="checkbox" name="onoffswitch" id="onoffswitchId" class="onoffswitch-checkbox jl-screen-reader-only"> 
-	<label for="onoffswitchId" class="onoffswitch-label">
-		<span class="jl-screen-reader-only">This is a toggle box</span>
+    <div class="binaryswitch">
+	<input type="checkbox" name="binaryswitch" id="binaryswitchId" class="binaryswitch-checkbox"> 
+	<label for="binaryswitchId" class="binaryswitch-label">
 		<span class="toggle-label-on">On</span>
 		<span class="toggle-label-off">Off</span>
-		<span class="onoffswitch-inner"></span>
-		<span class="onoffswitch-switch"></span>
+		<span class="binaryswitch-inner"></span>
+		<span class="binaryswitch-switch"></span>
 	</label>
     </div>
