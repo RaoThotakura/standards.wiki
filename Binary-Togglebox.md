@@ -134,8 +134,7 @@ With the markup and presentation rendering a prototype of the control, the neede
 	    var inputField = element.find("input");
 	    scope.inputId = attrs.id;
 	    scope.labelContent = attrs.label;  
-	    scope.fnHandler = attrs.handleclick;
-	    scope.status=inputField[0].checked ? 'On' : 'Off ';
+	    scope.fnHandler = attrs.handleclick;	 
 	    inputField.attr("ng-model", attrs.model);
 	    element.removeAttr("id");
 	    $compile(element)(scope);
@@ -144,6 +143,7 @@ With the markup and presentation rendering a prototype of the control, the neede
 		var fnClick = $parse(attrs.handleclick);
 		inputField.on("click", function() {
 		    fnClick(scope, {status: inputField[0].checked ? 'On' : 'Off '})
+                    $compile(element)(scope)
 		 })
 	    }
 	}
