@@ -19,7 +19,7 @@ The binary toggle box is a wrapper on top of the traditional check box. This pag
 		display:none;
 	}
 	
-	.onoffswitch {
+	.binaryswitch {
 		position: relative;
 		width: 70px;
 		-webkit-user-select: none;
@@ -27,20 +27,20 @@ The binary toggle box is a wrapper on top of the traditional check box. This pag
 		-ms-user-select: none; 
 	}
 	
-	.onoffswitch-checkbox:focus + .onoffswitch-label {
+	.binaryswitch-checkbox:focus + .binaryswitch-label {
 		-webkit-box-shadow: 0px 0px 0px 2px #DCD8DB;
 		-moz-box-shadow: 0px 0px 0px 2px #DCD8DB;
 		box-shadow: 0px 0px 0px 2px #DCD8DB; 
 	}
 	
-	.onoffswitch-label {
+	.binaryswitch-label {
 		display: block;
 		overflow: hidden;
 		cursor: pointer;
 		border: 2px solid #FFFFFF;
 		border-radius: 20px; 
 	}
-	.onoffswitch-label .onoffswitch-inner {
+	.binaryswitch-label .binaryswitch-inner {
 		display: block;
 		width: 200%;
 		margin-left: -100%;
@@ -49,7 +49,7 @@ The binary toggle box is a wrapper on top of the traditional check box. This pag
 		-o-transition: margin 0.3s ease-in 0s;
 		transition: margin 0.3s ease-in 0s; 
 	}
-	.onoffswitch-label .onoffswitch-inner:before, .onoffswitch-label .onoffswitch-inner:after {
+	.binaryswitch-label .binaryswitch-inner:before, .binaryswitch-label .binaryswitch-inner:after {
 		display: block;
 		float: left;
 		width: 50%;
@@ -63,34 +63,34 @@ The binary toggle box is a wrapper on top of the traditional check box. This pag
 		-webkit-box-sizing: border-box;
 		box-sizing: border-box; 
 	}
-	.onoffswitch-label .onoffswitch-inner:before {
+	.binaryswitch-label .binaryswitch-inner:before {
 		content: "";
 		padding-left: 10px;
 		background-color: #CCD1D1;
 		color: #FFFFFF; 
 	}
-	.onoffswitch-label .onoffswitch-inner:after {
+	.binaryswitch-label .binaryswitch-inner:after {
 		content: "";
 		padding-right: 10px;
 		background-color: #717D7E;
 		color: #FFFFFF;
 		text-align: right; 
 	}
-	.onoffswitch-label .toggle-label-on {
+	.binaryswitch-label .toggle-label-on {
 		position: absolute;
 		top: 8px;
 		left: 10px;
 		color: #FFFFFF;
 		display: none; 
 	}
-	.onoffswitch-label .toggle-label-off {
+	.binaryswitch-label .toggle-label-off {
 		position: absolute;
 		top: 8px;
 		right: 12px;
 		color: #FFFFFF;
 		display: block; 
 	}
-	.onoffswitch-label .onoffswitch-switch {
+	.binaryswitch-label .onoffswitch-switch {
 		display: block;
 		width: 25px;
 		height: 25px;
@@ -110,18 +110,18 @@ The binary toggle box is a wrapper on top of the traditional check box. This pag
 		box-shadow: 0px 2px 2px 1px rgba(63, 63, 63, 0.5); 
 	}
 	
-	.onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner {
+	.binaryswitch-checkbox:checked + .binaryswitch-label .binaryswitch-inner {
 		margin-left: 0; 
 	}
 	
-	.onoffswitch-checkbox:checked + .onoffswitch-label .toggle-label-on {
+	.binaryswitch-checkbox:checked + .binaryswitch-label .toggle-label-on {
 		display: block; 
 	}
 	
-	.onoffswitch-checkbox:checked + .onoffswitch-label .toggle-label-off {
+	.binaryswitch-checkbox:checked + .binaryswitch-label .toggle-label-off {
 		display: none; 
 	}
-	.onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-switch {
+	.binaryswitch-checkbox:checked + .binaryswitch-label .binaryswitch-switch {
 		right: 0px;
 		margin-right: 4.5px; 
 	}
