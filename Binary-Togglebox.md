@@ -177,3 +177,10 @@ With the markup and presentation rendering a prototype of the control, the neede
 	    ctrl.vm.status=status;
 	}
     }])
+
+  	<body  ng-app="onOffToggleDirective">
+  		<div ng-controller="binaryController as ctrl">
+			<on-off-check-box handleclick="ctrl.update(status)" model="status" label="Off"></on-off-check-box>
+			<div>Checked State : {{ctrl.vm.status}}</div>
+  		</div>
+  	</body>
