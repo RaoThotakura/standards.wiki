@@ -1,1 +1,3 @@
 Welcome to the standards wiki!
+
+In this wiki some of latest industry standard web UI solutions are presented. Common things like a asynchronous form control, standardizing the tasks expected within each of individual sub tiers of a MVC / MVVM framework and a binary toggle box that leverages latest CSS 3 features to render an equivalent toggle control that is part of foundational controls in iOS and Andriod operating system.
