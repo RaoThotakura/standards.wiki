@@ -129,7 +129,7 @@ The binary toggle box is a wrapper on top of the traditional check box. This pag
 
 With the markup and presentation rendering a prototype of the control, the needed behavior for the experience is accomplished by adding a suitable javascript logic so that this control is published to the page during the page load time. So if angular specification is underlying behavior technology, then bundling the control as a directive would be appropriate. So that the resulting directive can be plugged into a page where it is needed. Here is the angular directive approach assuming the target page is developed using the Angular framework.
 
-     .directive ('onOffCheckBox', ['$parse', '$compile', function ($parse, $compile) {
+     .directive ('binaryToggleBox', ['$parse', '$compile', function ($parse, $compile) {
 	function link(scope, element, attrs) {
 	    var inputField = element.find("input");
 	    scope.inputId = attrs.id;
@@ -156,3 +156,24 @@ With the markup and presentation rendering a prototype of the control, the neede
 	};
 	return directive
     }]);
+
+### A simple use case that consumes this directive by a controller
+
+    "use strict";
+    angular.module ('binaryToggleDirective', [])
+    .controller('binaryController', ['$scope', '$document',function(scope,document) {	
+	var ctrl=this;
+	ctrl.vm = {
+	    status:' '
+	};
+	ctrl.update = update;
+	init();
+	function init() {
+	  var inputField = document.find("input");
+	  inputField[0].checked = false;
+	  ctrl.vm.status = inputField[0].checked ? 'On' : 'Off '
+	}
+	function update(status) {
+	    ctrl.vm.status=status;
+	}
+}])
