@@ -13,3 +13,115 @@ The binary toggle box is a wrapper on top of the traditional check box. This pag
 		<span class="binaryswitch-switch"></span>
 	</label>
     </div>
+
+## CSS
+	input[type="checkbox"] {
+		display:none;
+	}
+	
+	.onoffswitch {
+		position: relative;
+		width: 70px;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none; 
+	}
+	
+	.onoffswitch-checkbox:focus + .onoffswitch-label {
+		-webkit-box-shadow: 0px 0px 0px 2px #DCD8DB;
+		-moz-box-shadow: 0px 0px 0px 2px #DCD8DB;
+		box-shadow: 0px 0px 0px 2px #DCD8DB; 
+	}
+	
+	.onoffswitch-label {
+		display: block;
+		overflow: hidden;
+		cursor: pointer;
+		border: 2px solid #FFFFFF;
+		border-radius: 20px; 
+	}
+	.onoffswitch-label .onoffswitch-inner {
+		display: block;
+		width: 200%;
+		margin-left: -100%;
+		-moz-transition: margin 0.3s ease-in 0s;
+		-webkit-transition: margin 0.3s ease-in 0s;
+		-o-transition: margin 0.3s ease-in 0s;
+		transition: margin 0.3s ease-in 0s; 
+	}
+	.onoffswitch-label .onoffswitch-inner:before, .onoffswitch-label .onoffswitch-inner:after {
+		display: block;
+		float: left;
+		width: 50%;
+		height: 29px;
+		padding: 0;
+		line-height: 29px;
+		font-size: 14px;
+		color: white;
+		font-family: "Times New Roman";
+		-moz-box-sizing: border-box;
+		-webkit-box-sizing: border-box;
+		box-sizing: border-box; 
+	}
+	.onoffswitch-label .onoffswitch-inner:before {
+		content: "";
+		padding-left: 10px;
+		background-color: #CCD1D1;
+		color: #FFFFFF; 
+	}
+	.onoffswitch-label .onoffswitch-inner:after {
+		content: "";
+		padding-right: 10px;
+		background-color: #717D7E;
+		color: #FFFFFF;
+		text-align: right; 
+	}
+	.onoffswitch-label .toggle-label-on {
+		position: absolute;
+		top: 8px;
+		left: 10px;
+		color: #FFFFFF;
+		display: none; 
+	}
+	.onoffswitch-label .toggle-label-off {
+		position: absolute;
+		top: 8px;
+		right: 12px;
+		color: #FFFFFF;
+		display: block; 
+	}
+	.onoffswitch-label .onoffswitch-switch {
+		display: block;
+		width: 25px;
+		height: 25px;
+		margin: 3px 0px 4.5px 4.5px;
+		background: #FFFFFF;
+		border-radius: 20px;
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: 41px;
+		-moz-transition: all 0.3s ease-in 0s;
+		-webkit-transition: all 0.3s ease-in 0s;
+		-o-transition: all 0.3s ease-in 0s;
+		transition: all 0.3s ease-in 0s;
+		-webkit-box-shadow: 0px 2px 2px 0px rgba(63, 63, 63, 0.5);
+		-moz-box-shadow: 0px 2px 2px 0px rgba(63, 63, 63, 0.5);
+		box-shadow: 0px 2px 2px 1px rgba(63, 63, 63, 0.5); 
+	}
+	
+	.onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner {
+		margin-left: 0; 
+	}
+	
+	.onoffswitch-checkbox:checked + .onoffswitch-label .toggle-label-on {
+		display: block; 
+	}
+	
+	.onoffswitch-checkbox:checked + .onoffswitch-label .toggle-label-off {
+		display: none; 
+	}
+	.onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-switch {
+		right: 0px;
+		margin-right: 4.5px; 
+	}
