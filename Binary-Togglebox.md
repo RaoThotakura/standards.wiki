@@ -176,4 +176,4 @@ With the markup and presentation rendering a prototype of the control, the neede
 	function update(status) {
 	    ctrl.vm.status=status;
 	}
-}])
+    }])
