@@ -3,9 +3,8 @@ There is a need to customize the default drop down list box because the HTML sta
 ***
 HTML
  <div class="ad-acct-title-module">
-				<div class="page-control">
-						<a href="javascript:void(0
-              <span>Chase Rewards Visa Platinum Plus - 5352</span>
+	<div class="page-control">
+	<a href="javascript:void(0)<span>Chase Rewards Visa Platinum Plus - 5352</span>
             </a><span class="expander">&xvee;</span>
 				</div>
 				<div class="page-drpdwn-box">
