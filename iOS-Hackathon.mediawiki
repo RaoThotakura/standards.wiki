@@ -3,7 +3,6 @@
 //  PoCButton
 //
 //  Created by Thotakura, Rao on 9/2/18.
-//  Copyright © 2018 ChaseBank. All rights reserved.
 //
 
 #import "AppDelegate.h"
@@ -55,7 +54,6 @@
 //  PoCLightBox
 //
 //  Created by Thotakura, Rao on 8/18/18.
-//  Copyright © 2018 ChaseBank. All rights reserved.
 //
 
 #import "ViewController.h"
