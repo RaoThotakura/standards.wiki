@@ -38,7 +38,7 @@
             </div>
         </fieldset>
     </form>    
-   <!--h2>Generation of Web Content Delivery Vehicles </h2>
+   <h2>Generation of Web Content Delivery Vehicles </h2>
     <ol>
 	<li>HTML; Java Applet, Java AWT (Abstract Widget Toolkit)</li>
 	<li>HTML, CGI, PERL</li>
