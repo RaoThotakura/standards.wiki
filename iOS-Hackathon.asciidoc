@@ -68,7 +68,7 @@
 @implementation ViewController
 
 ----
-- (BOOL)displaySafari {
+-(BOOL)displaySafari {
 
     NSURL *authURL = [NSURL URLWithString:@"https://pwctmdev01.jpmchase.net/cp-merchanthost/#/"];
 
@@ -283,7 +283,7 @@
 
 ----
 
-- (void)displaySFAuthSession {
+-(void)displaySFAuthSession {
     
     NSString *authUrl = @"http://localdev.chase.com:8001/service/auth/fcc/login";    
     NSString *callbackURL = @"PoCButton://service/pwc/checkout/secure/profile/v20140921/list.action";   
@@ -326,7 +326,7 @@
 
 ----
 
-- (void)displayASWAuthSession {
+-(void)displayASWAuthSession {
     
     NSMutableURLRequest *authUrl = [[NSMutableURLRequest alloc] initWithURL:[NSURL 
                                    URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
@@ -545,7 +545,7 @@
 
 ----
 
-- (void)viewDidAppear: (BOOL)animated {
+-(void)viewDidAppear: (BOOL)animated {
 
     [super viewDidAppear:animated];
      BOOL isSafariViewSupported = [self displaySafari];
@@ -559,7 +559,7 @@
 
 ----
 
-- (void)viewDidLoad {
+-(void)viewDidLoad {
 
     [super viewDidLoad];
     [self addChasePay];
@@ -586,15 +586,15 @@
 
 ----
 
-- (NSArray<UIActivity *> *)safariViewController:(SFSafariViewController *)controller activityItemsForURL:(NSURL *)URL     title:(nullable NSString *)title
-{
+-(NSArray<UIActivity *> *)safariViewController:(SFSafariViewController *)controller activityItemsForURL:(NSURL *)URL     title:(nullable NSString *)title {
+
     NSLog(@"safariViewController activityItemsForURL");    
     return @[];
 }
 
 ----
 
-- (void)safariViewControllerDidFinish:(SFSafariViewController *)controller {
+-(void)safariViewControllerDidFinish:(SFSafariViewController *)controller {
 
     NSLog(@"safariViewControllerDidFinish");
     [controller dismissViewControllerAnimated:true completion:nil];    
@@ -607,7 +607,7 @@
 
 ----
 
-- (void)safariViewController:(SFSafariViewController *)controller didCompleteInitialLoad:(BOOL)didLoadSuccessfully {
+-(void)safariViewController:(SFSafariViewController *)controller didCompleteInitialLoad:(BOOL)didLoadSuccessfully {
 
     NSLog(@"safariViewController didCompleteInitialLoad");
 }
