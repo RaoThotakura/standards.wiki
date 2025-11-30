@@ -1,0 +1,115 @@
+## This experiment is about researching about various ways to develop a database driven web application.
+## Ecosystem constituents used:
+* SQLModel
+* Flask
+* Starlette
+* Jinja
+* SQLLite
+* Python 3.14
+* Virtual Environment
+* PyCharm
+
+Certain intricacies exist in rendering templates via Flask or Starlette. Both use Jinja2 Templating engine internally.
+The dictionary context object passed from the SQLModel into a HTML template has syntactical differences from Starlette and Flask rendering techs.
+Take a close look at how data objects are passed between Python class and a HTML template
+
+### Data Class
+from sqlmodel import Field, Session, SQLModel, create_engine, select
+
+class Hero(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str
+    secret_name: str
+    age: int | None = None
+
+    def getHero(self):
+        engine = create_engine("sqlite:///hero.db", echo=True)
+
+        with Session(engine) as session:
+            statement = select(Hero).where(Hero.name == "Spider-Boy")
+            hero = session.exec(statement).first()
+        return hero
+
+    def getHeroes(self):
+        engine = create_engine("sqlite:///hero.db", echo=True)
+
+        with Session(engine) as session:
+            statement = select(Hero)
+            results = session.exec(statement)
+            heroes = results.all()
+        return heroes
+
+### Rendering controller: Flask
+from flask import Flask, render_template
+from exercsizes import Exercises
+e = Exercises()
+
+from retrieve import Hero
+h = Hero()
+
+app = Flask(__name__)
+
+@app.route('/table')
+def index():
+    numbers = e.tablePrint()
+    return render_template('table.html', data=numbers)
+
+@app.route('/hero')
+def hero():
+    hero = h.getHero()
+    print(len(dict(hero)))
+    return render_template('table.html', hero=dict(hero))
+@app.route('/heroes')
+def heroes():
+    heroes = h.getHeroes()
+    return render_template('table.html', heroes=heroes)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+### Rendering Controller: Starlette
+
+from starlette.applications import Starlette
+from starlette.routing import Route
+from starlette.templating import Jinja2Templates
+from starlette.staticfiles import StaticFiles
+
+from exercsizes import Exercises
+e = Exercises()
+
+templates = Jinja2Templates(directory='templates')
+
+async def homepage(request):
+    knights = e.renderDict()
+    context = {"request": request, "data":knights}
+    return templates.TemplateResponse('index.html',context)
+
+routes = [
+    Route('/index', endpoint=homepage)
+]
+
+app = Starlette(debug=True, routes=routes)
+
+### Case Study Starlette rendering approach
+To start server : uvicorn render:app --reload
+        {% for k, v in data.items() %}
+            { k }} ==> {{ v }}
+        {% endfor %}
+
+### Case Study Flask rendering approach
+To start server : flask --app renderFlask run --debug
+
+        {% if hero %}
+            {% for k,v in hero.items() %}
+                {{ k }} <--> {{ v }}
+            {% endfor %}
+        {% elif heroes %}
+            {% for k in heroes %}
+              {{ (k.id) }}
+              {{ (k.name) }}
+              {{ (k.secret_name) }}
+              {{ (k.age) }}
+            {% endfor %}
+        {% endif %}
+
+
