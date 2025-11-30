@@ -45,7 +45,8 @@ with Session(engine) as session:
 ----
 
 ### Data Class : Retrieve
-
+Utilize the DB agnostic Object notation to interact with the SQL Database. 
+Plan to test this under a PostgreSQL and observe the results.
 ----
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 class Hero(SQLModel, table=True):
