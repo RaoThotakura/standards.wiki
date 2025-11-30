@@ -21,7 +21,10 @@ class Hero(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name: str
     secret_name: str
-    age: int | None = None
+    ----
+
+----
+age: int | None = None
 
 hero_1 = Hero(name="Deadpond", secret_name="Dive Wilson")
 hero_2 = Hero(name="Spider-Boy", secret_name="Pedro Parqueador")
@@ -40,7 +43,6 @@ with Session(engine) as session:
 ### Data Class : Retrieve
 
 from sqlmodel import Field, Session, SQLModel, create_engine, select
-
 class Hero(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name: str
@@ -65,6 +67,7 @@ class Hero(SQLModel, table=True):
         return heroes
 
 ### Rendering controller: Flask
+
 from flask import Flask, render_template
 from exercsizes import Exercises
 e = Exercises()
