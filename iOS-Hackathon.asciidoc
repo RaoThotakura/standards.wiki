@@ -69,7 +69,9 @@
 
 ----
 - (BOOL)displaySafari {
+
     NSURL *authURL = [NSURL URLWithString:@"https://pwctmdev01.jpmchase.net/cp-merchanthost/#/"];
+
     /* start SFAuthenticationSession */
      self.authSession = SFAuthenticationSession(url: URL(string: authURL)!, callbackURLScheme: callbackUrl, completionHandler: { (callBack:URL?, error:Error? ) in
      guard error == nil, let successURL = callBack else {
@@ -154,6 +156,7 @@
 ----
 
 -(void)makeOptionsRequest {
+
     //Form Data
     NSMutableURLRequest *urlReq = [[NSMutableURLRequest alloc] initWithURL:[NSURL 
                                   URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
@@ -432,6 +435,7 @@
 ----
 
 -(void)addChasePay {
+
     UIButton *chasePay = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     chasePay.frame = CGRectMake(110.0, 360.0, 200.0, 50.0);
     chasePay.backgroundColor = [UIColor blueColor];
@@ -496,9 +500,11 @@
         [self presentViewController:safari animated:YES completion:nil];
     }
 }
+
 ----
 
 -(void)loadSettingsFlow {
+
     UIButton *settingsFlow = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     settingsFlow.frame = CGRectMake(110.0, 460.0, 200.0, 50.0);
     settingsFlow.backgroundColor = [UIColor redColor];
@@ -527,6 +533,7 @@
 ----
 
 -(void)loadReplaceCardFlow {
+
     UIButton *replaceCardFlow = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     replaceCardFlow.frame = CGRectMake(110.0, 560.0, 200.0, 50.0);
     replaceCardFlow.backgroundColor = [UIColor greenColor];
@@ -535,9 +542,11 @@
     [replaceCardFlow addTarget:self action:@selector(replaceCardFlowAction:) forControlEvents:(UIControlEventTouchUpInside)];
     [self.view addSubview:replaceCardFlow];
 }
+
 ----
 
-- (void)viewDidAppear: (BOOL)animated{
+- (void)viewDidAppear: (BOOL)animated {
+
     [super viewDidAppear:animated];
      BOOL isSafariViewSupported = [self displaySafari];
      if (!isSafariViewSupported) {
@@ -551,6 +560,7 @@
 ----
 
 - (void)viewDidLoad {
+
     [super viewDidLoad];
     [self addChasePay];
     [self loadSettingsFlow];
@@ -563,6 +573,7 @@
 ----
 
 -(void)cpcCallback: (NSNotification *)notification {
+
     [self dismissViewControllerAnimated:NO completion:nil];
     NSDictionary *dict = [notification userInfo];
     NSString *value = [dict objectForKey:@"key"];
@@ -583,8 +594,8 @@
 
 ----
 
-- (void)safariViewControllerDidFinish:(SFSafariViewController *)controller
-{
+- (void)safariViewControllerDidFinish:(SFSafariViewController *)controller {
+
     NSLog(@"safariViewControllerDidFinish");
     [controller dismissViewControllerAnimated:true completion:nil];    
     NSLog(@"Application Dismissed.. Exiting ViewController");    
@@ -596,11 +607,15 @@
 
 ----
 
-- (void)safariViewController:(SFSafariViewController *)controller didCompleteInitialLoad:(BOOL)didLoadSuccessfully
-{
+- (void)safariViewController:(SFSafariViewController *)controller didCompleteInitialLoad:(BOOL)didLoadSuccessfully {
+
     NSLog(@"safariViewController didCompleteInitialLoad");
 }
 
-
-@end
 ----
+
+----
+@end
+
+----
+
