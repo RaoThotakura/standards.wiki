@@ -8,23 +8,21 @@
 * Python 3.14
 * Virtual Environment
 * PyCharm
+* DB Browser for SQLLite (client & server)
+* MacOS Sequoia 15.6
 
 Certain intricacies exist in rendering templates via Flask or Starlette. Both use Jinja2 Templating engine internally.
 The dictionary context object passed from the SQLModel into a HTML template has syntactical differences from Starlette and Flask rendering techs.
 Take a close look at how data objects are passed between Python class and a HTML template
 
 ### Data Class : Create
-
 from sqlmodel import Field, Session, SQLModel, create_engine
 
 class Hero(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    name: str
-    secret_name: str
-    ----
-
-----
-age: int | None = None
+	id: int | None = Field(default=None, primary_key=True)
+	name: str
+	secret_name: str
+	age: int | None = None
 
 hero_1 = Hero(name="Deadpond", secret_name="Dive Wilson")
 hero_2 = Hero(name="Spider-Boy", secret_name="Pedro Parqueador")
@@ -35,10 +33,11 @@ engine = create_engine("sqlite:///hero.db")
 SQLModel.metadata.create_all(engine)
 
 with Session(engine) as session:
-    session.add(hero_1)
-    session.add(hero_2)
-    session.add(hero_3)
-    session.commit()
+	session.add(hero_1)
+	session.add(hero_2)
+	session.add(hero_3)
+	session.commit()
+
 
 ### Data Class : Retrieve
 
@@ -67,6 +66,9 @@ class Hero(SQLModel, table=True):
         return heroes
 
 ### Rendering controller: Flask
+
+finding: the collection object passed from sqlmodel to html template is a list object. Jinja template expect a dict object.
+That's why the data object is casted into dict as shown below.
 
 from flask import Flask, render_template
 from exercsizes import Exercises
