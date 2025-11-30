@@ -4,7 +4,7 @@
 //
 //  Created by Thotakura, Rao on 9/2/18.
 //
-
+----
 #import "AppDelegate.h"
 
 @interface AppDelegate ()
@@ -48,14 +48,14 @@
 
 
 @end
-
+----
 //
 //  ViewController.m
 //  PoCLightBox
 //
 //  Created by Thotakura, Rao on 8/18/18.
 //
-
+----
 #import "ViewController.h"
 #import <SafariServices/SafariServices.h>
 
@@ -75,18 +75,19 @@
 @property(copy) NSArray<NSURLQueryItem *> *queryItems;
 
 @end
+----
 
+----
 @implementation ViewController
 
-
-
+----
 - (BOOL)displaySafari {
     
     /*NSURL *authURL = [NSURL URLWithString:@"https://pwctmdev01.jpmchase.net/cp-merchanthost/#/"];*/
     
     
     /* start SFAuthenticationSession */
-    /*
+
      self.authSession = SFAuthenticationSession(url: URL(string: authURL)!, callbackURLScheme: callbackUrl, completionHandler: { (callBack:URL?, error:Error? ) in
      guard error == nil, let successURL = callBack else {
      print(error!)
@@ -96,13 +97,11 @@
      let cookievalue = getQueryStringParameter(url: (successURL.absoluteString), param: self.cookiename)
      self.cookieLabel.text = (cookievalue == "None") ? "cookie not set" : "Cookie for key " + self.cookiename + ": " + cookievalue!
      })
-     */
-    /*
+
      self.session = [[SFAuthenticationSession alloc]  initWithURL:authURL
      callbackURLScheme:@"MyToken://"
      completionHandler:_sfach];
-     */
-    /*
+
      if (@available(iOS 11.0, *)) {
      NSString *redirectScheme = request.redirectURL.scheme;
      SFAuthenticationSession* authenticationVC =
@@ -123,9 +122,8 @@
      }];
      _authenticationVC = authenticationVC;
      openedSafari = [authenticationVC start];
-     */
-    
-    //NSString *cookieName = @"JSESSIONID";
+
+    NSString *cookieName = @"JSESSIONID";
     
     NSString *callBackUrl = @"cp-merchanthost://";
     
@@ -145,7 +143,7 @@
                         NSLog(@"callbackURL...%@",url);
                         
                         NSLog(@"ERROR MSG : %@", error);
-                        /*
+
                         if (error == nil) {
                             
                             NSLog(@"callbackURL...",url);
@@ -166,7 +164,6 @@
                             NSLog(@"ERROR MSG : ", error.description);
                             
                         }
-                        */
                         
                         NSLog(@"callbackURL...%@",url);
                         
@@ -188,25 +185,27 @@
     
     /* start SFAuthenticationSession */
     
-    /*
+
      if ([SFSafariViewController class]) {
      NSString *sURL = @"https://pwctmdev01.jpmchase.net/cp-merchanthost/#/";
      NSURL *URL = [NSURL URLWithString:sURL];
      SFSafariViewController *safari = [[SFSafariViewController alloc] initWithURL:URL];
-     //SafariDelegate *safariDelegate = [[SafariDelegate alloc] init];
+     SafariDelegate *safariDelegate = [[SafariDelegate alloc] init];
      safari.delegate = self;
      [self presentViewController:safari animated:YES completion:nil];
      return YES;
      }
-     */
+
     return YES;
-    
-    
+   
 }
+
+----
 
 -(void)makeOptionsRequest {
     //Form Data
-    NSMutableURLRequest *urlReq = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
+    NSMutableURLRequest *urlReq = [[NSMutableURLRequest alloc] initWithURL:[NSURL 
+                                  URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
     
     [urlReq setTimeoutInterval:10];
     
@@ -231,7 +230,7 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:urlReq completionHandler: ^(NSData *data, NSURLResponse *response, NSError *error){
         NSHTTPURLResponse *httpResp = (NSHTTPURLResponse *)response;
         
-         /*NSLog(@"OPTIONS Resp : %@", httpResp);*/
+        NSLog(@"OPTIONS Resp : %@", httpResp);
         
         if (httpResp.statusCode == 200) {
             NSError *parseError = nil;
@@ -242,10 +241,13 @@
     [dataTask resume];
 }
 
+----
+
 -(void)makePostRequest {
     
     //Form Data
-    NSMutableURLRequest *urlReq = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
+    NSMutableURLRequest *urlReq = [[NSMutableURLRequest alloc] initWithURL:[NSURL 
+                                  URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
     
     [urlReq setTimeoutInterval:10];
     [urlReq setHTTPMethod:@"POST"];
@@ -290,9 +292,12 @@
     
 }
 
+----
+
 -(void)getSessionId {
     
-    NSMutableURLRequest *urlReq = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"https://www.ebags.com/api/chasepay/initiatedigitalsession"]];
+    NSMutableURLRequest *urlReq = [[NSMutableURLRequest alloc] initWithURL:[NSURL 
+                                  URLWithString:@"https://www.ebags.com/api/chasepay/initiatedigitalsession"]];
     
     [urlReq setHTTPMethod:@"POST"];
     
@@ -329,13 +334,12 @@
             
             NSLog(@"RESPONSE : %@", token);
             
-            /*_dataLabel = token;*/
-            /*
+            _dataLabel = token;
+
             UIAlertController *alert  = [UIAlertController alertControllerWithTitle:@"Digital Session" message:token preferredStyle:UIAlertControllerStyleAlert];
             UIAlertAction *okButton  = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
             [alert addAction:okButton];
             [self presentViewController:alert animated:YES completion:nil];
-            */
             
             if ([SFSafariViewController class]) {
                 NSString *sURL = @"http://localhost:8002/?merchantSessionToken=";
@@ -360,17 +364,17 @@
     
 }
 
+----
+
 - (void)displaySFAuthSession {
     
     NSString *authUrl = @"http://localdev.chase.com:8001/service/auth/fcc/login";
     
     NSString *callbackURL = @"PoCButton://service/pwc/checkout/secure/profile/v20140921/list.action";
    
-    /*
     NSString *redirect_to = @"&redirect_to=service/pwc/checkout/secure/profile/v20140921/list.action";
     authUrl = [authUrl stringByAppendingString:redirect_to];
-    */
-    
+        
     NSURLComponents *urlComp = [[NSURLComponents alloc] initWithString:authUrl];
     
     NSURLQueryItem *cookie =     [NSURLQueryItem queryItemWithName:@"cookie" value:@"v1st=12AB18FAF62C5635"];
@@ -383,12 +387,9 @@
     
     urlComp.queryItems = @[cookie,formData,redirect_uri,response_type];
     
-    /*
     authUrl = [authUrl stringByAppendingString:@"?callbackUrl="];
     authUrl = [authUrl stringByAppendingString:callBackUrl];\
     NSURL *authURL = [NSURL URLWithString:authUrl];
-    */
-    
     self.session = [[SFAuthenticationSession alloc]
                     initWithURL:urlComp.URL
                     callbackURLScheme:callbackURL
@@ -400,15 +401,13 @@
                         NSLog(@"callbackURL...%@",successUrl);
                         NSLog(@"callbackURL...%@",successStr);
                         NSLog(@"callBack : %@", callBack);
-                        /*
+
                         NSURLComponents *urlComp = [[NSURLComponents alloc] initWithString:successUrl];
                         NSLog(@"Path : %@", [urlComp path]);
                         NSURLQueryItem *queryParam = urlComp.queryItems[0];
                         NSLog(@"Name : %@", [queryParam name]);
                         NSLog(@"Value : %@", [queryParam value]);
                         NSLog(@"Auth task completed...%@",callBack.absoluteString);
-                         */
-                        
                         NSLog(@"safariViewControllerDidFinish");
 
                         NSLog(@"Application Dismissed.. Exiting ViewController");
@@ -424,10 +423,12 @@
     [self.session start];
 }
 
+----
 
 - (void)displayASWAuthSession {
     
-    NSMutableURLRequest *authUrl = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
+    NSMutableURLRequest *authUrl = [[NSMutableURLRequest alloc] initWithURL:[NSURL 
+                                   URLWithString:@"http://localdev.chase.com:8001/service/pwc/merchant/session/v20140921/create.action"]];
     [authUrl setTimeoutInterval:10];
     [authUrl setHTTPMethod:@"POST"];
     
@@ -488,8 +489,6 @@
     }];
     
     [dataTask resume];
-    
-     /*
     
     NSURLComponents *urlComp = [[NSURLComponents alloc] initWithString:authUrl];
     
@@ -565,9 +564,10 @@
                     }];
     
     [self.aswasession start];
-     */
+
 }
 
+----
 
 -(void)addChasePay {
     UIButton *chasePay = [UIButton buttonWithType:UIButtonTypeRoundedRect];
@@ -580,7 +580,9 @@
     [chasePay addTarget:self action:@selector(chasePayAction:) forControlEvents:(UIControlEventTouchUpInside)];
     [self.view addSubview:chasePay];
 }
-/*
+
+----
+
 -(UILabel *)addDataLabel {
     
     UILabel *tokenLabel = [[UILabel alloc]initWithFrame:CGRectMake(110.0, 460.0, 200.0, 100.0)];
@@ -599,38 +601,27 @@
     
     return tokenLabel;
 }
-*/
+
+----
+
 -(void)chasePayAction:(UIButton*)sender {
     
     /* Using SFSafariViewController against ebags.com and redirect to localhost:8002 */
-    /* */
     [self getSessionId];
-   
-   
-    
+      
     /*Using SFAuthenticationSession against PRODCERT: pwctmdev01.jpmchase.net/cp-merchanthost */
-    /*
     [self displaySafari];
-     */
-    
+   
     /*Using SFAuthenticationSession against localdev.chase.com*/
-    /*
     [self displaySFAuthSession];
-    */
-    
-    
+  
     /*Using SFSafariViewController against localhost:8002*/
-    /*
     [self makeOptionsRequest];
     [self makePostRequest];
-    */
 
     /*Using ASWebAuthenticationSession against localhost:8002 */
-   /*
     [self displayASWAuthSession];
-  
-    */
-    /*
+
     BOOL isSafariViewSupported = [self displaySafari];
     
     if (!isSafariViewSupported) {
@@ -640,8 +631,9 @@
         
         [self presentViewController:alert animated:YES completion:nil];
     }
-     */
 }
+
+----
 
 -(void)settingsFlowAction:(UIButton*)sender {
     
@@ -657,6 +649,7 @@
         [self presentViewController:safari animated:YES completion:nil];
     }
 }
+----
 
 -(void)loadSettingsFlow {
     UIButton *settingsFlow = [UIButton buttonWithType:UIButtonTypeRoundedRect];
@@ -670,11 +663,14 @@
     [self.view addSubview:settingsFlow];
 }
 
+----
+
 -(void)replaceCardFlowAction:(UIButton*)sender {
     
     if ([SFSafariViewController class]) {
-//        NSString *sURL = @"http://localhost:9000/#/dashboard/index";
-        NSString *sURL = @"http://localhost:9000/#/dashboard/cardAccountServicingArea/replaceCard/entry;ai=6125189;isDigitalWalletSupported=true";
+        NSString *sURL = @"http://localhost:9000/#/dashboard/index";
+        NSString *sURL = 
+                     @"http://localhost:9000/#/dashboard/cardAccountServicingArea/replaceCard/entry;ai=6125189;isDigitalWalletSupported=true";
         NSURL *URL = [NSURL URLWithString:sURL];
         NSLog(@"URL : %@", URL);
         
@@ -685,21 +681,23 @@
     }
 }
 
+----
+
 -(void)loadReplaceCardFlow {
     UIButton *replaceCardFlow = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     replaceCardFlow.frame = CGRectMake(110.0, 560.0, 200.0, 50.0);
     replaceCardFlow.backgroundColor = [UIColor greenColor];
     [replaceCardFlow setTitleColor:[UIColor blackColor] forState:(UIControlStateNormal)];
     
-    
     [replaceCardFlow setTitle:@"SSAM: Replace Card Flow" forState:UIControlStateNormal];
     [replaceCardFlow addTarget:self action:@selector(replaceCardFlowAction:) forControlEvents:(UIControlEventTouchUpInside)];
     [self.view addSubview:replaceCardFlow];
 }
+----
 
 - (void)viewDidAppear: (BOOL)animated{
     [super viewDidAppear:animated];
-    /*
+
      BOOL isSafariViewSupported = [self displaySafari];
      if (!isSafariViewSupported) {
      UIAlertController *alert  = [UIAlertController alertControllerWithTitle:@"WARNING" message:@"iOS versoin is incompatible" preferredStyle:UIAlertControllerStyleAlert];
@@ -707,18 +705,21 @@
      [alert addAction:okButton];
      [self presentViewController:alert animated:YES completion:nil];
      }
-     */
 }
+
+----
+
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self addChasePay];
     [self loadSettingsFlow];
     [self loadReplaceCardFlow];
-    
-   /* [self setDataLabel:[self addDataLabel]];*/
+    [self setDataLabel:[self addDataLabel]];
    
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(cpcCallback:) name:@"cpcCallback" object:nil];
 }
+
+----
 
 -(void)cpcCallback: (NSNotification *)notification {
     [self dismissViewControllerAnimated:NO completion:nil];
@@ -733,12 +734,16 @@
     
 }
 
+----
+
 - (NSArray<UIActivity *> *)safariViewController:(SFSafariViewController *)controller activityItemsForURL:(NSURL *)URL     title:(nullable NSString *)title
 {
     NSLog(@"safariViewController activityItemsForURL");
     
     return @[];
 }
+
+----
 
 - (void)safariViewControllerDidFinish:(SFSafariViewController *)controller
 {
@@ -757,6 +762,7 @@
     
 }
 
+----
 
 - (void)safariViewController:(SFSafariViewController *)controller didCompleteInitialLoad:(BOOL)didLoadSuccessfully
 {
@@ -765,4 +771,4 @@
 
 
 @end
-
+----
