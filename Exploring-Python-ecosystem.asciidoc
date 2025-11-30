@@ -13,7 +13,32 @@ Certain intricacies exist in rendering templates via Flask or Starlette. Both us
 The dictionary context object passed from the SQLModel into a HTML template has syntactical differences from Starlette and Flask rendering techs.
 Take a close look at how data objects are passed between Python class and a HTML template
 
-### Data Class
+### Data Class : Create
+
+from sqlmodel import Field, Session, SQLModel, create_engine
+
+class Hero(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str
+    secret_name: str
+    age: int | None = None
+
+hero_1 = Hero(name="Deadpond", secret_name="Dive Wilson")
+hero_2 = Hero(name="Spider-Boy", secret_name="Pedro Parqueador")
+hero_3 = Hero(name="Rusty-Man", secret_name="Tommy Sharp", age=48)
+
+engine = create_engine("sqlite:///hero.db")
+
+SQLModel.metadata.create_all(engine)
+
+with Session(engine) as session:
+    session.add(hero_1)
+    session.add(hero_2)
+    session.add(hero_3)
+    session.commit()
+
+### Data Class : Retrieve
+
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 class Hero(SQLModel, table=True):
