@@ -1,5 +1,3 @@
-## This experiment is about researching about various ways to develop a database driven web application using Python.
-
 ## Ecosystem constituents used:
 
 * SQLModel
