@@ -337,16 +337,20 @@ def not_found(error):
 ----
 
 ### Case Study Flask rendering approach for a Fetch API
-To start server : flask --app renderFlask run --debug
-----
-Here the retrieve and update actions are specified in a HTML template. Retrieve action is meant to display a specific row that is supposed to be updated. Then update action consumes the form data from UI and passes it to the update db agnostic sqlmodel call which updates the actual db table. The fetch call is what invokes the controller endpoint to perform the update. The challenge is that the portion of the page is updated which is implemented in UI outside of the Flask temnplating framework. The fetch call response is passed to the Promise block which is different than invoking a render_template call from Flask controller. The response exchange is tricky as a dictionary is passed from Flask and fetch then block expects a json. Unfortunately the jsonify on flask side did not map to the expected format on fetch side. So the dictionary object is passed as is and then transformed into a json on the ui side. Also the FormData API appear to not work in Chrome. So a json object created on the fly on UI is passed to the controller.
+To start server : flask --app updateFlask run --debug
 
 ----
 
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <title>My Webpage</title>
+Here the retrieve and update actions are specified in a HTML template. Retrieve action is meant to display a specific row that is supposed 
+to be updated. Then update action consumes the form data from UI and passes it to the update db agnostic sqlmodel call which updates the
+actual db table. The fetch call is what invokes the controller endpoint to perform the update. The challenge is that the portion of the 
+page is updated which is implemented in UI outside of the Flask temnplating framework. The fetch call response is passed to the Promise 
+block which is different than invoking a render_template call from Flask controller. The response exchange is tricky as a dictionary is passed from Flask and fetch then block expects a json. Unfortunately the jsonify on flask side did not map to the expected format on fetch side. 
+So the dictionary object is passed as is and then transformed into a json on the ui side. 
+Also the FormData API appear to not work in Chrome. 
+So a json object created on the fly on UI is passed to the controller.
+
+----
         <script type="text/javascript">
             function sendData (form) {
                 // const SCRIPT_ROOT = {{ request.script_root | tojson }};
