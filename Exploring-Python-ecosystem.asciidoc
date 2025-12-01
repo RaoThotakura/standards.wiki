@@ -338,6 +338,7 @@ def not_found(error):
 
 ### Data Class : Update
 
+Here the retrieve and update actions are specified. Retrieve action is meant to display a specific row that is supposed to be updated. Then update action consumes the form data from UI and passes it to the update db agnostic sqlmodel call which updates the actual db table.
 ----
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
