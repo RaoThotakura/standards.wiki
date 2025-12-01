@@ -336,42 +336,85 @@ def not_found(error):
 
 ----
 
-### Data Class : Update
-
-Here the retrieve and update actions are specified. Retrieve action is meant to display a specific row that is supposed to be updated. Then update action consumes the form data from UI and passes it to the update db agnostic sqlmodel call which updates the actual db table.
+### Case Study Flask rendering approach for a Fetch API
+To start server : flask --app renderFlask run --debug
 ----
-from sqlmodel import Field, Session, SQLModel, create_engine, select
+Here the retrieve and update actions are specified in a HTML template. Retrieve action is meant to display a specific row that is supposed to be updated. Then update action consumes the form data from UI and passes it to the update db agnostic sqlmodel call which updates the actual db table. The fetch call is what invokes the controller endpoint to perform the update. The challenge is that the portion of the page is updated which is implemented in UI outside of the Flask temnplating framework. The fetch call response is passed to the Promise block which is different than invoking a render_template call from Flask controller. The response exchange is tricky as a dictionary is passed from Flask and fetch then block expects a json. Unfortunately the jsonify on flask side did not map to the expected format on fetch side. So the dictionary object is passed as is and then transformed into a json on the ui side. Also the FormData API appear to not work in Chrome. So a json object created on the fly on UI is passed to the controller.
 
-class Hero(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    name: str
-    secret_name: str
-    age: int | None = None
+----
 
-    def getSpecificHero(self,name):
-        engine = create_engine("sqlite:///hero.db", echo=True)
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>My Webpage</title>
+        <script type="text/javascript">
+            function sendData (form) {
+                // const SCRIPT_ROOT = {{ request.script_root | tojson }};
+                const SCRIPT_ROOT = 'http://127.0.0.1:5000';
+                let update_url = `${SCRIPT_ROOT}/update`;
 
-        with Session(engine) as session:
-            statement = select(Hero).where(Hero.name == name)
-            hero = session.exec(statement).first()
-        return hero
+                /**
+                * Does not work in Chrome
+                * let formData = new FormData(form);
+                * formData.append("name", document.getElementById("name").value);
+                * formData.append("secret_name",document.getElementById("secret_name").value );
+                * formData.append("age",document.getElementById("age").value );
+                 **/
 
-    def updateHero(self,formData):
-        engine = create_engine("sqlite:///hero.db", echo=True)
-
-        print(f'updateHero :: formData: {formData.get('name')}')
-
-        with Session(engine) as session:
-            statement = select(Hero).where(Hero.id == formData.get('id'))
-            results = session.exec(statement)
-            hero = results.one()
-            hero.name = formData.get('name')
-            hero.secret_name = formData.get('secret_name')
-            hero.age = formData.get('age')
-            session.add(hero)
-            session.commit()
-            session.refresh(hero)
-        print(f'updateHero :: hero: {hero}')
-
-        return hero
+                 let formData = {
+                    id : document.getElementById("id").value,
+                    name : document.getElementById("name").value,
+                    secret_name :document.getElementById("secret_name").value,
+                    age : document.getElementById("age").value
+                 };
+                const response_content = document.getElementById("response-content");
+                fetch(update_url, {
+                    "method" : "POST",
+                    "headers": {"Content-Type": "application/json"},
+                    "body" : JSON.stringify(formData)
+                })
+                .then (response =>  response.json() )
+                .then (data => {
+                    response_content.innerText += "Updated received ...: "+"\n";
+                    response_content.innerText += data.response.name +"\n";
+                    response_content.innerText += data.response.age +"\n";
+                    response_content.innerText += data.response.secret_name
+                })
+                .catch ((error) => {
+                    response_content.innerHTML = "Error occured ..." + error
+                });
+            }
+            window.addEventListener("DOMContentLoaded", function() {
+                const form = document.getElementById("form");
+                form.addEventListener("submit", (event) => {
+                  event.preventDefault();
+                  sendData(form);
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <h1>Third</h1><h2>Flask :: FastAPI :: Update</h2><h1>Webpage</h1>
+        <div>
+            Instructions
+            To start server : flask --app renderFlask run --debug
+        </div>
+        {% macro input(name, label, value='', type='text', size=20) -%}
+            <label for="{{ name }}">{{ label }}</label>
+            <input type="{{ type }}" name="{{ name }}" id="{{ name }}" value="{{ value|e }}" size="{{ size }}">
+        {%- endmacro %}
+        <form method=post id="form">
+          <fieldset>
+              {% if hero %}
+                  <div>{{ input('id', 'ID', hero.id) }}</div>
+                  <div>{{ input('name', 'Name', hero.name) }}</div>
+                  <div>{{ input('secret_name', 'Secret Name', hero.secret_name) }}</div>
+                  <div>{{ input('age', 'Age', hero.age) }}</div>
+              {% endif %}
+          </fieldset>
+          <p><input type=submit value=Update>
+        </form>
+        <div id="response-content"></div>
+    </body>
+</html>
 ----
