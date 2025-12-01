@@ -70,6 +70,7 @@ class Hero(SQLModel, table=True):
             heroes = results.all()
         return heroes
 ----
+
 ### Rendering controller: Flask
 
 finding: the collection object passed from sqlmodel to html template is a list object. Jinja template expect a dict object.
@@ -247,3 +248,124 @@ def read_render ():
     e.tablePrint()
 ----
 
+### Data Class : Update
+Update action involves retrieve the specific row to update and then make a update using DB agnostic approach.
+Update data input depends strictly on how it is passed from the client. In this case, it is a MDN Fetch call.
+Several fields can be updated in a row. This is mapped to a HTML Form under which the form fields are passed to the endpoint as json object.
+They arrive as stringified json fields which can accessed by data.get calls. The mapping mechanism from a HTML form object to a SQLModel object is key for a successful update operation.
+
+from sqlmodel import Field, Session, SQLModel, create_engine, select
+
+class Hero(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str
+    secret_name: str
+    age: int | None = None
+
+    def getSpecificHero(self,name):
+        engine = create_engine("sqlite:///hero.db", echo=True)
+
+        with Session(engine) as session:
+            statement = select(Hero).where(Hero.name == name)
+            hero = session.exec(statement).first()
+        return hero
+
+    def updateHero(self,formData):
+        engine = create_engine("sqlite:///hero.db", echo=True)
+
+        with Session(engine) as session:
+            statement = select(Hero).where(Hero.id == formData.get('id'))
+            results = session.exec(statement)
+            hero = results.one()
+            hero.name = formData.get('name')
+            hero.secret_name = formData.get('secret_name')
+            hero.age = formData.get('age')
+            session.add(hero)
+            session.commit()
+            session.refresh(hero)
+        return hero
+
+----
+
+### Rendering controller: Update :: Flask
+
+As mentioned in the update action class, this renderer need 2 routes each for a GET and a POSt method in order to display the specific row to be updated on UI and then to perform update opertion. The update operation interfaces with the mdn fetch call which sends in the form data and returns a dictionary in python norms. while the fetch call expects a text or a json as part of its promise execution, the update response which is in dictionary structure has to be transformed into a json object either on python side or on javascript. Upon usind the jsonify routine on python prior to sending it to UI, it did not succeed thereby entering into a error block on the UI side. So the response dictionary is passed as is to the ui where it is converted to a json where it worked out fine. Also the form data accessors request.form did not work instead request.get_json worked because the FormData API did not work on UI as specified in MDN docs. So a normal stringified json had to be passed from UI to this controller before invoking update call.
+----
+from flask import Flask, render_template, request, jsonify
+
+from update import Hero
+hs = Hero()
+app = Flask(__name__)
+
+@app.route('/specifichero/<name>')
+def specifichero(name):
+    hero = hs.getSpecificHero(name)
+    return render_template('update.html', hero=dict(hero))
+
+@app.route('/update', methods=['POST'])
+def update():
+    # formData = {
+    #     'name' : request.form["name"],
+    #     'secret_name' : request.form["secret_name"],
+    #     'age' : request.form["age"]
+    # }
+    # name = request.form["name"]
+    # secret_name = request.form["secret_name"]
+    # age = request.form["age"]
+
+    formData = request.get_json()
+
+    hero = hs.updateHero(formData)
+    print(f'update :: hero: {dict(hero)}')
+    return {"status": "success", "response": dict(hero)}
+    #
+    # return jsonify([hero.to_json() for hero in hero])
+    # return render_template('update.html', hero=hero)
+
+@app.errorhandler(500)
+def internal_error(error):
+    return "500 error"
+
+@app.errorhandler(404)
+def not_found(error):
+    return "404 error",404
+
+----
+
+### Data Class : Update
+
+----
+from sqlmodel import Field, Session, SQLModel, create_engine, select
+
+class Hero(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str
+    secret_name: str
+    age: int | None = None
+
+    def getSpecificHero(self,name):
+        engine = create_engine("sqlite:///hero.db", echo=True)
+
+        with Session(engine) as session:
+            statement = select(Hero).where(Hero.name == name)
+            hero = session.exec(statement).first()
+        return hero
+
+    def updateHero(self,formData):
+        engine = create_engine("sqlite:///hero.db", echo=True)
+
+        print(f'updateHero :: formData: {formData.get('name')}')
+
+        with Session(engine) as session:
+            statement = select(Hero).where(Hero.id == formData.get('id'))
+            results = session.exec(statement)
+            hero = results.one()
+            hero.name = formData.get('name')
+            hero.secret_name = formData.get('secret_name')
+            hero.age = formData.get('age')
+            session.add(hero)
+            session.commit()
+            session.refresh(hero)
+        print(f'updateHero :: hero: {hero}')
+
+        return hero
