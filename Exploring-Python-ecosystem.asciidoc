@@ -254,6 +254,8 @@ Update data input depends strictly on how it is passed from the client. In this 
 Several fields can be updated in a row. This is mapped to a HTML Form under which the form fields are passed to the endpoint as json object.
 They arrive as stringified json fields which can accessed by data.get calls. The mapping mechanism from a HTML form object to a SQLModel object is key for a successful update operation.
 
+----
+
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 class Hero(SQLModel, table=True):
@@ -290,7 +292,9 @@ class Hero(SQLModel, table=True):
 ### Rendering controller: Update :: Flask
 
 As mentioned in the update action class, this renderer need 2 routes each for a GET and a POSt method in order to display the specific row to be updated on UI and then to perform update opertion. The update operation interfaces with the mdn fetch call which sends in the form data and returns a dictionary in python norms. while the fetch call expects a text or a json as part of its promise execution, the update response which is in dictionary structure has to be transformed into a json object either on python side or on javascript. Upon usind the jsonify routine on python prior to sending it to UI, it did not succeed thereby entering into a error block on the UI side. So the response dictionary is passed as is to the ui where it is converted to a json where it worked out fine. Also the form data accessors request.form did not work instead request.get_json worked because the FormData API did not work on UI as specified in MDN docs. So a normal stringified json had to be passed from UI to this controller before invoking update call.
+
 ----
+
 from flask import Flask, render_template, request, jsonify
 
 from update import Hero
@@ -369,3 +373,4 @@ class Hero(SQLModel, table=True):
         print(f'updateHero :: hero: {hero}')
 
         return hero
+----
