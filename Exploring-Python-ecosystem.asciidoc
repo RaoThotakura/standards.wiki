@@ -1,5 +1,6 @@
-## Ecosystem constituents used:
+### Ecosystem constituents used:
 
+* FastAPI
 * SQLModel
 * Flask
 * Starlette
