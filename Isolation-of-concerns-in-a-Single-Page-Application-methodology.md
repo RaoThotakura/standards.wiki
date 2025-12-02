@@ -6,8 +6,9 @@ For a best use case scenario, a task is broken down into a data model which hold
 
 Here is a code sample that illustrates this concept.
 
-CONTROLLER / VIEW MODEL
+#### CONTROLLER / VIEW MODEL
 
+----
     "use strict";
 
     autoData.controller('clientController',['$rootScope','$scope','clientService','$filter','expanded_client', 
@@ -42,7 +43,9 @@ CONTROLLER / VIEW MODEL
 
     }]);
 
-SERVICE / MODEL
+----
+
+### SERVICE / MODEL
 
     "use strict";
 
@@ -111,8 +114,11 @@ SERVICE / MODEL
 	};
     }]);
 
-VIEW
+----
 
+### VIEW
+
+----
     <section class="clients" ng-if="ctrl.vm.expanded">
 		<header>
 			<h3><strong>Clients for user:</strong></h3>
@@ -152,8 +158,9 @@ VIEW
 			</div>
 		</uib-accordion>
 	</section>
+----
 
-UI ROUTER
+### UI ROUTER
 
     "use strict";
 
@@ -225,3 +232,4 @@ UI ROUTER
 				}
 		})
      });
+----
