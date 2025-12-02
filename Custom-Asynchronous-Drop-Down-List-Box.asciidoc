@@ -1,7 +1,7 @@
 There is a need to customize the default drop down list box because the HTML standard has limited options when it comes to events, support for nested elements and custom formatting. So a new custom list box is designed out of a more extensible unordered list coupled with custom anchor type links nested with each list item. The behavioral action layer can be isolated into a any kind of action designs that are better accessible. This note presents a new standard list box.
 
-***
-HTML
+### HTML
+----
  <div class="ad-acct-title-module">
 	<div class="page-control">
 	<a href="javascript:void(0)<span>Chase Rewards Visa Platinum Plus - 5352</span>
@@ -61,9 +61,11 @@ HTML
 				</div>	
 			</div>  
 
-***
-CSS
+----
 
+### CSS
+
+----
 .ad-acct-title-module {
   position: relative;
   width: 100%;
@@ -126,3 +128,4 @@ body, div, ul, ol, li, span, a {
 }
 ul li a:hover { background-color: #A4A4A4;}
 ul li.highlight { background-color: #76D7C4;}
+----
