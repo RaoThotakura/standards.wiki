@@ -12,9 +12,8 @@
 * DB Browser for SQLLite (client & server)
 * MacOS Sequoia 15.6
 
-Certain intricacies exist in rendering templates via Flask or Starlette. Both use Jinja2 Templating engine internally.
-The dictionary context object passed from the SQLModel into a HTML template has syntactical differences from Starlette and Flask rendering techs.
-Take a close look at how data objects are passed between Python class and a HTML template
+Certain intricacies exist in rendering templates via Flask and Starlette. Both use Jinja2 Templating engine internally.
+The dictionary context object passed from the SQLModel into a HTML template has syntactical differences from Starlette and Flask rendering techs. Take a close look at how data objects are passed between a Python class and a HTML template
 
 ### Data Class : Create
 
@@ -44,7 +43,7 @@ with Session(engine) as session:
 ----
 
 ### Data Class : Retrieve
-Utilize the DB agnostic Object notation to interact with the SQL Database. 
+Utilize the DB agnostic Python Object pattern to interact with the SQL Database running on SQLLite.
 Plan to test this under a PostgreSQL and observe the results.
 ----
 from sqlmodel import Field, Session, SQLModel, create_engine, select
@@ -74,7 +73,7 @@ class Hero(SQLModel, table=True):
 
 ### Rendering controller: Flask
 
-finding: the collection object passed from sqlmodel to html template is a list object. Jinja template expect a dict object.
+Finding: The collection object passed from sqlmodel to html template is a list object in Flask. Jinja template expects a dict object.
 That's why the data object is casted into dict as shown below.
 
 ----
@@ -155,7 +154,7 @@ To start server : flask --app renderFlask run --debug
 
 ### Base class 
 
-That acts as a FastAPI support class to register API endpoints whose signatures can looked up in swagger.
+That acts as a FastAPI base class to register API endpoints whose signatures can looked up in swagger.
 ----
 class Exercises:
     def fib(self):
@@ -211,7 +210,7 @@ e.tablePrint()
 
 ----
 
-### FastAPI endpoint on top of Base Class
+### FastAPI endpoint on top of above Base class
 
 ----
 
@@ -251,9 +250,9 @@ def read_render ():
 
 ### Data Class : Update
 Update action involves retrieve the specific row to update and then make a update using DB agnostic approach.
-Update data input depends strictly on how it is passed from the client. In this case, it is a MDN Fetch call.
+Update action expects data input strictly on what UI pattern is used when it is passed from the client. In this case, it is a MDN Fetch call.
 Several fields can be updated in a row. This is mapped to a HTML Form under which the form fields are passed to the endpoint as json object.
-They arrive as stringified json fields which can accessed by data.get calls. The mapping mechanism from a HTML form object to a SQLModel object is key for a successful update operation.
+The form fields arrive as stringified json fields which can accessed by data.get calls. The mapping mechanism from a HTML form object to a SQLModel object is key for a successful update operation. During the validation it is found the FormData API did not work as expected in Chrome may be due to underlying HTML form being rendered by means of Flask macros.
 
 ----
 
@@ -292,7 +291,7 @@ class Hero(SQLModel, table=True):
 
 ### Rendering controller: Update :: Flask
 
-As mentioned in the update action class, this renderer need 2 routes each for a GET and a POSt method in order to display the specific row to be updated on UI and then to perform update opertion. The update operation interfaces with the mdn fetch call which sends in the form data and returns a dictionary in python norms. while the fetch call expects a text or a json as part of its promise execution, the update response which is in dictionary structure has to be transformed into a json object either on python side or on javascript. Upon usind the jsonify routine on python prior to sending it to UI, it did not succeed thereby entering into a error block on the UI side. So the response dictionary is passed as is to the ui where it is converted to a json where it worked out fine. Also the form data accessors request.form did not work instead request.get_json worked because the FormData API did not work on UI as specified in MDN docs. So a normal stringified json had to be passed from UI to this controller before invoking update call.
+As mentioned in the update action class, this renderer needs 2 routes 1 each for a GET and a POST method in order to display the specific row to be updated on UI and then to perform update operation. The update operation interfaces with the MDN fetch API call which sends in the form data and returns a dictionary in Python dict type. While the fetch call expects a text or a json as part of its promise execution, the update response which is in dictionary structure has to be transformed into a json object either on python side or on javascript. Upon using the jsonify routine on Python/Flask prior to sending it to UI, it did not work instead entered into a error block on the UI side. So the response dictionary is passed as is to the ui where it is converted to a json where it worked out fine. Also the form data accessors method request.form did not work instead request.get_json worked because the FormData API did not work on UI as specified in MDN docs. So a normal stringified json had to be passed from UI to this controller before invoking update call.
 
 ----
 
