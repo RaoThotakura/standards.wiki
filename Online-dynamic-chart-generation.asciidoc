@@ -28,13 +28,8 @@ public class multipleGraph extends java.applet.Applet {
     private ImageObserver imgObsrvr; // variable of ImageObserver type.
     private Image myImage; // vanable of Image type for drawing the graph
     private double tmpVal[]; // for holding the sorted input values
-    private int j=0:
-    private int intLines=0.
-    private String strl:
-    private String str2;
-    private String str3;
-    private String str4;
-    private String strS;
+    private int j=0;
+    private int intLines=0;
     private int columns=0; // number of days for which data is present.
     private Properties printprefs = new Properties; // store user preferences
     public String strBrowser;
