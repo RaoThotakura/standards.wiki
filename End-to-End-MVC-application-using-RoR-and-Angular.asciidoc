@@ -1,0 +1,445 @@
+First ever MVC framework on server side using Ruby on Rails ecosystem and integrating the UI part with an early version of Angular based MVC application. Goal is to evaluate server side rendering of HTML that is linked with angular constructs and study the full life cycle of the generation of html.
+
+### Ruby on Rails Parts
+
+#### Model
+----
+class Articles < ActiveRecord::Base
+ attr_accessible :title, :text
+ attr_accessible :query
+end
+----
+#### View
+
+Here additional UI libraries like Prototype.js is also utilized to validate the execution and cross browser compatibilities.
+
+new.html.erb
+
+----
+<!DOCTYPE html>
+<html ng-app="creditListApp">
+  <head>
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <title>First AJAX on Rails</title>	
+	<%= stylesheet_link_tag "articles/styles.css", :media => "screen", :cache => false %>
+    <%= javascript_include_tag 'articles/prototype.js', :cache => false %>
+	<%= javascript_include_tag 'articles/effects.js', :cache => false %>
+	
+	<%= javascript_include_tag 'https://ajax.googleapis.com/ajax/libs/angularjs/1.3.8/angular.min.js' %>
+	<%= javascript_include_tag 'https://ajax.googleapis.com/ajax/libs/angularjs/1.3.8/angular-resource.js' %>
+	
+	<%= javascript_include_tag 'articles/controllers.js', :cache => false %>
+	
+    <script type="text/javascript">
+      function about() {
+        if (Element.empty('about-content')) {
+          new Ajax.Updater('about-content', 'info/properties', {
+            method:     'get',
+            onFailure:  function() {
+				Element.classNames('about-content').add('failure')
+			},
+            onComplete: function() {
+				new Effect.BlindDown('about-content', {duration: 0.25})
+			}
+          });
+        } else {
+          new Effect[Element.visible('about-content') ? 
+            'BlindUp' : 'BlindDown']('about-content', {duration: 0.25});
+        }
+      }
+	 function live(article_form) {
+        if (Element.empty('live-content')) {
+          new Ajax.Updater('live-content', 'content', {
+            method:     'post',
+            onFailure:  function() {
+				Element.classNames('live-content').add('failure')
+			},
+            onComplete: function() {
+				new Effect.BlindDown('live-content', {duration: 0.25})
+			},
+			parameters: Form.serialize(article_form)
+          });
+        } else {
+          new Effect[Element.visible('live-content') ? 
+            'BlindUp' : 'BlindDown']('live-content', {duration: 0.25});
+        }
+      }	  
+    </script>
+  </head>
+  <body>
+       <div id="content">
+        <div id="header" class="header">
+          <h1>Welcome aboard</h1>
+          <h2>You&rsquo;re riding Ruby on Rails!</h2>
+        </div>
+		<div id="header" class="rao">
+			<h3>Welcome</h3>
+			<h1>Mr.Rao S. Thotakura</h1>	
+		</div> 
+		<% form_for :article, @article, :url => {:action => "content"}, :html => {:id => 'person_form', :onsubmit => 'live(this); return false;'} do |article_form| %>
+			<p>
+				<%= article_form.label :title, "Title of Article" %><br>
+				<%= article_form.text_field :title %>
+			</p>
+			<p>
+				<%= article_form.label :text, "Article Text" %><br>
+				<%= article_form.text_area :text %>
+			</p>
+			<p>
+				<%= article_form.submit :Submit%>
+			</p>
+		<% end %>
+		</div>
+		 <div id="content">
+			<% form_tag('retrieve',:method => :post) do -%>
+				<div><%= submit_tag 'About your application&rsquo;s environment', :onclick => 'about(); return false;'%></div>
+			<% end -%>
+		</div>
+		<div id="content">
+			<div id="about">
+				<h3><a href="info/properties/" onclick="about(); return false">About your application&rsquo;s environment</a></h3>
+					<div id="about-content" style="display: none">
+				</div>
+			</div>		
+		</div>
+		<div id="content">
+			<div id="live">
+				<div id="live-content" style="display: none"></div>
+			</div>		
+		</div>
+		<div id="content" ng-controller="CreditListController" pic="sai">
+			<h2>Angular MVC Framework</h2>
+			<p>
+				<%= label(:search, :credit, "Search") %><br>
+				<input id="search_credit" name="search[credit]" size="30" type="text" ng-model="search">
+			</p>
+			<p>
+				<%= label(:sort, :credit, "Sort by") %><br>						
+				<select id="sort_credit" name="sort[credit]" ng-model="orderProp">
+				  <option value="code">Abbreviational</option>
+				  <option value="name">Alphabetical</option>
+				</select>
+			</p>
+			<table border="1">
+				<tr ng-repeat="credit in credits | filter:search | orderBy : orderProp">
+					<td><img ng-src="{{ credit.name | checkmark }}"></td>
+					<td>{{ credit.code }}</td>
+					<td>{{ credit.name }}</td>
+				</tr>
+			</table>
+			<table border=1>
+				<tr ng-repeat="i in [20,22,24,30,32,34,40,42,44,50,52,54,60,65,70,73]">
+					<td>{{i}} * 2025 =</td>
+					<td>{{ i * 2025 }}</td>
+				</tr>
+			</table>			
+			<p>Total credits : {{ credits.length }}</p>			
+		</div>
+		
+		<div id="content" ng-controller="CreditListControllerII" pic="sai">
+			<h2>Angular MVC Framework with CREDIT high level service</h2>
+			<p>
+				<%= label(:search, :credit, "Search") %><br>
+				<input id="search_credit" name="search[credit]" size="30" type="text" ng-model="search">
+			</p>
+			<p>
+				<%= label(:sort, :credit, "Sort by") %><br>						
+				<select id="sort_credit" name="sort[credit]" ng-model="orderProp">
+				  <option value="code">Abbreviational</option>
+				  <option value="name">Alphabetical</option>
+				</select>
+			</p>
+			<table border="1">
+				<tr ng-repeat="credit in credits | filter:search | orderBy : orderProp">
+					<td><img ng-src="{{ credit.name | checkmark }}"></td>
+					<td>{{ credit.code }}</td>
+					<td>{{ credit.name }}</td>
+				</tr>
+			</table>
+						
+			<p>Total credits : {{ credits.length }}</p>			
+		</div>		
+  </body>
+</html>
+----
+
+list.html.erb
+
+----
+<div id="content"  ng-controller="CreditListController" pic="sai">
+	<h2>Angular MVC Framework</h2>
+	<p>
+		<%= label(:search, :credit, "Search") %><br>
+		<input id="search_credit" name="search[credit]" size="30" type="text" ng-model="search">
+	</p>
+	<p>
+		<%= label(:sort, :credit, "Sort by") %><br>						
+		<select id="sort_credit" name="sort[credit]" ng-model="orderProp">
+		  <option value="code">Abbreviational</option>
+		  <option value="name">Alphabetical</option>
+		</select>
+	</p>
+	<table border="1">
+		<tr ng-repeat="credit in credits | filter:search | orderBy : orderProp">
+			<td>{{ credit.code }}</td>
+			<td>{{ credit.name }}</td>
+		</tr>
+	</table>
+	<table border=1>
+		<tr ng-repeat="i in [20,22,24,30,32,34,40,42,44,50,52,54,60,65,70,73]">
+			<td>{{i}} * 2025 =</td>
+			<td>{{ i * 2025 }}</td>
+		</tr>
+	</table>			
+	<p>Total credits : {{ credits.length }}</p>			
+</div>
+----
+
+#### Controller
+articles_controller.rb
+
+----
+class ArticlesController < ApplicationController 
+	def new
+		@article  = Article.new
+	end
+	#
+	# Approach I : define the action same as in the form_for action attribute
+	# Let Rails automatically render the action.html.erb after instantiating the parameters into a instance variable
+	#
+	#def index
+	#	@article = params[:article]
+	#end
+	#
+	# Approach II : define the action same as in the form_for action attribute
+	# Let Rails automatically render a different view (index.html.erb) within the same controller
+	# after instantiating the parameters into a instance variable
+	#	
+	def create
+		@article = params[:article]
+		render "index"
+	end
+	#
+	# Approach III : define the action same as in the form_for action attribute
+	# Let Rails automatically render a inline view from within the same controller
+	# after instantiating the parameters into a instance variables and invoking a custom HTML (toHtml) method
+	#		
+	def content
+		@article = params[:article]
+		article = Article.new
+		title = @article[:title]
+		text = @article[:text]
+		render :inline => article.toHtml(title,text)
+	end
+	#
+	# serving up json file
+	# fetch?query=credits.json
+	#
+	def fetch
+		# @credit = params[:query]
+		
+		@credit = fetch_credits_params
+		render :partial => @credit
+	end	
+	
+	private
+		def fetch_credits_params
+			filename = "500.html"
+			# params.require(:fetch).permit(:query)
+			render :partial => filename, :status => 500
+		end
+end
+
+class Article
+  def initialize
+  end 
+  def title
+  end
+  def text
+  end
+  def submit
+  end
+  def toHtml(title,text)
+	'<table>'.tap do |table|
+     table << %(<tr><td class="name">#{CGI.escapeHTML(title.to_s)}</td>)
+     table << %(<td class="value">#{CGI.escapeHTML(text.to_s)}</td></tr>)
+     table << '</table>'
+	 end
+  end 
+end
+----
+
+info_controller.rb
+
+----
+class InfoController < ApplicationController
+  def new
+	render :text => '<p>Hitting infocontroller</p>'
+  end
+  def create
+	render :text => '<p>Hitting infocontroller</p>'
+  end 
+  def properties
+    if consider_all_requests_local || local_request?
+      render :inline => Rails::Info.to_html
+    else
+		render :text => '<p>For security purposes, this information is only available to local requests.</p>', :status => 500
+    end
+  end
+end
+
+class Info
+  def initialize
+  end 
+  def properties
+  end 
+end
+----
+
+application_controller.rb
+----
+# Filters added to this controller apply to all controllers in the application.
+# Likewise, all the methods added will be available for all controllers.
+class ApplicationController < ActionController::Base
+  helper :all # include all helpers, all the time
+  protect_from_forgery # See ActionController::RequestForgeryProtection for details
+
+  # Scrub sensitive parameters from your log
+  # filter_parameter_logging :password
+end
+----
+live_controller.rb
+----
+class LiveController < ApplicationController
+  def new
+	@live = Live.new
+  end
+  def content
+	@article = Article.new
+	@article = params[:article]
+	@live = Live.new
+	render :inline => Live.to_html (@article[:title],@article[:text])
+  end
+end
+
+class Live
+  def initialize
+  end 
+  def content
+  end 
+  def to_html (title,text)
+      '<table>'.tap do |table|
+			table << %(<tr><td class="name">#{CGI.escapeHTML(title.to_s)}</td>)
+            table << %(<td class="value">#{CGI.escapeHTML(text.to_s)}</td></tr>)	
+			table << '</table>'
+        end
+  end  
+end
+
+class Article
+  def initialize
+  end
+end
+
+----
+### Angular Parts
+#### Controller
+
+----
+/**
+var credits = [
+{'code' : 'EMATH', 'name' : 'Engineering Mathematics'},
+{'code' : 'EPHY', 'name' : 'Engineering Physics'},
+{'code' : 'ECHEM', 'name' : 'Engineering Chemistry'},
+{'code' : 'EME', 'name' : 'Elements of Mechanical Engineering'}, 
+{'code' : 'ECE', 'name' : 'Elements of Civil Engineering'},
+{'code' : 'EEE', 'name' : 'Elements of Electrical Engineering'},
+{'code' : 'EMC', 'name' : 'Engineering Mechanics'},
+{'code' : 'EDW', 'name' : 'Engineering Drawing'},
+{'code' : 'MPR', 'name' : 'Mathematics, Probability & Random Processes'},
+{'code' : 'DMS', 'name' : 'Discrete Mathematics Structures'},
+{'code' : 'CONM', 'name' : 'Computer Oriented Numerical Methods'},
+{'code' : 'DIG', 'name' : 'Introduction to Digital Computer Design'},
+{'code' : 'EDC', 'name' : 'Electronics Devices and Circuits'},
+{'code' : 'PASC', 'name' : 'Introduction to Programming in Pascal'},
+{'code' : 'DSC', 'name' : 'Data Structures'},
+{'code' : 'NFW', 'name' : 'Networks and Fields'},
+{'code' : 'PPL', 'name' : 'Principles of Programming Languages'},
+{'code' : 'COR', 'name' : 'Computer Organization'},
+{'code' : 'LP', 'name' : 'Language Processors (System Programming)'},
+{'code' : 'MuP', 'name' : 'Introduction to Microprocessors'},
+{'code' : 'LCT', 'name' : 'Linear Control Theory'},
+{'code' : 'EC2', 'name' : 'Electronics Circuits-II'},
+{'code' : 'DPFS', 'name' : 'Data Processing, File Structures in COBOL'},
+{'code' : 'CTT', 'name' : 'Communication Theory and Techniques'},
+{'code' : 'OS', 'name' : 'Operating Systems'},
+{'code' : 'TCS', 'name' : 'Theory of Computer Science'},
+{'code' : 'CNW', 'name' : 'Computer Networks'},
+{'code' : 'DBMS', 'name' : 'Database Management Systems'},
+{'code' : 'SDIC', 'name' : 'System Design Using Integrated Circuits'},
+{'code' : 'AI', 'name' : 'Artificial Intelligence'},
+{'code' : 'CG', 'name' : 'Computer Graphics'},
+{'code' : 'SIM', 'name' : 'Design and Simulation of Analog Circuits'},
+{'code' : 'EIM', 'name' : 'Engineering Economics & Industrial Management'}
+];
+*/
+
+angular.module('creditListFilters', []).filter('checkmark', function() {
+	return function(input) {
+		return input.indexOf("Eng") ? '../../images/sais.min.png' : '../../images/rao.min.png';
+	};
+});
+
+var creditServices = angular.module('creditServices', ['ngResource']);
+
+creditServices.factory('CREDIT', ['$resource',
+  function($resource) {
+	  return $resource('fetch', {}, { 
+	   query: {method: 'GET', params: {query:'credits.json'}, isArray:true}
+	   });
+  }]);
+
+/**
+var creditListApp = angular.module('creditListApp', ['creditListFilters']);
+
+creditListApp.controller('CreditListController',
+	function ($scope, $http) {
+		$http.get('fetch?query=credits.json').success(function(data) { 
+			$scope.credits = data.splice(0,10);
+	});
+	$scope.orderProp='';
+});
+
+
+var creditListApp = angular.module('creditListApp', ['creditListFilters','creditServices']);
+
+creditListApp.controller('CreditListControllerII',  ['$scope','CREDIT',
+	 function ($scope, CREDIT) {
+		$scope.credits = CREDIT.query(); 
+		$scope.orderProp = 'code';
+}]);
+
+
+angular.module('creditListApp', ['creditListFilters','creditServices'])
+ .controller('CreditListControllerII',  ['$scope','CREDIT',function ($scope, CREDIT) {
+		 $scope.credits = CREDIT.query(); 
+		 $scope.orderProp = 'code';
+	 }]);
+
+*/
+
+
+angular.module('creditListApp', ['creditListFilters','creditServices'])
+.controller('CreditListController',
+	 function ($scope, $http) {
+		 $http.get('fetch?query=credits.json').success(function(data) { 
+		   $scope.credits = data.splice(0,10);
+		   });
+		 $scope.orderProp='';
+	 })
+.controller('CreditListControllerII',  ['$scope','CREDIT',
+	 function ($scope, CREDIT) {
+		$scope.credits = CREDIT.query(); 
+		$scope.orderProp = 'code';
+	 }])
+----
