@@ -86,15 +86,15 @@ public class multipleGraph extends java.applet.Applet {
     
         mgraph.setMaxMin(tmpVal,intLines); //here 4 is number of line mgraphs, which should be dynamic
         mgraph.setMidpointY();
-        setSize(intWidth,intHeight)://Set the size of graph area to 600 pixels height and 550 pixels wide.
-        setBackground (color): // set the background color of the graph to White.
+        setSize(intWidth,intHeight); //Set the size of graph area to 600 pixels height and 550 pixels wide.
+        setBackground (color); // set the background color of the graph to White.
         myImage = this.createlmage(intWidth, intHeight);
     }
 
     void print() {
         if (strBrowser.equals("Netscape")) { // if the browser on client computer is Netscape
         // Create a permission to access print resources on client computer using PrivilegeManager class in java40.jar
-            if (dblVersion == 7.0 // for Netscape 7.0 follow Java 2 Securty Model
+            if (dblVersion == 7.0) // for Netscape 7.0 follow Java 2 Securty Model
                 permission = new java.lang.RuntimePermission("queuePrintJob", "read");
             if (dblVersion == 4.5 || dblVersion == 4.7) { // for Netscape 4.5 & 4.7 follow Netscape Security Model
                 try {
@@ -116,7 +116,7 @@ public class multipleGraph extends java.applet.Applet {
     }
  
     public void paint(Graphics g) {
-        generateImage(g):
+        generateImage(g);
     }
     
     private int getData(String varType,String data, String delim) {
@@ -124,7 +124,7 @@ public class multipleGraph extends java.applet.Applet {
         StringTokenizer strinput = new StringTokenizer(data,delim);
         while (strInput.hasMoreTokens()) //for extracting each token and storing in the array.
         { //convert the String object type data in the token into Double object type
-            Double dblData = Double.valueOf(strInput.nextToken()):
+            Double dblData = Double.valueOf(strInput.nextToken());
             if (varType.equals ("local") {
                 tmpVal[j] = dblData.doubleValue();
             } else {
@@ -151,7 +151,7 @@ public class multipleGraph extends java.applet.Applet {
 
 ----
 import java.awt.Graphics;
-import java.awt. Color;// for using Graphics library to draw strings, lines, etc.
+import java.awt.Color;// for using Graphics library to draw strings, lines, etc.
 import java.awt.Font;// for assigning different as per client requirement to various boxes, lines, words.
 import java.lang.String;// for using a fixed Font and style with all the text in the graph area. for string manupulation classes.
 import java.util.Date; // for creating date arrays from string data.
@@ -162,9 +162,9 @@ public class Graph {
     private double values];
     private int arrDN_X[]; // holds the input data from the ASP page through PARAM tag.
     // X Cords of DN graph
-    private int arrDN Y[]:// Y Cords of DN graph
+    private int arrDN_Y[]:// Y Cords of DN graph
     private int arrConexp_X[];// X Cords of Constrained EX-POST graph
-    private int arrConexp_Y[] // Y Cords of Constrained EX-POST graph
+    private int arrConexp_Y[]; // Y Cords of Constrained EX-POST graph
     
     private int arrConff_X[]; // X Cords of Constrained 50/50 graph
     private int arrConff_Y[]; // Y Cords of Constrained 50/50 graph
@@ -182,17 +182,17 @@ public class Graph {
     private int intNextCord; // number of coordinates across Y Axis.
     private double dblNextIncr; // increment value across Y Axis
     private int intNextX; // Location where next index point on X Axis is drawn
-    private int intNextDate: // increment in days upon which next date is printed on X Axis
+    private int intNextDate; // increment in days upon which next date is printed on X Axis
     private int intXCord_1; // X Cordinate of left corner of graph outline
     private int intYCord_1;// Y Cordinate of top corner of graph outline
     private int intXCord_2; // X Cordinate of right corner of graph outline
-    private int intYCord_2: // Y Cordinate of bottom corner of graph outline
+    private int intYCord_2; // Y Cordinate of bottom corner of graph outline
     private int intYear; // contains year in YYYY format for any date.
     private int intMonth; // contains month in MM format for any date.
     private int tmpMonth; // contains month in MM format for any date.
     private int intDay; // contains day in DD format for any date.
     private int intDays; // contains number of days between any two gives dates.
-    private double max: // contains maximum positive value
+    private double max; // contains maximum positive value
     private double dblMinval; // contains least negative value
     private double dblMaxval; // contains greatest positive value
     private Font titlefont; // variable of Font type throughout the graph.
@@ -211,7 +211,7 @@ public class Graph {
     private String strEnd; // string containing start date of printing the graph.
     private GregorianCalendar objGc; // variable for performing Date operations.
     private Date dteToday; // contains start date converted to Date object type.
-    private String strPortl;
+    private String strPort1;
 
     private String strPort2;
     private String strPort3;
@@ -230,7 +230,7 @@ public class Graph {
         dates = new String[intColumns];// for the purpose of debugging.
         arrDN_X = new int[intColumns];// across X Axis for DN.
         arDN_Y = new int[intColumns];// across Y Axis for DN.
-        arrConexp_X = new int[ intColumns];// across X Axis for CONSTRAINED EX-POST.
+        arrConexp_X = new int[intColumns];// across X Axis for CONSTRAINED EX-POST.
         arrConexp_Y = new int[intColumns];// across Y Axis for CONSTRAINED EX-POST.
         if (intLines > 2) { // if the graph contains 4, 5 lines then initialize the 3rd, 4th arrays.
             arrConff_X = new int[intColumns]; // across X Axis for CONSTRAINED 50/50.
@@ -239,7 +239,7 @@ public class Graph {
             arrConexa_Y = new int[intColumns];// across Y Axis for CONSTRAINED EX-ANTE.
         }
         if (intLines > 4) { // if the graph contains 5 lines then initialize the 5th array.
-        arrSP_X = new int(intColumns];// across X Axis for S & P BARRA GROWTH.
+        arrSP_X = new int(intColumns]; // across X Axis for S & P BARRA GROWTH.
         arrSP_Y = new int[intColumns]; // across Y Axis for S & P BARRA GROWTH.
         intXCord_1 = intX1; // initialize the xCo-ordinate where the Horizontal line starts
         intXCord_2 = intX2; // initialize the xCo-ordinate where the Horizontal line ends
@@ -249,9 +249,9 @@ public class Graph {
         titlefont = new Font("Arial",Font.BOLD,12):
         // Arial font with bold face of size 12 px
         copyfont = new Font(" Arial",Font.BOLD,10); // Arial font with bold face of size 10 px
-        hdrfont = new Font("Arial",Font.BOLD,15);// Arial font with bold face of size 10 px
-        colorDn = new Color (0,0,255);// color for lines and cord points of DN graph
-        colorConff = new Color(0,255,0);// color for lines and cord points of Conff graph
+        hdrfont = new Font("Arial",Font.BOLD,15); // Arial font with bold face of size 10 px
+        colorDn = new Color (0,0,255); // color for lines and cord points of DN graph
+        colorConff = new Color(0,255,0); // color for lines and cord points of Conff graph
         colorConexa = new Color(255,0,0);// color for lines and cord points of Conexa graph
         colorSpbg = new Color(0,240,234);// color for lines and cord points of Spbg graph
         colorLabels = new Color(64,0,128);
@@ -278,13 +278,13 @@ public class Graph {
     { strPort3 = vValue; }
 
     private String getPort3()
-    { retum strPort3: }
+    { return strPort3: }
 
     public void setPort4 String vValue)
     { strPort4 = vValue; }
 
     private String getPort4()
-    {retum strPort4;}
+    {return strPort4;}
 
     public void setPortS(String vValue)
     { strPort5 = vValue: }
@@ -295,7 +295,7 @@ public class Graph {
     /** This method is called to return the date in Date(year,month,day) format from String(date). */
     private Date setDate(String date) {
         // split the date string into individual units based on / seperator
-        StringTokenizer strinput = new StringTokenizer(date," /");
+        StringTokenizer strinput = new StringTokenizer(date,"/");
         for (int i=1;i<=3;i++) { // loop through each of unit of date.
             //convert the String object type data in the token into Integer object type
             Integer intData=Integer.valueOf(strInput.nextToken));
@@ -318,7 +318,7 @@ public class Graph {
     private void drawHeading(Graphics g) {
         int yVal=0;
         g.setColor(colorLabels);
-        8.setFont(hdrfont);:
+        g.setFont(hdrfont);
         yVal = (intYCord_1-30)-25;
         g.drawString ("Cumulative Returns "+strStart+"-"+strEnd,160,yVal);
         yVal = (intYCord_1-30)-10;
@@ -339,7 +339,7 @@ public class Graph {
     input date in String object type by calling setDate function.*/
     public void setLabels(String date, int intLoc) {
         labels[intLoc]= setDate (date);
-        dates[ intLoc]= date;
+        dates[intLoc]= date;
         if (intLoc == (intColumns-1)) // the last date in input is taken as end date.
             strEnd = date;
     }
@@ -414,7 +414,7 @@ public class Graph {
     method calls drawLinechart method using the final elements in x,y coordinates arrays, graph name, color to be used
     for the lines and coordinate points...*/
     private void getCoordinates(Graphics g, int numGraphs) {
-        int k=0:
+        int k=0;
         int 1=0;
         int m=0;
         int n=0;
@@ -447,7 +447,7 @@ public class Graph {
                // compute x,y coordinates for CON-EX ANTE chart based on every 8th value in input data starting from value 3.
             } else if (¡ % numGraphs==3 && numGraphs > 3) {
                 arConexa_X[n] = arrConff_X[n];
-                arrConexa_Y[n] = deriveYCoord(values[i]):
+                arrConexa_Y[n] = deriveYCoord(values[i]);
                 n++;
                 // compute x,y coordinates for S&P BARRA GROWTH chart based on every 9th value in input data starting from value 4
             } else if (i % numGraphs==4 && numGraphs > 4) {
@@ -494,11 +494,11 @@ public class Graph {
 
     private int funFixspace(int xCord, double dblVal) {
         int xPos=0;
-        if (dbIVal >= 0.0 && dbIVal < 10.0)
+        if (dblVal >= 0.0 && dblVal < 10.0)
             xPos = xCord + 4:
         if (dblVal > 9.9) // for all positive value > 9.9 like 10.0 and so on
             xPos = xCord - 7;
-        if (dbIVal <-1.0 && dbIVal > -9.9) // for all negative values < -1.0 like -2.0 and so on.
+        if (dblVal <-1.0 && dblVal > -9.9) // for all negative values < -1.0 like -2.0 and so on.
             xPos = xCord + 1;
         if (dblVal <-9.9) // for all negative values <-9.9 like -10.0 and so on.
             xPos = ×Cord - 7; 
@@ -652,9 +652,9 @@ public class Graph {
         g.setFont(titlefont); // set the font for printing strings in legend box.
 
         if (intGraphs <= 2)
-            tmpLen = getPort20.length; // get the length of string for graph.
+            tmpLen = getPort2().length; // get the length of string for graph.
         else if (intGraphs <= 4) // get the length of string for graph.
-            tmpLen = maxLength(getPort10.lengthO.getPort20.lengthO,getPort30.length0);
+            tmpLen = maxLength(getPort1().length().getPort2().length(),getPort3().length());
         else if (intGraphs > 4)
             tmpLen = maxLength(getPort1O.length().getPort2().length().getPort3().length().getPort4().length().getPort5().length());
         // get the length of string for graph.
@@ -723,9 +723,9 @@ public class Graph {
     private void drawOval(Graphics g, Color color,int ×CordImg, int yCordImg,int width,int height,int incr) {
         g.setColor(color); // set the color to Red for graph shape.
         // draw a oval for representing graph at x,y of width W and height H
-        B.drawOval(×CordImg-S.yCordImg+incr,width,height);
+        g.drawOval(×CordImg-S.yCordImg+incr,width,height);
         // fill the oval created earlier with red color for graph shape.
-        g. fillOval(×CordImg-4,yCordImg+incr,width-1,height-1);
+        g.fillOval(×CordImg-4,yCordImg+incr,width-1,height-1);
     }
 
     private void drawBullet(Graphics g, Color color,int ×CordImg,int yCordImg, int width,int height, int incr) {
