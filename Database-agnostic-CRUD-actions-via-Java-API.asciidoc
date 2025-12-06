@@ -127,6 +127,7 @@ public class InventoryAdjust {
 ----
 
 ### RelationalView Class : InventoryAdjustRview
+
 This is the object mapping representation between data access object and the database. It contains the definitions of tables, joins, where clause, and then the class mapping between java data type and database type (Oracle in this case). It dictates how the data from DB is mapped into the object type. It is used as a reference in the data handler class that actually contains the SQL equivalent call to cover the db data and pass it on to the pojo class defined above.
 
 ----
@@ -166,11 +167,11 @@ relationalview InventoryAdjustRview {
             qoh = INTEGER p2p_inv.WEIGHT;
             location = VARCHAR p2p_loc.CITY;
             jobTitle = VARCHAR p2p_job.JOB TITLE;
-            internalId = VARCHAR p20_ job.INTERNAL_ ID:
+            internalId = VARCHAR p2p_ job.INTERNAL_ ID:
             endUse = VARCHAR p2p_job.END USE;
             allocated = INTEGER p2p_job.ALLOCATED;
             unallocated = INTEGER p2p_job.UNALLOCATED;
-            rollNumber = VARCHAR p2P_job.ROLL_NUMBER;
+            rollNumber = VARCHAR p2p_job.ROLL_NUMBER;
             sku = VARCHAR p2p_job.SKU;
             car_no = VARCHAR p2p_job.VEHICLE NUMBER;
             manifest_no = VARCHAR p2p_job.MANIFEST NUMBER;
@@ -209,7 +210,7 @@ public class InventoryAdjustHandler {
     public void setSubmit (String sub) {submit = sub;}
     public String getQuery () { return query; }
     public void setQuery (String sub){ query = sub; }
-    public void setRVManager (RelationalViewManager pRVManager) { this. RVManager = pRVManager;}
+    public void setRVManager (RelationalViewManager pRVManager) { this.RVManager = pRVManager;}
     public RelationalViewManager getRVManager () {return RVManager; }
 
     public void set Inventory (InventoryAdjust [] inventory) { this. inventory = inventory; }
@@ -218,10 +219,10 @@ public class InventoryAdjustHandler {
     {
         try {
         RelationalView mRView = RVManager.getRelationalView ("InventoryAdjustRview");
-        inventory = (InventoryAdjust []) mRView.select ();
+        inventory = (InventoryAdjust[]) mRView.select();
         System.out println ("Selected array length*** " + inventory. length+ "..."+ inventory[0]); 
         } catch (Exception e) {
-            e.printStackTrace () ; return false;
+            e.printStackTrace (); return false;
         }
         return true;
     }
