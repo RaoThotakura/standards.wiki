@@ -162,20 +162,20 @@ relationalview InventoryAdjustRview {
             diameter = INTEGER p2p_ordr.DIAMETER;
             coreSize = VARCHAR p2p_ordr.CORE_SIZE;
             coreTyp = VARCHAR p2p_core_typ.DESCRIPTION;
-            notched = VARCHAR p2p_ notched.DESCRIPTION;
+            notched = VARCHAR p2p_notched.DESCRIPTION;
             recycled = VARCHAR p2p_ordr.RECYCLED_YN;
             qoh = INTEGER p2p_inv.WEIGHT;
             location = VARCHAR p2p_loc.CITY;
-            jobTitle = VARCHAR p2p_job.JOB TITLE;
-            internalId = VARCHAR p2p_ job.INTERNAL_ ID:
-            endUse = VARCHAR p2p_job.END USE;
+            jobTitle = VARCHAR p2p_job.JOB_TITLE;
+            internalId = VARCHAR p20_ job.INTERNAL_ID:
+            endUse = VARCHAR p2p_job.END_USE;
             allocated = INTEGER p2p_job.ALLOCATED;
             unallocated = INTEGER p2p_job.UNALLOCATED;
-            rollNumber = VARCHAR p2p_job.ROLL_NUMBER;
+            rollNumber = VARCHAR p2P_job.ROLL_NUMBER;
             sku = VARCHAR p2p_job.SKU;
-            car_no = VARCHAR p2p_job.VEHICLE NUMBER;
-            manifest_no = VARCHAR p2p_job.MANIFEST NUMBER;
-            recv_date = DATE p2p_job.RECEIVED DATE;
+            car_no = VARCHAR p2p_job.VEHICLE_NUMBER;
+            manifest_no = VARCHAR p2p_job.MANIFEST_NUMBER;
+            recv_date = DATE p2p_job.RECEIVED_DATE;
             price = INTEGER p2p_job.PRICE;
         }
     }
