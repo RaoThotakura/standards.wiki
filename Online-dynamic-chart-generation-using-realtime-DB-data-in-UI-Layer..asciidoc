@@ -10,6 +10,7 @@ The toolkit involves:
 * Image
 * ImageObserver
 * netscape.security.PrivilegeManager
+* java.lang.RuntimePermission
 
 ### multipleGraph.java
 ----
