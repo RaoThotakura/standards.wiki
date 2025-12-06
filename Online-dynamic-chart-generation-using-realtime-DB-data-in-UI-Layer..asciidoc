@@ -377,9 +377,6 @@ public class Graph {
         }
     }
 
-
-    /** ToDo upwards from here */
-
     /* This method is the starting point for drawing graph called by singleGraphl and multipleGraph classes…*/
     public void drawGraph(Graphics g, int numGraphs) {
         drawHeading(g);
