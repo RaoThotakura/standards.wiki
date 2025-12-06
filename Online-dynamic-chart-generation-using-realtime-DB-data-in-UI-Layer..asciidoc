@@ -162,7 +162,7 @@ public class Graph {
     private double values];
     private int arrDN_X[]; // holds the input data from the ASP page through PARAM tag.
     // X Cords of DN graph
-    private int arrDN_Y[]:// Y Cords of DN graph
+    private int arrDN_Y[]; // Y Cords of DN graph
     private int arrConexp_X[];// X Cords of Constrained EX-POST graph
     private int arrConexp_Y[]; // Y Cords of Constrained EX-POST graph
     
