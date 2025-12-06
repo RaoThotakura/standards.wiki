@@ -153,9 +153,9 @@ relationalview InventoryAdjustRview {
             category = VARCHAR s_prod_cat.CATEGORY;
             mill = VARCHAR s_prod_cat.MILL_NAME;
             prodBrand = VARCHAR s_prod_cat.PRODUCT_BRAND;
-            finish = VARCHAR s_prod_cat. FINISH;
-            color = VARCHAR s_prod_cat. COLOR:
-            basisWeight = VARCHAR s_prod_cat. BASIS_WEIGHT;
+            finish = VARCHAR s_prod_cat.FINISH;
+            color = VARCHAR s_prod_cat.COLOR:
+            basisWeight = VARCHAR s_prod_cat.BASIS_WEIGHT;
             basisSize = VARCHAR s_prod_cat.BASIS_SIZE;
 
             rollSize = INTEGER p2p_ordr.ROLL_SIZE;
