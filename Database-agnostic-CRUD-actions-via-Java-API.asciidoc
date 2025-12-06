@@ -181,7 +181,7 @@ relationalview InventoryAdjustRview {
     }
 
     subview byld (int requestedId) {
-        where = ":this.id = : requestedId";
+        where = ":this.id = :requestedId";
     }
     subview byld (int jobId, int prodId) {
         where = ":this.id = :jobId AND :this.prodId = :prodId";
