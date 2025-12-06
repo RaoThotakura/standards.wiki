@@ -141,7 +141,7 @@ public class multipleGraph extends java.applet.Applet {
         g.drawImage(myImage,0,0,imgObsrvr);
     }
 }
-
+----
 The database represents a system of record often detached from other layers of a web application. So how can a realtime data from DB can be accessed within a UI application running in the browser. Due to very nascent nature of Java technology and its growth overtime, the clients accomplished this feat using Appletized Java applications which would bring the data power to the UI and render it as needed on a case-by-case basis. The end application could be view only in tabular format or a chart format so that users could make their business decisions. Even though it involves client side data processing, it is natural that performance is a key factor and security issues. For these challenges certain coding patterns were utilized and for security factors browsers provided native Java API in security domain to address any security issues of the day. This class tries to present a versatile charting display of a realtime data that is passed via applet/param tags from html into the Java class and displayed onto the web page. Interesting this could be, but this is the single page application pattern of the times. Given that the same UI displays different state of the DB data it is of impure nature. The only functions that return same display after any number of times are widgets like labels, legends, static content and these are of pure nature. Usage of primitives is key to address performance and functional programming patterns as well.
 ----
 
