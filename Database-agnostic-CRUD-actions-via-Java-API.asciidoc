@@ -5,6 +5,7 @@ This is the object representation of the data from database. This acts as a refe
 
 ----
 
+
 import java.sql.Date;
 import java.lang.String;
 public class InventoryAdjust {
@@ -38,89 +39,89 @@ public class InventoryAdjust {
     Date recv_date; 
     int price;
 
-    public int getid () { return id; } 
-    public void setid (int jobld) { this.id = jobId; }
+    public int getid() { return id; } 
+    public void setid(int jobld) { this.id = jobId; }
 
-    public int getprodid () { return prodid; }
-    public void setprodid (int prodid) { this.prodId = prodId; }
+    public int getprodid() { return prodid; }
+    public void setprodid(int prodid) { this.prodId = prodId; }
 
-    public String getlocation () { return location; }
-    public void setlocation (String location) { this. location = location; }
+    public String getlocation() { return location; }
+    public void setlocation(String location) { this. location = location; }
 
-    public String getcategory () { return category; }
-    public void setcategory (String category) { this. category = category; }
+    public String getcategory() { return category; }
+    public void setcategory(String category) { this. category = category; }
 
-    public String getmill () { return mill; }
-    public void setmill (String mill) { this.mill = mill; }
+    public String getmill() { return mill; }
+    public void setmill(String mill) { this.mill = mill; }
 
-    public String getprodBrand () { return prodBrand; }
-    public void setprodBrand (String prodBrand) { this.prodBrand = prodBrand; }
+    public String getprodBrand() { return prodBrand; }
+    public void setprodBrand(String prodBrand) { this.prodBrand = prodBrand; }
 
-    public String getfinish () { return finish; }
-    public void setfinish (String finish) { this. finish = finish; }
+    public String getfinish() { return finish; }
+    public void setfinish(String finish) { this. finish = finish; }
 
-    public String getcolor () { return color; }
-    public void setcolor (String color) { this.color = color; }
+    public String getcolor() { return color; }
+    public void setcolor(String color) { this.color = color; }
 
-    public String getbasisWeight () { return basisWeight; }
-    public void setbasisWeight (String basisWeight) { this.basisWeight = basisWeight; }
+    public String getbasisWeight() { return basisWeight; }
+    public void setbasisWeight(String basisWeight) { this.basisWeight = basisWeight; }
 
-    public String getbasisSize () { return basisSize; }
-    public void setbasisSize (String basisSize) { this. basisSize = basisSize; }
+    public String getbasisSize() { return basisSize; }
+    public void setbasisSize(String basisSize) { this. basisSize = basisSize; }
 
-    public int getrollSize () { return rollSize; }
-    public void setrollSize (int rollSize) { this.rollSize = rollSize; }
+    public int getrollSize() { return rollSize; }
+    public void setrollSize(int rollSize) { this.rollSize = rollSize; }
 
-    public int getdiameter () { return diameter; }
-    public void setdiameter (int diameter) { this.diameter = diameter; }
+    public int getdiameter() { return diameter; }
+    public void setdiameter(int diameter) { this.diameter = diameter; }
 
-    public String getcoreSize () { return coreSize; }
-    public void setcoreSize (String coreSize) { this.coreSize = coreSize; }
+    public String getcoreSize() { return coreSize; }
+    public void setcoreSize(String coreSize) { this.coreSize = coreSize; }
 
-    public String getcoreTyp () { return coreTyp; }
-    public void setcoreTyp (String coreTyp) { this.coreTyp = coreTyp; }
+    public String getcoreTyp() { return coreTyp; }
+    public void setcoreTyp(String coreTyp) { this.coreTyp = coreTyp; }
 
-    public String getnotched () { return notched; }
-    public void setnotched (String notched) { this.notched = notched; }
+    public String getnotched() { return notched; }
+    public void setnotched(String notched) { this.notched = notched; }
 
-    public String getrecycled () { return recycled; }
-    public void setrecycled (String recycled) { this. recycled = recycled; }
+    public String getrecycled() { return recycled; }
+    public void setrecycled(String recycled) { this. recycled = recycled; }
 
-    public int getgoh () { return goh; }
-    public void setgoh (int goh) { this.qoh = goh; }
+    public int getgoh() { return goh; }
+    public void setgoh(int goh) { this.qoh = goh; }
 
-    public String getjobTitle () { return jobTitle; }
-    public void setjobTitle (String jobTitle) { this.jobTitle = jobTitle; }
+    public String getjobTitle() { return jobTitle; }
+    public void setjobTitle(String jobTitle) { this.jobTitle = jobTitle; }
 
-    public String getinternalid () { return internalid; }
-    public void setinternalId (String internalid) { this.internalId = internalid; }
+    public String getinternalid() { return internalid; }
+    public void setinternalId(String internalid) { this.internalId = internalid; }
 
-    public String getendUse () { return endUse; }
-    public void setendUse (String endUse) { this.endUse = endUse; }
+    public String getendUse() { return endUse; }
+    public void setendUse(String endUse) { this.endUse = endUse; }
 
-    public int getallocated () { return allocated; }
-    public void setallocated (int allocated) { this.allocated = allocated; }
+    public int getallocated() { return allocated; }
+    public void setallocated(int allocated) { this.allocated = allocated; }
 
-    public int getunallocated () ( return unallocated; )
-    public void setunallocated (int unallocated) { this.unallocated = unallocated; }
+    public int getunallocated() ( return unallocated; )
+    public void setunallocated(int unallocated) { this.unallocated = unallocated; }
 
-    public String getrollNumber () { return rollNumber; }
-    public void setrollNumber (String rollNumber) { this. rollNumber = rollNumber; }
+    public String getrollNumber() { return rollNumber; }
+    public void setrollNumber(String rollNumber) { this. rollNumber = rollNumber; }
 
-    public String getsku () { return sku; }
-    public void setsku (String sku) { this.sku = sku; }
+    public String getsku() { return sku; }
+    public void setsku(String sku) { this.sku = sku; }
 
-    public String getcar_no () { return car_no; }
-    public void setcar_no (String car no) { this.car_no = car_no; }
+    public String getcar_no() { return car_no; }
+    public void setcar_no(String car no) { this.car_no = car_no; }
 
-    public String getmanifest_no () { return manifest no; }
-    public void setmanifest_no (String manifest_no) { this.manifest_no = manifest_no; }
+    public String getmanifest_no() { return manifest no; }
+    public void setmanifest_no(String manifest_no) { this.manifest_no = manifest_no; }
 
-    public Date getrecv_date () { return recv_date; }
-    public Date setrecv_date (Date recv_date) { this recv_date = recv_date; }
+    public Date getrecv_date() { return recv_date; }
+    public Date setrecv_date(Date recv_date) { this recv_date = recv_date; }
 
-    public int getprice () { return price; }
-    public void setprice (int price) { this.price = price; }
+    public int getprice() { return price; }
+    public void setprice(int price) { this.price = price; }
 
 }
 
