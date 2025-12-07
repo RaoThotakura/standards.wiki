@@ -42,9 +42,9 @@ public class multipleGraph extends java.applet.Applet {
     RuntimePermission permission;
 
     public void addButton(String browser) {
-        this.setLayout(new FlowLayout(FlowLayout.CENTER, 5,585)):
+        this.setLayout(new FlowLayout(FlowLayout.CENTER, 5,585));
         Button b = new Button("Print Graph");
-        b.setBackground(Color.black):
+        b.setBackground(Color.black);
         b.setForeground(Color.white);
         if (browser.equals("Netscape") {    
             this.add(b);
@@ -54,21 +54,21 @@ public class multipleGraph extends java.applet.Applet {
 
     public void init () {
         Color color = new Color(235,242,238); // back ground color of applet
-        int int Width=580; // initialize the width of applet area.
+        int intWidth=580; // initialize the width of applet area.
         int intHeight=600; // initialize the height of applet area.
         int columns=Integer.parseInt(getParameter("columns")); // value in "columns" parameter in tag
         strBrowser = getParameter("browsername"); // get the name of the browser from element in ASP page
-        if (getParameter(" email") equals("No")) // if no email then put the print button on chart
+        if (getParameter(" email").equals("No")) // if no email then put the print button on chart
             addButton(strBrowser);
-        dblVersion=Double.valueOf(getParameter("version")).double Value();
+        dblVersion=Double.valueOf(getParameter("version")).doubleValue();
         intLines=Integer.parseInt(getParameter("noLines")); //valuein"columns" parameter in tag
-        tmpVal = new double[columns * intLines]; // allocate memory for temporary array to hold sorted input data.
+        tmpVal = new Double[columns * intLines]; // allocate memory for temporary array to hold sorted input data.
         strStart = getParameter("startdate"); // get the start date from startdate parameter in ASP page.
         // Graph(no.of dates,x1,x2,y1,y2,no.of pixels,start date on x-axis).
         mgraph= new Graph(columns,60,520,70,340,30,strStart, intLines);
         int i=0; // for incrementing the index in the array that stores input data.
 
-        for (int k=0; * < columns; k++) { // for getting next parameter from applet tag.
+        for (int k=0; k < columns; k++) { // for getting next parameter from applet tag.
             // call getData which calls set Values method to build the array with input data
             getData("object".getParameter("C"+ (k+1)),"#");
         }
@@ -126,7 +126,7 @@ public class multipleGraph extends java.applet.Applet {
         while (strInput.hasMoreTokens()) //for extracting each token and storing in the array.
         { //convert the String object type data in the token into Double object type
             Double dblData = Double.valueOf(strInput.nextToken());
-            if (varType.equals ("local") {
+            if (varType.equals("local") {
                 tmpVal[j] = dblData.doubleValue();
             } else {
                 mgraph.setValues(dblData.doubleValue(),j);
@@ -139,7 +139,7 @@ public class multipleGraph extends java.applet.Applet {
 
     private void generateImage(Graphics g) {
         // create an image of specified size over which the graph will be first drawn
-        mylmage=this.createlmage(intWidth,intrleight);
+        mylmage=this.createlmage(intWidth,intHeight);
         // call this routine using co-ordinates initialized/computed above to draw the outline of the graph area.
         objGrpx=myImage.getGraphics();
         mgraph.drawGraph(objGrpx,intLines);//here 4 is number of line graphs, which should be dynamic
@@ -308,7 +308,7 @@ public class Graph {
                 case 2: 
                     intDay=intData.intValue(); // if 2nd token then store as day
                 case 3:
-                    intYear-intData.intValue(); // if 3rd token then store as year
+                    intYear=intData.intValue(); // if 3rd token then store as year
             }
         }
         // return a new Date object to the caller based on above derived date units.
@@ -325,7 +325,7 @@ public class Graph {
         yVal = (intYCord_1-30)-10;
         if (intGraphs==2)
             g.drawString(getPort1() + " vs. " + getPort2(),200,yVal);
-        else if(intGraphs = 4)
+        else if(intGraphs == 4)
             g.drawString(getPort1() + " vs. " + getPort4(),200,yVal);
         else
             g.drawString(getPort1() + " vs." + getPort5(),200,yVal);
@@ -393,14 +393,14 @@ public class Graph {
         g.drawLine(intXCord_2,intYCord_1-30,intXCord_2,intYCord_2+30);
         drawGrid(g);
         drawYIndices(g); // for drawing index pointers and indices across y axis.
-        drawXIndices (g); // for drawing index pointers and indices across x axis.
+        drawXIndices(g); // for drawing index pointers and indices across x axis.
         getCoordinates(g,numGraphs); //for calculating co-ordinate and drawing the lines of graph.
         switch (numGraphs)
         case 2: // for a single tracking graph with 2 line graphs
             drawLegend(g,2);
             break;
         case 4: // for a multiple tracking graph with 4 line graphs
-            drawLegend (g,3); // for printing legend box at the bottom of graph.
+            drawLegend(g,3); // for printing legend box at the bottom of graph.
             break;
         case 5: // for a multiple tracking graph with 5 line graphs
             drawLegend(g,4); // for printing legend box at the bottom of graph.
@@ -435,12 +435,12 @@ public class Graph {
             } else if (i % numGraphs==1) {
                 // X cordinate becomes same as there will be multiple input values on a particular date.
                 arrConexp_X[l]= arrDN_X[l];
-                arrConexp_Y[l] = deriveYCoord (values (i));
+                arrConexp_Y[l] = deriveYCoord(values (i));
                 l++;
                 // compute x, y coordinates for CON 50/50 chart based on every 7th value in input data starting from value 2.
             } else if (i % numGraphs==2 && numGraphs > 3) {
                 arrConff_X[m] = arrConexp_X[m];
-                arConff_Y[m] = deriveYCoord (values[i]);
+                arConff_Y[m] = deriveYCoord(values[i]);
                 m++;
                // compute x,y coordinates for CON-EX ANTE chart based on every 8th value in input data starting from value 3.
             } else if (¡ % numGraphs==3 && numGraphs > 3) {
@@ -450,7 +450,7 @@ public class Graph {
                 // compute x,y coordinates for S&P BARRA GROWTH chart based on every 9th value in input data starting from value 4
             } else if (i % numGraphs==4 && numGraphs > 4) {
                 arrSP_X[o] = arrConexa_X[o];
-                arrSP_Y[o] = deriveYCoord (values[i]);
+                arrSP_Y[o] = deriveYCoord(values[i]);
                 o++;
             }
             // call drawLinechart for each of five graphs with last coordinate value from respective arrays as argument.
@@ -535,7 +535,7 @@ public class Graph {
                 g.fillOval(x1-5,y1-5,4,4);
                 break;
             default: // SP 500
-                g.setColor(color):
+                g.setColor(color);
                 g.drawOval(x1-1,y1-5,5,5);
                 g.fillOval(x1-1,y1-5,4,4);
         }
@@ -554,7 +554,7 @@ public class Graph {
             y[1] = y[0]-5;
             x[2] = x[0]+10;
             y[2] = y[0];
-            *[3] = x[1];
+            x[3] = x[1];
             y[3] = y[2]+5;
 
         )  else {// FOR CREATING A RHOMBUS shape.
@@ -577,10 +577,10 @@ public class Graph {
 
     private void drawLinechart(Graphics g, int lastval 1,int lastval 2,int index,int intGraph) {
         Color color = new Color(0 ,0,0);
-        for (int m=0;m port_2)
-            max = port_l;
+        for (int m=0;m > port_2)
+            max = port_1;
         else
-            max = port 2;
+            max = port_2;
         if (port_2> port_3)
             max = port_2;
         else
@@ -674,7 +674,7 @@ public class Graph {
             g.draw3DRect(90, (intYCord_2+ (intPixels*2)),intLen,85,true);
             g.setColor(colorDn); // set the color of DN graph shape to pre-designed color.
             // call drawShape to draw rhombus for DN grap at x,y.
-            drawShape(g,×CordImg,(intYCord_2+(intPixels*2)+13),4);
+            drawShape(g,xCordImg,(intYCord_2+(intPixels*2)+13),4);
             // print the string in method argument list for DN graph
             g.drawString(getPort1(),xCordText,(intYCord_2+(intPixels*2)+20));
             drawBullet(g,Color.magenta,×Cordimg,intYCord_2+(intPixels*2),11,9,26);
@@ -692,46 +692,46 @@ public class Graph {
             break;
         case 4: // draw a legend box for multiple tracking portfolio graph with 5 lines
             // draw a rectangle at X,Y of width W and height H
-            g.draw3DRect(90, (intYCord_2+(intPixels*2)) .intLen, 92, true);
+            g.draw3DRect(90, (intYCord_2+(intPixels*2)), intLen, 92, true);
             g.setColor(colorDn); // set the color of DN graph shape to pre-designed color.
             // call drawShape to draw rhombus for DN grap at x,y.
             drawShape(g,xCordImg,(intYCord_2+(intPixels*2)+13),4);
             // print the string in method argument list for DN graph
-            g.drawString(getPort1(),×CordText,(intYCord2+(intPixels*2)+20)):
-            drawBullet(g,Color.magenta,×CordImg,intYCord_2+(intPixels*2),11,9,26);
+            g.drawString(getPort1(),xCordText,(intYCord2+(intPixels*2)+20));
+            drawBullet(g,Color.magenta,xCordImg,intYCord_2+(intPixels*2),11,9,26);
             // print the string Ex-Post for Ex-Post graph at supplied x,y cords
             g.drawString(getPort2().xCordText,(intYCord_2+(intPixels*2)+37));
             g.setColor(colorConf); // set the color of CON. 50/50 graph shape to pre-designed color.
             // call draw Shape to draw triangle for Ex 50/50 grap at x,y.
             drawShape(g,xCordImg,(intYCord_2+(intPixels*2)+50)+2,3);
             // print the string Ex 50/50 for Ex 50/50 graph at supplied x,y cords
-            .drawString(getPort3().xCordText,(intYCord_2+(intPixels*2)+53));
+            g.drawString(getPort3().xCordText,(intYCord_2+(intPixels*2)+53));
             g.setColor(colorConexa); // set the color of CON. EX-ANTE graph shape to pre-designed color.
             // print the string X for Ex Ante graph at supplied x,y cords
-            g.drawString("X",(×CordImg-4), ((intYCord_2+(intPixels*2)+68)+2));
+            g.drawString("X",(xCordImg-4), ((intYCord_2+(intPixels*2)+68)+2));
             // print the string Ex-Ante for Ex-Ante graph at supplied x, y cords
-            g.drawString(getPort4(),×CordText, (intYCord_2+(intPixels*2)+70));
-            drawOval(g,colorSpbg,×CordImg,intYCord_2+(intPixels*2),8,8,80);
+            g.drawString(getPort4(),xCordText, (intYCord_2+(intPixels*2)+70));
+            drawOval(g,colorSpbg,xCordImg,intYCord_2+(intPixels*2),8,8,80);
             // print the string S&P 500 for S&P 500 graph at supplied x,y cords
             g.drawString(getPort5(),xCordText,(intYCord_2+(intPixels*2)+88));
 
         }
     }
 
-    private void drawOval(Graphics g, Color color,int ×CordImg, int yCordImg,int width,int height,int incr) {
+    private void drawOval(Graphics g, Color color,int xCordImg, int yCordImg,int width,int height,int incr) {
         g.setColor(color); // set the color to Red for graph shape.
         // draw a oval for representing graph at x,y of width W and height H
-        g.drawOval(×CordImg-S.yCordImg+incr,width,height);
+        g.drawOval(xCordImg, yCordImg+incr,width,height);
         // fill the oval created earlier with red color for graph shape.
-        g.fillOval(×CordImg-4,yCordImg+incr,width-1,height-1);
+        g.fillOval(xCordImg-4,yCordImg+incr,width-1,height-1);
     }
 
-    private void drawBullet(Graphics g, Color color,int ×CordImg,int yCordImg, int width,int height, int incr) {
+    private void drawBullet(Graphics g, Color color,int xCordImg,int yCordImg, int width,int height, int incr) {
         g.setColor(color); // set the color of CON. EX-POST graph shape to magenta.
         // draw a rectangle at X,Y of width W and height H
-        g.drawRect(×CordImg-5),yCordImg+incr,width,height);
+        g.drawRect(xCordImg-5),yCordImg+incr,width,height);
         // fill the above drawn rectangle with magenta color
-        g.fillRect((×CordImg-4),yCordImg+incr,width-1,height);
+        g.fillRect((xCordImg-4),yCordImg+incr,width-1,height);
     }
 
     /* This method prints the values across Y Axis by calling 3 different methods for each of following cases.
@@ -740,11 +740,11 @@ public class Graph {
 
     private void drawYIndices(Graphics g) { // Draw the indices across the Y-Axis along with index indicators.
 
-        if (intPositivel=0 && intNegative==0) { // FOR ALL POSITIVE VALUES
+        if (intPositive!=0 && intNegative==0) { // FOR ALL POSITIVE VALUES
             funAllPositive(g,35,intMidpoint);//45
             if (intNegative!=0 && intPositive==0) { // FOR ALL NEGATIVE VALUES
                 funAlINegative(g,3 5,intMidpoint, Color.red); //Red color is used to print the negative values
-                if (intNegative!=0 & & intPositive!=0) { // FOR POSITIVE AND NEGATIVE VALUES
+                if (intNegative!=0 && intPositive!=0) { // FOR POSITIVE AND NEGATIVE VALUES
                     funNegativeNpositive(g,35,intMidpoint,Color.red); // Red color is used to print the negative values
                 }
             }
@@ -754,7 +754,7 @@ public class Graph {
     /* This set method sets the no. of pixels at which next label is printed across X Axis using following equation: No.
     of pixels for each label across X Axis = (X Cord 2 of X Axis - X Cord 1 of X Axis) / 5 */
 
-    private void setNextX0 {
+    private void setNextX() {
     intNextX = (int)( (intXCord_2-intXCord_1)/5); }
 
     /* This get method gets the no. of pixels for each label across X Axis which is computed in setNextX method. */
@@ -785,7 +785,7 @@ public class Graph {
                 dteLabel = addDate();
              /*if (check Weekend (dteLabel)) (*/
             g.drawString(dteLabel,intX1,intYCord_2+47); 
-            intX1+=getNextX0; // increment the x cordinate by no. of pixels derived in setNextX.
+            intX1+=getNextX(); // increment the x cordinate by no. of pixels derived in setNextX.
             //}
         }
         dteLabel = addDate();
@@ -798,21 +798,21 @@ public class Graph {
         boolean flag = false;
         for (int i=O; i = dblMaxval; i += dblNextIncr)  ( // loop until the Least negative input value by increment as per above formula.
             g.setColor(color); // set the color to red as in argument for printing negative values.
-            if (¡==0.0) {
+            if (i==0.0) {
                 g.setColor(colorPlus); // set the color to bright yellow
                 // draw a horizontal line for value 0.0 to distinguish all negative values.
                 g.drawLine(intXCord1-5),yCordinate,intXCord_2-7,yCordinate);
                 // print the index string by rounding to single decimal place.
-                g.drawString(i+"",funFixspace(×Cordinate,i),yCordinate);
+                g.drawString(i+"",funFixspace(xCordinate,i),yCordinate);
             } else {
                 dblRounded = funRounddouble(i);
-                g.drawString(dblRounded+"",funFixspace(×Cordinate,dblRounded),yCordinate);
+                g.drawString(dblRounded+"",funFixspace(xCordinate,dblRounded),yCordinate);
             }   
-            yCordinate+-intPixels; // increment the Y Cord 1 by no. of pixels to get next y cordinate.
+            yCordinate+=intPixels; // increment the Y Cord 1 by no. of pixels to get next y cordinate.
         }
         dblRounded = funRounddouble(1);
         // print the index string by rounding to single decimal place.
-        g.drawString (dblRounded+"",funFixspace(×Cordinate,dblRounded),yCordinate);
+        g.drawString (dblRounded+"",funFixspace(xCordinate,dblRounded),yCordinate);
     }
     
 
@@ -840,7 +840,7 @@ public class Graph {
                     g.drawLine((intXCord_1),yCordinate,intXCord_2,yCordinate);
                 dblRounded = funRounddouble(i);
                 // print the index string by rounding to single decimal place.
-                g.drawString(dblRounded+"",funFixspace(×Cordinate,dblRounded),yCordinate);
+                g.drawString(dblRounded+"",funFixspace(xCordinate,dblRounded),yCordinate);
                 yCordinate=yCordinate-intPixels;// decrement the Mid point by no. of pixels to get next y cordinate.
         }
         dblRounded = funRounddouble(i);
@@ -867,7 +867,7 @@ public class Graph {
     }
 
     /* This method draws a grid in the graph area for accurate coordinate verification by user. */
-    private void draw Grid(Graphics g) {
+    private void drawGrid(Graphics g) {
 
         setNextX(); // call this to derive no. of x cordinates.
         g.setColor(Color.black); // set the color to light gray for drawing grid lines.
