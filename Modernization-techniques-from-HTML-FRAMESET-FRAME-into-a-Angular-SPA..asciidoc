@@ -1,0 +1,1160 @@
+Prior to nmodern javascript frameworks in single page application paradigm, the expectation of how to accomplish a ux design that is near perfect equivalent used to be FRAMESET/FRAME in a HTML 4 world. Now that there are several frameworks like Angular that mimic this design, it is easier to implement and take the UX to superior level. 
+This is a case study of migrating a pharmaceutical life sciences based application from legacy Frames into an advanced angular based application. Certain experiences like file upload can be preserved by utilizing latest Java API.
+
+## Controllers
+
+### ActionModalController
+
+----
+"use strict;"
+autoDCDApp.controller('ActionModalController',['Sscope, SuibModalInstance', 'SuibModal',' loginService', 'config',
+     function(scope,modalInstance, modal, loginService, actionConfig) { 
+        var ctrl = this;
+        ctrl.vm = {
+            params: 0,
+            heading: '',
+            activelog: {
+                expanded: false, 
+                asOf: '',
+                jobld: '',
+                client: { id: '',value: ''}, 
+                project: {id: '', value: ''},
+                study: {id: '',value:''}
+            }
+        };
+
+        init();
+
+        ctrl.runtheaction = runtheaction;
+
+        function init () {
+
+            if (angular.isDefined(actionConfig.heading)) {
+                ctrl.vm.heading = actionConfig.heading;
+            }
+            if (angular.isDefined(actionConfig.clientID)) { 
+                ctrl.vm.client.id= actionConfig.clientID;
+            }
+            if (angular.isDefined(actionConfig.clientName)) {
+                ctrl.vm.client.value= actionConfig.clientName;
+            }
+            if (angular.isDefined(actionConfig.projectID)) {
+                ctrl.vm.project.id=actionConfig.projectID;
+            }
+            if (angular.isDefined(actionConfig.projectName)) {
+                ctrl.vm.project.value=actionConfig.projectName;
+            }
+            if (angular.isDefined(actionConfig.studyID)) {
+                ctrl.vm.study.id=actionConfig.studyID;
+            }
+            if (angular.isDefined(actionConfig.studyName)) {
+                ctrl.vm.study.value=actionConfig.studyName;
+            }
+        };
+
+        function runtheaction(config) {
+            var label= config.heading;
+            var promise = loginService.runData(config.task);
+            modalInstance.close(promise);
+            modalInstance.result.then (function(result) {
+                ctrl.vm.logs = result.map;
+
+                var modalinstance = modal.open({
+                    animation: true,
+                    templateUrl: 'log_view_modal.html',
+                    controller: 'ModalInstanceController', 
+                    controllerAs: 'ctrl', 
+                    size: 'sm',
+                    resolve: {
+                        params: function () { return ctrl.vm.logs; }, 
+                        heading: function () { return label; }
+                    }
+                });
+            }), (function (reason) {
+                console.log("error data : " + reason); 
+            });
+
+        };
+     }]);
+----
+### listController
+----
+"use strict";
+autoDCDApp.controller('listController',['$rootScope', '$scope', 'listService', 'expanded _list','client', 'project','study', '$uibModal',
+    function($rootScope,$scope, listService, expanded_list,client,project,study,SuibModal) {
+        var ctrl = this;
+        ctrl.vm = {
+            lists : [],
+            client: {id: '', value: ''}, 
+            project: {id: '', value: ''}, 
+            study: {id: '', value: ''}, 
+            expanded: false
+        };
+
+        init();
+
+        ctrl.setuplist = setuplist;
+        ctrl.addlist = addlist;
+
+        function init () {
+            var lists = 0;
+            ctrl.vm.expanded = expanded_list.value;
+            ctrl.vm.client.id = client.id;
+            ctrl.vm.client.value = client.value;
+            ctrl.vm.project.id = project.id;
+            ctrl.vm.project.value = project.value;
+            ctrl.vm.study.id = study.id;
+            ctrl.vm.study.value = study.value;
+            var promise = listService.populateData('disp_list');
+            promise.then(function(result){
+                ctrl.vm.lists = result.map;
+            }), (function (reason){ console.log("error data: " + reason); });
+        };
+
+
+        function setuplist(config) {
+            $rootScope.listConfig = config;
+        };
+
+        function addlist(task) {
+            var label="";
+            var promise = listService.addList(task);
+            promise.then(function(result) { 
+                ctrl.vm.logs = result.map;
+
+                var modalInstance = $uibModal.open({
+                    animation: true, 
+                    templateUrl: 'log_view_modal.html',
+                    controller: 'ModalInstanceController', 
+                    controllerAs: 'ctrl', 
+                    size: 'sm',
+                    resolve: {
+                        params: function () { return ctrl.vm.logs; },
+                        heading: function () { return label = "Add a List log"; }
+                    
+                    },
+                });
+            }),(function (reason) {
+                console.log("error data: " + reason);
+            });              
+        };
+        
+    }]);
+----
+### LogController
+----
+"use strict";
+autoDCDApp.controller('LogController',
+    ['$scope','loginService',function($scope,loginService) {
+        var ctrl = this;
+        ctrl.vm = {
+            logs : [], 
+            params: '',
+            pageHeading:'',
+            expanded:true
+        };
+
+        ctrl.init = init();
+        ctrl.init;
+
+        function init {
+            var promise = loginService.runData('display_logfiles');
+            promise.then(function(result) {
+                ctrl.vm.logs = result.map;
+            }), (function (reason){
+                console.log("error data: " + reason);
+            });
+        }
+
+    }]);
+----
+### loginController
+----
+"use strict";
+autoDCDApp.controller('loginController',
+    ['$rootScope','$scope', 'loginService', 'SuibModal', function($rootScope,scope,loginService,$uibModal) {
+
+        var ctrl = this;
+        ctrl.vm = {
+            client: {id: '',value: '', setup:true}, 
+            project: {id: '', value: '', setup:true},
+            study: {id: '',value: '',setup:true}
+        };
+        ctrl.init = init;
+        ctrl.init;
+        ctrl.launchjobmodal = launchjobmodal;
+        ctrl.launchhelpmodal = launchhelpmodal;
+        ctrl.launchfilemodal = launchfilemodal;
+        ctrl.launchactionmodal = launchactionmodal;
+        ctrl.setaclient = setaclient;
+        ctrl.setaproject = setaproject;
+        ctrl.setastudy = setastudy;
+
+        function init() {
+            $rootScope.listConfig = {ShowForm : true};
+            ctrl.vm.client.setup = true || $rootScope.listConfig.ShowForm;
+            ctrl.vm.project.setup = true || $rootScope.listConfig.ShowForm;
+            ctrl.vm.study.setup = true || $rootScope.listConfig.ShowForm;
+        };
+
+        function launchjobmodal(config) {
+
+            var listId = config.listId;
+            var label=config.heading;
+
+            var modalInstance = $uibModal.open({
+                animation: true, 
+                templateUrl: config.filename+'_modal_1_0.html',
+                controller: 'ModalInstanceController', 
+                controllerAs: 'ctrl', 
+                size: config.size, 
+                resolve: {
+                    params: function() { return listid; }, 
+                    heading: function() { return label; } 
+                }
+            });
+        };
+
+        function launchactionmodal(config) {
+            var modalInstance = $uibModal.open({
+                animation: true, 
+                templateUrl: config.filename+'_modal_1_0.html',
+                controller: 'ActionModalController', 
+                controllerAs: 'ctrl',
+                size: config.size, 
+                resolve: {
+                    config: function () { return config; }
+                }
+            });
+        };
+
+
+        function launchhelpmodal(config) {
+            var label=config.heading;
+            var modalInstance = $uibModal.open({
+                animation: true, 
+                templateUrl: config.filename+'_help.html', 
+                controller: 'HelpModalController',
+                controllerAs: 'ctrl', 
+                size: config.size,
+                resolve: {
+                    heading: function () { return label; }
+                }
+            });
+        };
+
+        function launchfilemodal(config) {
+            var listId = config.listId;
+            var label=config.heading;
+            var modalInstance = $uibModal.open({
+                animation: true, 
+                templateUrl: config.filename+'_modal_1_0.html',
+                controller: 'uploadController', 
+                controllerAs: 'ctrl', 
+                size: config.size, 
+                resolve:
+                    params: function () { return listid; }, 
+                    heading: function () { return label; },
+                    task: function () { return 'load a spec'; }
+            });
+        };
+        function setaclient(task) {
+            var promise = loginService.runData(task);
+
+            promise.then(function(result) {
+                ctrl.vm.client.value = result.map.client;
+            }), (function (reason){
+                console.log("error data: " + reason);
+            });
+            ctrl.vm.client.setup=false;
+        };
+
+        function setaproject(task) {
+            var promise = loginService.runData(task);
+
+            promise.then(function(result) {
+                ctrl.vm.project.value = result.map.project;
+            }),(function (reason){
+                console.log ("error data: " + reason);
+            });
+            ctrl.vm.project.setup=false;
+        };
+
+        function setastudy (task) {
+            var promise = loginService.runData(task);
+
+            promise.then(function(result) {
+                ctrl.vm.study.value = result.map.study;
+            }),(function (reason) {
+                    console.log("error data: " + reason);
+            });
+            ctrl.vm.study.setup=false;
+        };
+    }]);
+----
+### LogModalInstanceController
+----
+"use strict";
+autoDCDApp.controller ('LogModalInstanceController', ['$scope','SuibModal', 'logModel',
+    function($scope,modal, logModel) {
+        var ctrl = this;
+        ctrl.vm = {
+            logs : [],
+            expanded: true
+        };
+
+        init();
+
+        function init () {
+            var listId = logModel.listld;
+            var filename = logModel.filename;
+            var size = logModel.size;
+            var label = logModel.heading;
+            var modalInstance = modal.open ({
+                animation: true,
+                templateUrl: filename+'_modal 1-_O.html',
+                size: Size, 
+                controller: 'LogController', 
+                controllerAs: 'ctrI',
+                resolve: {
+                    params: function () { return listld; }, 
+                    heading: function () { return label; }
+                }
+
+            });
+        };
+    }]);
+----
+### LogMsgSqlViewController
+----
+"use strict";
+autoDCDApp.controller('LogMsgSqlViewController',['expanded _log', 'loginService', 'Log',
+    function(expanded_log, loginService,Log) {
+        var ctrl = this;
+        ctrl.vm = {
+            logs: [], 
+            expanded: false,
+            logText:'',
+        };
+        ctrl.init = init();
+        ctrl.init;
+
+        function init() {
+            ctrl.vm.expanded=expanded_log.value;
+            ctrl.vm.logText=Log.value;
+            var promise = loginService.runData('expand_logmesgSql');
+            promise.then(function(result){
+            ctrl.vm.logs = result.map;
+            }), (function (reason) { console.log("error data:" + reason); });
+        };
+
+    }]);
+----
+### LogMsgViewController
+----
+"use strict";
+autoDCDApp.controller('LogMsgViewController',['expanded_log', 'loginService', 'Log',
+    function(expanded_log, loginService,Log) {
+        var ctrl = this;
+        ctrl.vm = {
+            logs : [],
+            expanded: false, 
+            logText:'',
+        };
+
+        ctrl.init = init;
+
+        ctrl.init;
+
+        function init {
+            ctrl.vm.expanded=expanded_log.value;
+            ctrl.vm.logText=Log.value;
+            var promise = loginService.runData('expand _logmesg');
+            promise.then(function(result) {
+                ctrl.vm. logs = result.map;
+            }), (function (reason){
+                console.log("error data: " + reason);
+            });
+        };
+    }]);
+
+----
+### LogViewController
+----
+"use strict";
+autoDCDApp.controller('LogViewController', ['expanded _log', 'loginService', 'Log',
+    function(expanded_log,loginService, Log) {
+        var ctrl = this;
+        ctrl.vm = {
+            logs: [],
+            expanded: false
+        };
+
+        ctrl.init = init;
+        ctrl.init;
+
+        function init() {
+            ctrl.vm.expanded=expanded_log.value;
+            var promise = loginService.runData('expand_log');
+            promise.then (function (result) {
+                ctrl.vm.logs = result.map;
+            }), (function (reason) { console.log("error data: " + reason); })
+        };
+    }]);
+----
+### ModalInstanceController
+----
+"use strict";
+autoDCDApp.controller('ModalInstanceController',['$scope','params', 'heading', '$uibModalInstance', '$uibModal', 'loginService',
+    function($scope,params,heading,modalInstance,modal,loginService) {
+       var ctrl = this;
+        ctrl.vm = {
+            params : [], 
+            heading:'',
+            activelog: {
+                expanded: false, 
+                asOf: '',
+                jobld: '',
+                client: { id: '', value: ''},
+                project: { id: '', value: ''}
+            }
+        };
+
+        init();
+        ctrl.runajob = runajob;
+
+        function init() {
+            ctrl.vm.params = params;
+            ctrl.vm.heading = heading;
+        };
+
+        function runajob(config) {
+            var label= config.heading;
+            var promise = loginService.runData(config.task);
+            modalInstance.close(promise);
+            modalInstance.result.then(function(result) {
+                ctrl.vm.logs = result.map;
+                var modalInstance = modal.open({
+                    animation: true,
+                    templateUrl: 'log_view_modal.html',
+                    controller: 'ModalInstanceController', 
+                    controllerAs: 'ctrl', 
+                    size: 'sm',
+                    resolve: {
+                        params: function () { return ctrl.vm. logs; }, 
+                        heading: function () { return label; }
+                    }
+            });
+        }), (function (reason) { console.log("error data: " + reason); });
+    }]);
+----
+### projectController
+----
+"use strict";
+autoDCDApp.controller('projectController', ['$scope', '$rootScope', 'projectService', '$filter', 'expanded_project', 'Client', '$uibModal',
+     function($scope, $rootScope, projectService,$filter,expanded_project, Client,$uibModal) {
+
+        var ctrl = this;
+        ctrl.vm = {
+            projccts: [],
+            client: {id: '',value: '' }, 
+            expanded : false, 
+            logs : []
+        };
+
+        ctrl.addproject = addproject;
+        ctrl.setupproject = setupproject;
+
+        function init() {
+            var projects = [];
+            ctrl.vm.expanded = expanded_project.value;
+            ctrl.vm.client.id = Client.id;
+            ctrl.vm.client.value = Client.value;
+            var promise = projectService.populateData();
+            promise.then(function(result) {
+                ctrl.vm.projects = result.map;
+            }), (function (reason) {
+                console.log("error data: " + reason);
+            });
+
+        };
+
+        function setupproject(config) {
+            $rootScope.projectConfig = config;
+        };
+
+        function addproject() {
+            var label= '';
+            var promise = projectService.addProject();
+            promise.then(function(result){
+                ctrl.vm.logs = result.map;
+                var modalInstance = $uibModal.open({
+                    animation: true, 
+                    templateUrl: 'log_view_modal.html',
+                    controller: 'ModalInstanceController', 
+                    controllerAs: 'ctrl', 
+                    size: 'sm', 
+                    resolve: {
+                        params: function() { return ctrl.vm.logs; },
+                        heading: function () { return label = "Add a project log"; }            
+                    }
+                })
+            }), (function (reason) {})
+        };
+
+     }]);
+----
+### studyController
+----
+"use strict";
+autoDCDApp.controller('studyController', ['$scope', '$rootScope', 'studyService', 'expanded_study','client','project', '$uibModal',
+     function ($scope, $rootScope,studyService, expanded_study, client, project,$uibModal) {
+        var ctrl = this;
+        ctrl.vm = {
+            studies: [],
+            client: {id: '',value: ''},
+            project: {id: '', value: ''},
+            expanded : false
+        };
+
+        init();
+
+        ctrl.setupstudy = setupstudy;
+        ctrl.addstudy = addstudy;
+
+        function init () {
+            var studies = [];
+            ctrl.vm.expanded = expanded_study.value;
+            ctrl.vm.client.id = client.id;
+            ctrl.vm.client.value = client.value;
+            ctrl.vm.project.id = project.id;
+            ctrl.vm.project.value = project.value;
+            var promise = studyService.populateData(disp_study);
+            promise.then(function(result) {
+                ctrl.vm.studies = result.map;
+            }), (function (reason){
+                console.log("error data: " + reason);
+            });
+        };
+        function setupstudy(config) {
+            $rootScope.studyConfig = config;
+        };
+        function addstudy(task) {
+            var label='';
+            var promise = studyService.addStudy(task);
+            promise.then(function(result) {
+                ctrl.vm.logs = result.map;
+                var modalInstance = $uibModal.open({
+                    animation: true, 
+                    templateUrl: 'log_view_modal.html',
+                    controller: 'ModalInstanceController', 
+                    controllerAs: 'ctrl',
+                })
+            }), (function (reason) {
+                console.log("error data: " + reason);
+            });  
+        
+        };
+     }]);
+----
+### FileUploadController
+----
+autoDCDApp.controller('uploadController', ['$scope', 'params', 'heading','task','fileUploadService', 'loginService', '$uibModalInstance', '$uibModal', 
+    function ($scope, params,heading,task, fileUploadService, loginService,modallnstance,modal) {
+
+        var ctrl = this;
+        ctrl.vm = {
+            spec: {
+                pid : 'map',
+                task : 'upload _file',
+                no_dispform : '1',
+                guid : '4774:sthotakura:20160512.084736',
+                study_id : '1312',
+                list_id : '1595'
+            },
+            params : [],
+            logs : [],
+            heading : ''
+        };
+  
+        ctrl.init = init();
+        ctrl.init;
+        ctrl.uploadFile = uploadFile;
+
+        function init() {
+            ctrl.vm.spec = fileUploadService.prefillCommons();
+            ctrl.vm.params = params;
+            ctrl.vm.heading = heading;
+        };
+
+        function uploadFile(config) {
+            var file = $scope.spec_file_name;
+            var dest = $scope.destination;
+            var uploadUrl = "http://localhost:8080/examples/FileUploadServlet/upload";
+            var label= config.heading;
+            var promise = fileUploadService.uploadFileToUrl(file,dest,uploadUrl);
+            modalInstance.close(promise);
+            modalInstance.result.then(function(result) {
+                    ctrl.vm.logs = result.map;
+                    var modalInstance = modal.open({
+                        animation: true, 
+                        templateUrl: 'log_view_modal.html',
+                        controller: 'ModalInstanceController', 
+                        controllerAs: 'ctrl', 
+                        size: 'md',
+                        resolve: {
+                            params: function () { return ctrl.vm.logs; }, 
+                            heading: function () { return label; }
+                        }
+                    });
+                }),(function (reason){
+                    console.log("error data: " + reason;
+                });
+        };
+
+    }]);
+----
+
+----
+----
+
+----
+----
+## Services
+
+### clientService
+----
+"use strict";
+autoDCDApp.service('clientService', ['$http','$q', function ($http,$q) {
+    var clientConfig= {};
+    function populateData () {
+        var options = {
+            method: 'GET',
+            url: 'http://localhost:8080/examples/ServeJSON?pid=map&task=disp_client', 
+            headers : {'Content-Type': 'application/json'},
+            responseType: 'json', 
+            cache: false, 
+            transformResponse: [function(data) { return data;}]
+        };
+
+        var context = {
+            options: options
+        };
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+        $http(context.options).then(angular.bind(this,handleSuccess,context), angular.bind(this,handleFailure,context)),
+        context.deferred.promise;
+    };
+
+    function handleSuccess(context,response) {
+        var result = response.data;
+        transformSuccess(context,result);
+    };
+
+    function handleFailure(context,response) {
+    var result = response.data;
+        transformFailure(context,result);
+    };
+
+    function transformSuccess(context,result) {
+        var modelled = 0;
+        modelled=result. CLIENTS;
+        for (var i=0; i< modelled.length; i++) {
+            modelled [i].clientid=modelled [i].clientid; 
+            modelled [i].clientname=modelled [i].clientname;
+            modelled [i].seturl=modelled[i].seturl;
+            modelled [i].addprojecturl=modelled [i].addprojecturl;
+            modelled [i].expandprojecturl=modelled[i].expandprojecturl;
+        };
+
+        var resultObj = {
+            status: result.status, 
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+        context.deferred.resolve(resultObj);
+    };
+
+    function transformFailure(deferred,result) {
+        context.deferred.reject(result);
+    };
+
+    function setClientInfo(config) {
+        clientConfig = config;
+    };
+
+    function getClientInfo {
+        return clientConfig;
+    };
+
+    return {
+        populateData: populateData, 
+        setClientinfo: setClientinfo,
+        getClientinfo: getClientInfo
+    };
+
+}]);
+----
+### jobstatusService
+----
+"use strict";
+autoDCDApp.service('jobstatusService', ['$http','$q', '$filter', function ($http,$q,$filter) {
+
+    function populateData() {
+        var options = {
+            method: 'GET', 
+            url: 'http://localhost:8080/examples/ServeJSON?pid=map&task=disp_job_status', 
+            headers: {'Content-Type': 'application/json'}, 
+            responseType: 'json',
+            cache: false,
+            transformResponse: [function(data) { return data }]
+        };
+
+        var context = {
+            options: options
+        };
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+        $http(context.options).then(angular.bind(this,handleSuccess,context), angular.bind(this,handleFailure,context)),
+        context.deferred.promise;
+    };
+
+    function handleSuccess(context,response) {
+        var result = response.data;
+        transformSuccess(context,result);
+    };
+
+    function handleFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    };
+
+    function transformSuccess(context,result) {
+        var modelled = [];
+        modelled=result.STATUS;
+
+        modelled.forEach(function(element, index, array) {
+            modelled [index].statld= modelled[index].statld;
+            modelled [index].jobld= modelled[index].jobld;
+            modelled[index].domain= modelled[index].domain;
+            modelled [index].action= modelled[index].action;
+            modelled [index].status= modelled[index].status;
+            modelled[index].remark= modelled[index].remark;
+            modelled[index].outPath= modelled[index].outPath;
+
+            modelled[index].outMessage= modelled[index].outMessage;
+            modelled[index].numRows= modelled[index].numRows;
+            modelled [index].dbUser= modelled[index].dbUser;
+            modelled[index].osUser= modelled[index].osUser;
+            modelled [index].appUser= modelled[index].appUser;
+            modelled [index].startTime=$filter('date') (modelled[index].startTime, 'MM/dd/yyyy : hh:mm');
+            modelled [index].endTime=$filter('date') (modelled [index].endTime, 'MM/dd/yyy');
+                        
+        });
+
+        var resultObj = {
+            status: result.status, 
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+
+        context.deferred.resolve(resultObj);
+    };
+
+    function transformFailure(deferred,result) { 
+        context.deferred.reject(result);
+    };
+
+    return {
+        populateData: populateData
+    };
+}]);
+
+----
+### listService
+----
+"use strict";
+autoDCDApp.service('listService', ['$http','$q', function ($http,$q) {
+    function populateData(task) {
+
+        var options = {
+            method: 'GET', 
+            url: "http://localhost:8080/examples/ServeJSON?pid=map&task="+task, 
+            headers : {'Content-Type': 'application/json' }, 
+            responseType: 'json', 
+            cache: false,
+            transformResponse: [function(data) {   return data; }]
+        };
+
+        var context = {
+            options: options
+        };
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+        $http(context.options).then(angular.bind(this,handleSuccess,context), angular.bind(this,handleFailure,context)),
+        context.deferred.promise;
+    };
+
+    function handleSuccess(context,response) {
+        var result = response.data;
+        transformSuccess(context,result);
+    };
+
+    function handleFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    };
+
+    function transformSuccess(context,result) {
+        var modelled = [];
+        modelled=result.LISTS;
+
+        modelled.forEach(function(element, index, array) {
+            var urlParams = modelled [index].seturl.split("&");
+            for (var i=0; i<urlParams.length; i++) {
+                var param = urlParams [i].split("=");
+                for (var j=0;j<param.length; j++) {
+                    if ( "cln_id" === param[0]) { 
+                        modelled [index].clientid=param[1];
+                    } else if ("cln _name" === param [0] ) { 
+                        modelled [index].clientname=param[1];
+                    } else if ("prj_id" === param[0] ) { 
+                        modelled[index].prj_id=param[1];
+                    } else if ("pri_name" === param[0] ) { 
+                        modelled[index].prj_name=param[1];
+                    } else if ("study_id" === param [0] ) { 
+                        modelled[index].stdy_id=param[1];
+                    } else if ("study _name" === param [0] ) { 
+                        modelled[index].stdy_name=param[1];
+                    }
+                }
+            }
+            modelled [index].listid=modelled[index].listid;
+            modelled [index].listname=modelled[index].listname;
+            modelled [index].seturl=modelled[index].seturl;
+            modelled [index].addjoburl=modelled[index].addjoburl;
+            modelled [index].expandjoburl=modelled[index].expandjoburl;
+
+        });
+
+        var resultObj = { 
+            status: result.status,
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+
+        context.deferred.resolve(resultObj);
+
+    };
+
+    function transformFailure(deferred,result) {
+        context.deferred.reject(result);
+    };
+
+    function addList(task) {
+        var options = {
+            method: 'GET', 
+            url: "http://localhost:8080/examples/ServeJSON?pid=map&task="+task, 
+            headers: {'Content-Type': 'application/json'},
+            responseType: 'json', 
+            cache: false, 
+            transformResponse: [function(data) {
+                return data;
+            }]};
+
+        var context = {
+            options: options
+        };
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+            $http(context.options).then(angular.bind(this,handleAddSuccess,context),angular.bind(this,handleAddFailure,context)),
+            context.deferred.promise;
+    };
+
+    function handleAddSuccess(context,response) {
+        var result = response.data;
+        var modelled = [];
+        modelled=result.LOGS;
+        var resultObj = {
+            status: result.status, 
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+        context.deferred.resolve(resultObj);
+    };
+
+    function handleAddFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    };
+
+    return {
+        populateData: populateData, 
+        addList:addList
+    };
+
+}]);
+----
+### projectService
+----
+"use strict";
+autoDCDApp.service('projectService', ['$http','$q', function ($http,$q) {
+    function populateData() {
+
+        var options = {
+            method: 'GET', 
+            url: "http://localhost:8080/examples/ServeJSON?pid=map&task=disp_project", 
+            headers : {'Content-Type': 'application/json' }, 
+            responseType: 'json', 
+            cache: false, 
+            transformResponse: (function(data) { return data; })
+
+        };
+
+        var context = {
+            options: options
+        };
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer,
+        $http(context.options).then(angular.bind(this,handleSuccess,context), angular.bind(this,handleFailure,context)),
+        context.deferred.promise;
+
+    };
+
+    function handleSuccess(context,response) {
+        var result = response.data;
+        transformSuccess(context,result);
+    };
+
+
+    function handleFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    };
+
+
+    function transformSuccess(context,result) {
+        var modelled = 0;
+        modelled=result.PROJECTS;
+        modelled.forEach(function(element, index, array) {
+            var urlParams = modelled [index].seturl.split("&");
+            for (var i=0; i<urlParams.length; i++) {
+                var param = urlParams [0].split("=");
+                for (var j=O;j<param.length; j++) {
+                    if ( "eln_id" === param[0] ) {
+                        modelled [index].clientid=param[1];
+                    } else if ("cln_name" === param [0] {
+                        modelled [index].clientname=param[1];
+                    }
+                }
+            };
+
+            modelled [index].projectid=modelled[index].projectid; 
+            modelled [index].projectname=modelled[index].projectname;
+            modelled [index].seturl=modelled[index].seturl;
+            modelled [index].addstudyurl=modelled[index].addstudyurl;
+            modelled [index].expandstudyurl=modelled[index].expandstudyurl;
+        });
+
+        var resultObj = {
+            status: result.status, 
+            map: modelled,
+            data: void 0,
+            headers: result.headers
+        };
+
+        context.deferred.resolve(resultObj);
+    };
+
+    function transformFailure(deferred, result) {
+        context.deferred.reject(result);
+    };
+
+    function addProject {
+
+        var options = {
+            method: 'GET', 
+            url: "http://localhost:8080/examples/ServeJSON?pid=map&task=add_project", 
+            headers : {'Content-Type': 'application/json' }, 
+            responseType: 'json', 
+            cache: false, 
+            transformResponse: [function(data) {  return data; }
+        };
+
+        var context = {
+            options: options
+        }
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),$http(context.options).then(angular.bind(this,handleAddSuccess,context),
+                                    angular.bind(this,handleAddFailure,context)),
+                                context.deferred.promise;
+    };
+
+    function handleAddSuccess(context,response) {
+        var result = response.data;
+        var modelled = [];
+
+        modelled=result.LOGS;
+
+        var resultObj = {
+            status: result.status, 
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+
+        context.deferred.resolve(resultObj);
+
+    };
+
+    function handleAddFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    };
+
+    return {
+        populateData: populateData, 
+        addProject: addProject
+    };
+
+}]);
+
+----
+### studyService
+----
+"use strict";
+autoDCDApp.service('studyService', ['$http','$q', function ($http,$q) {
+    function populateData(task) {
+        var options = {
+            method: 'GET', 
+            url: "http://localhost:8080/examples/ServeJSON?pid=map&task="+task, 
+            headers : { 'Content-Type': 'application/json' }, 
+            responseType: 'json', 
+            cache: false,
+            transformResponse: [function(data) {
+                return data; 
+            }]
+        };
+        var context = {
+            options: options
+        };
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+
+        $http(context.options).then(angular.bind(this.handleSuccess,context), angular.bind(this,handleFailure,context)),
+        context.deferred.promise;
+    }
+
+    function handleSuccess(context,response) {
+        var result = response.data;
+        transformSuccess(context,result);
+    }
+
+    function handleFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    }
+
+    function transformSuccess(context,result) {
+        var modelled = [];
+        modelled=result.STUDIES;
+        modelled.forEach(function(element, index, array) {
+            var urlParams = modelled[index].seturl.split("&");
+            for (var i=0; i<urlParams.length; i++) {
+                var param = urlParams[i].split("=");
+                for (var j=0;j<param.length; j++) {
+                    if ( "cln_id" === param[0]) {
+                        modelled[index].clientid = param[1];
+                    } else if ("cln_name" === param [0] ) {
+                        modelled[index].clientname = param[1];
+                    } else if ("pri_id" === param[0]) { 
+                        modelled[index].prj_id = param[1];
+                    } else if ("pri_name" === param[0] ) {
+                        modelled [index].prj_name = param[1];
+                    };
+                }
+            };
+
+            modelled [index].studyid=modelled[index].studyid;
+            modelled [index].studyname=modelled[index].studyname; 
+            modelled [index].seturl=modelled[index].seturl;
+            modelled [index].addlisturl=modelled[index].addlisturl;
+            modelled [index].expandlisturl=modelled[index].expandlisturl;
+                
+        });
+
+        var resultObj = {
+            status: result.status,
+            map: modelled, 
+            data: void (),
+            headers: result.headers
+        };
+
+        context.deferred.resolve(resultObj);
+    };
+
+    function transformFailure(deferred,result) {
+        context.deferred.reject(result);
+    };
+    
+    function addStudy(task) {
+        var options = {
+            method: 'GET', 
+            url: "http://localhost:8080/examples/ServeJSON?pid=map&task="+task, 
+            headers : {'Content-Type': 'application/json' }, 
+            responseType: 'json', 
+            cache: false,
+            transformResponse: [function(data) {
+                return data;
+            }]
+        };
+
+        var context = {
+            options: options
+        };
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+
+        $http(context.options).then(angular.bind(this,handleAddSuccess,context),
+        angular.bind(this,handleAddFailure, context)),
+
+        context.deferred.promise;
+    };
+
+
+    function handleAddSuccess(context,response) {
+        var result = response.data;
+        var modelled = [];
+        modelled=result.LOGS;
+        var resultObj = {
+            status: result.status, 
+            map: modelled,
+            data: void 0,
+            headers: result.headers
+        };
+
+        context.deferred.resolve(resultObj);
+    };
+
+    function handleAddFailure(context,response) {
+        var result = response.data; 
+        transformFailure(context,result);
+    };
+
+    return {
+        populateData: populateData, 
+        addStudy: addStudy
+    };
+
+
+}]);
+
+----
+
+----
+----
+
+
