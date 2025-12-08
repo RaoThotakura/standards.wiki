@@ -1,4 +1,4 @@
-Prior to nmodern javascript frameworks in single page application paradigm, the expectation of how to accomplish a ux design that is near perfect equivalent used to be FRAMESET/FRAME in a HTML 4 world. Now that there are several frameworks like Angular that mimic this design, it is easier to implement and take the UX to superior level. 
+Prior to modern javascript frameworks in single page application paradigm, the expectation of how to accomplish a ux design that is near perfect equivalent to what used to be FRAMESET/FRAME in a HTML 4 world. Now that there are several frameworks like Angular that mimics this design, it is easier to implement and take the UX to superior level. 
 This is a case study of migrating a pharmaceutical life sciences based application from legacy Frames into an advanced angular based application. Certain experiences like file upload can be preserved by utilizing latest Java API.
 
 ## Controllers
