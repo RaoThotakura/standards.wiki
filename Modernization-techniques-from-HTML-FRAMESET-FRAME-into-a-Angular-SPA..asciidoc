@@ -7,7 +7,7 @@ This is a case study of migrating a pharmaceutical life sciences based applicati
 
 ----
 "use strict;"
-autoDCDApp.controller('ActionModalController',['Sscope, SuibModalInstance', 'SuibModal',' loginService', 'config',
+autoDCDApp.controller('ActionModalController',['Sscope, SuibModalInstance', '$uibModal',' loginService', 'config',
      function(scope,modalInstance, modal, loginService, actionConfig) { 
         var ctrl = this;
         ctrl.vm = {
@@ -81,7 +81,7 @@ autoDCDApp.controller('ActionModalController',['Sscope, SuibModalInstance', 'Sui
 ----
 "use strict";
 autoDCDApp.controller('listController',['$rootScope', '$scope', 'listService', 'expanded _list','client', 'project','study', '$uibModal',
-    function($rootScope,$scope, listService, expanded_list,client,project,study,SuibModal) {
+    function($rootScope,$scope, listService, expanded_list,client,project,study,$uibModal) {
         var ctrl = this;
         ctrl.vm = {
             lists : [],
@@ -172,7 +172,7 @@ autoDCDApp.controller('LogController',
 ----
 "use strict";
 autoDCDApp.controller('loginController',
-    ['$rootScope','$scope', 'loginService', 'SuibModal', function($rootScope,scope,loginService,$uibModal) {
+    ['$rootScope','$scope', 'loginService', '$uibModal', function($rootScope,scope,loginService,$uibModal) {
 
         var ctrl = this;
         ctrl.vm = {
@@ -295,7 +295,7 @@ autoDCDApp.controller('loginController',
 ### LogModalInstanceController
 ----
 "use strict";
-autoDCDApp.controller ('LogModalInstanceController', ['$scope','SuibModal', 'logModel',
+autoDCDApp.controller ('LogModalInstanceController', ['$scope','$uibModal', 'logModel',
     function($scope,modal, logModel) {
         var ctrl = this;
         ctrl.vm = {
@@ -452,11 +452,10 @@ autoDCDApp.controller('ModalInstanceController',['$scope','params', 'heading', '
 ----
 "use strict";
 autoDCDApp.controller('projectController', ['$scope', '$rootScope', 'projectService', '$filter', 'expanded_project', 'Client', '$uibModal',
-     function($scope, $rootScope, projectService,$filter,expanded_project, Client,$uibModal) {
-
+     function($scope, $rootScope, projectService,$filter,expanded_project,Client,$uibModal) {
         var ctrl = this;
         ctrl.vm = {
-            projccts: [],
+            projects: [],
             client: {id: '',value: '' }, 
             expanded : false, 
             logs : []
@@ -559,8 +558,7 @@ autoDCDApp.controller('studyController', ['$scope', '$rootScope', 'studyService'
 ----
 ### FileUploadController
 ----
-autoDCDApp.controller('uploadController', ['$scope', 'params', 'heading','task','fileUploadService', 'loginService', '$uibModalInstance', '$uibModal', 
-    function ($scope, params,heading,task, fileUploadService, loginService,modallnstance,modal) {
+autoDCDApp.controller('uploadController', ['$scope', 'params', 'heading','task','fileUploadService', 'loginService', '$uibModalInstance', '$uibModal', function ($scope, params,heading,task, fileUploadService, loginService,modallnstance,modal) {
 
         var ctrl = this;
         ctrl.vm = {
@@ -658,7 +656,7 @@ autoDCDApp.service('clientService', ['$http','$q', function ($http,$q) {
 
     function transformSuccess(context,result) {
         var modelled = 0;
-        modelled=result. CLIENTS;
+        modelled=result.CLIENTS;
         for (var i=0; i< modelled.length; i++) {
             modelled [i].clientid=modelled [i].clientid; 
             modelled [i].clientname=modelled [i].clientname;
@@ -924,19 +922,14 @@ autoDCDApp.service('projectService', ['$http','$q', function ($http,$q) {
         context.deferred.promise;
 
     };
-
     function handleSuccess(context,response) {
         var result = response.data;
         transformSuccess(context,result);
     };
-
-
     function handleFailure(context,response) {
         var result = response.data;
         transformFailure(context,result);
     };
-
-
     function transformSuccess(context,result) {
         var modelled = 0;
         modelled=result.PROJECTS;
