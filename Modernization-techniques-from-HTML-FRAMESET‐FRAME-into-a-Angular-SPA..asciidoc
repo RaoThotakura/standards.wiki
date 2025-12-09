@@ -627,7 +627,7 @@ autoDCDApp.service('fileUploadService', ['$http', '$q', function ($http, $q) {
         var spec = {
             pid: 'map', 
             sel_snl : 'dis1',
-            task : 'upload _file',
+            task : 'upload_file',
             no_dispform: '1',
             guid: '4774:sthotakura:20160512.084736', 
             study_id : '1312',
