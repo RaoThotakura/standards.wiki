@@ -1582,7 +1582,9 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
 
 ## Servlets
 
-#### ServeJSON
+#### ServeJSON 
+This is a mock data servlet that serves json response to the ui in response to a XHR call.
+There are numerous ui patterns in which the SDTM data is processed by consuming the json.
 ----
 
 package client;
