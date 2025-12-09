@@ -1352,7 +1352,7 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
 
         .state('expandclient_1_0', {
             url: '/expandelient', 
-            templateUrl: 'expand _client_view_1_0.html', 
+            templateUrl: 'expand_client_view_1_0.html', 
             controller: 'clientController', 
             controllerAs: 'ctrl', 
             resolve: {
@@ -1363,7 +1363,7 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
         .state('setupclient', {
             parent: 'expandclient_1_0',
             url: '/setupclient/:ClientID/:ClientName', 
-            templateUrl: 'login _inside_1_0.html', 
+            templateUrl: 'login_inside_1_0.html', 
             controller: 'loginController', 
             controllerAs: 'ctrl',
             resolve: {
@@ -1453,7 +1453,7 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
             .state('addlist_1_0', {
                 parent: 'expandstudy_1_0', 
                 url: '/addlist/:clientID/:clientName/:projectID/:projectName/:studyID/:studyName', 
-                templateUrl: 'add _list_module_1_0.html', 
+                templateUrl: 'add_list_module_1_0.html', 
                 controller: 'listController',
                 controllerAs: 'ctrl', 
                 resolve: {
@@ -1566,7 +1566,7 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
             .state('addjob_1_0', {
                 parent: 'expandlist 1_0',
                 url: '/addjob/:clientID/:clientName/:projectID/:projectName/:studyID/:studyName/:listID',
-                templateUrl: 'add job_ module _1_0.html', 
+                templateUrl: 'add_job_module _1_0.html', 
                 controller: 'jobController', 
                 controllerAs: 'ctrl',
                 resolve: {
