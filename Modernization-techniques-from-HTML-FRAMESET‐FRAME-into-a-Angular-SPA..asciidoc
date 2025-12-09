@@ -1587,6 +1587,7 @@ This is a mock data servlet that serves json response to the ui in response to a
 There are numerous ui patterns in which the SDTM data is processed by consuming the json.
 ----
 
+
 package client;
 import java.io.File;
 import java.io.FileReader;
@@ -1689,7 +1690,6 @@ public class ServeJSON extends HttpServlet {
                 jstdyarray.add(jelement);
                 jelement.put("seturl", "http://qweoctdweb1:8088/cgi/map_spec.pl?pid=map&sel_snl=dis1&guid=4773:sthotakura:20160512.074544&task=disp_map_task&cln_id=609&cln_name=ARDS 2.2 Dev&pri_id=849&prj_name=AutoDCDDev&study_id=1309&study_name=SDTM_V32_DEV");
                 jelement.put("addlistur!", "http://qweoctdwebl:8088/cgi/map_spec.pl?pid=map&sel_snl=dis1&guid=4773:sthotakura:20160512.074544&task=disp_new&new_task=add _list&cln_id=609&eln_name=ARDS 2.2Dev&pri_id=847&prj_name=AutoDCD Dev&study_id=1309&study_name=SDTM_V32_DEV");
-
                 jelement.put("expandlisturl", "http://qweoctdwebl:8088/cgi/map_spec.pl?pid=map&sel_snl=dis1&guid=4773:sthotakura: 20160512.074544&task=disp_list&cin_id=609&cIn_name=ARDS 2.2 Dev&prj_id=847&prj_name=AutoDCDDev&study_id=1309&study_name=SDTM_V32_DEV");
                 jelement.put("studyid"," 1309"); 
                 jelement.put("studyname", "SDTM_V32_DEV");
@@ -1738,9 +1738,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("showjobstaturl", "http://qweoctdwebl:8088/cgi/map_spec.pl?pid=map&sel_snl=dis1&guid=4773:sthotakura:20160512.074544&no_dispform=1&task=sel _stat&sel_sn2=17082");
                 jelement.put("jobstatusdes", "17082 - SDTM LDC; 20160415.134618; Completed with43 domains failed; sid=1312;lid=1494;dmn=ALL");
                 jjobarray.add(jelement);
-                jelement.put("seturl", "http://qweoctdwebl:8088/cgi/map_spec.pl?pid=map&sel_sn1=dis1&guid=4773:sthotakura:20160512.074544&task=disp_map_task&cln_id=609&cln _name=ARDS 2.2 Dev&prj_id=849&pri_name=AutoDCD
-                Dev&study_id=1308&study_name=TEST32_ SCHEMA&list_ id=1533&sponsor=//QWEOCTDWEB 1/share/autodcd/specs/dis 1_ 1312/pooldef2014A1-AutoDCD_DCS_Final_v32-spec1.1.xIs&job_ id=17081&job_ name=SDTM LDC; 20160415.133507;
-                Completed with 16 domains failed; sid=1312;lid=1494;dmn=ALL");
+                jelement.put("seturl", "http://qweoctdwebl:8088/cgi/map_spec.pl?pid=map&sel_sn1=dis1&guid=4773:sthotakura:20160512.074544&task=disp_map_task&cln_id=609&cln _name=ARDS 2.2 Dev&prj_id=849&pri_name=AutoDCDDev&study_id=1308&study_name=TEST32_ SCHEMA&list_id=1533&sponsor=//QWEOCTDWEB1/share/autodcd/specs/dis 1_ 1312/pooldef2014A1-AutoDCD_DCS_Final_v32-spec1.1.xIs&job_ id=17081&job_ name=SDTM LDC; 20160415.133507;Completed with 16 domains failed; sid=1312;lid=1494;dmn=ALL");
                 jelement.put("showjobstaturl", "http://qweoctdweb1:8088/cgi/map_spec.pl?pid=map&sel_snl=dis1&guid=4773:sthotakura:20160512.074544&no _dispform= 1&task=sel_stat&sel_sn2=17081");
                 jelement.put("jobstatusdesc","17081 - SDTM LDC; 20160415.133507; Completed with16 domains failed; sid=1312;lid=1494;dmn=ALL");
                 jjobarray. add(jelement);
@@ -1783,7 +1781,6 @@ public class ServeJSON extends HttpServlet {
                 jstatusarray.add(jelement);
                 json.put("STATUS",jstatusarray);
             } else if (request. getParameter ("task"). equals("add _project")) {
-
                 JSONArray addprjarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
                 jelement.put("loglevel","LOG _LEVEL: 3");
@@ -2068,7 +2065,6 @@ public class ServeJSON extends HttpServlet {
                 CAST(NULL AS VARCHAR2(10 BYTE)) AS AEENRTPT, CAST(NULL AS VARCHAR2(200 BYTE)) AS ABENTPT, CAST(NULL AS VARCHAR2(200 BYTE)) AS AESTINT, CAST NULL AS VARCHAR2(200 BYTE)) AS AEENINT,
                 CAST(NULL AS NUMBER) AS AEDETECT, CAST(AE_CD.OCTA_SEQ || ':000001' AS VARCHAR2(200)) AS
                 OCTA_SEQ from ANOTHERSCHEMA.ae_cd_source ae_cd) WHERE AETERM IS NOT NULL)");
-
                 logmesgsqlarray.add(jelement);
                 json.put("LOGS", logmesgsqlarray);
             } else if (request.getParameter ("task"). equals("load _a_spec")) {
