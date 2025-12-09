@@ -620,6 +620,63 @@ autoDCDApp.controller('uploadController', ['$scope', 'params', 'heading','task',
 ----
 ## Services
 
+### fileUploadService
+----
+autoDCDApp.service('fileUploadService', ['$http', '$q', function ($http, $q) {
+    function prefillCommons() {
+        var spec = {
+            pid: 'map', 
+            sel_snl : 'dis1',
+            task : 'upload _file',
+            no_dispform: '1',
+            guid: '4774:sthotakura:20160512.084736', 
+            study_id : '1312',
+            list_id : '1595'
+        };
+        return spec;
+    };
+    function uploadFileToUrl(file, dest,uploadUrl){
+        var specForm = new FormData();
+        specForm.append('file', file);
+        specForm.append('destination',dest);
+        var options = {
+            transformResponse: [function(data) {    return data; }]
+        };
+        var context = {
+            options: options
+        };
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+        $http.post(uploadUrl, specForm, {
+            transformRequest: angular.identity,
+            headers: {'Content-Type': undefined },
+        }, context.options).then(angular.bind(this,handleSuccess,context), 
+                                angular.bind(this,handleFailure,context)),
+                                context.deferred.promise;
+    };
+    function handleSuccess(context,response) {
+        var result = response.data;
+        var modelled = [];
+        modelled=result.LOGS;
+        var resultObj = {
+            status: result.status, 
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+        context.deferred.resolve(resultObj);
+    };
+    function handleFailure(context,response) {
+        var result = response.data;
+        context.deferred.reject(result);
+    };
+    return {
+        prefillCommons: prefillCommons, 
+        uploadFileToUrl: uploadFileToUrl
+    };
+
+}]);
+----
+
 ### clientService
 ----
 "use strict";
@@ -1145,6 +1202,456 @@ autoDCDApp.service('studyService', ['$http','$q', function ($http,$q) {
 
 }]);
 
+----
+### jobService
+----
+"use strict";
+autoDCDApp.service('jobService', ['$http','$q', function ($http,$q) { 
+    function populateData (task) {  
+        var options = {
+            method: 'GET',
+            url: "http://localhost:8080/examples/ServeJSON?pid=map&task="+task, 
+            headers : {'Content-Type': 'application/json'},
+            responseType: 'json', 
+            cache: false, 
+            transformResponse: [function(data) { return data;}]
+        };
+        var context = {
+            options: options
+        };
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+            $http(context.options).then(angular.bind(this,handleSuccess,context), angular.bind(this,handleFailure,context)),
+            context.deferred.promise;
+    };
+    function handleSuccess(context,response) {
+        var result = response.data;
+        transformSuccess(context,result);
+    };
+    function handleFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    };
+    function transformSuccess(context,result) {
+        var modelled = [];
+        modelled=result.JOBS;
+        modelled.forEach(function(element, index, array) {
+            var urlParams = modelled [index].seturl.split("&");
+            for (var i=0; i<urlParams.length; i++) {
+                var param = urlParams[i].split("=");
+                for (var j=0;j<param.length; j++) {
+                    if ("cln _id" === param[0]) {
+                        modelled[index].clientid=param[1];
+                    } else if ("cln name" === param [0]) { 
+                        modelled [index].clientname=param[1];
+                    } else if ("prj_id" === param[0]) {
+                        modelled[index].prj_id=param[1];
+                    } else if ("pri_name" === param [0] ) {
+                        modelled [index].prj_name=param[1];
+                    } else if ("study_id" === param[0] ) {
+                        modelled [index].stdy_id=param[1];
+                    } else if ("study_ name" === param[0] ) {
+                        modelled [index].stdy_name=param[1];
+                    } else if ("list_id" === param[0]) {
+                        modelled [index].list_id=param[1];
+                    } else if ("job_id" === param[0]) {
+                    modelled [index].job_id=param[1];
+                    } else if ("job_name" === param [0] ) {
+                        modelled [index].job_name=param[1];
+                    }
+                }
+            }
+            modelled [index].seturl=modelled[index].seturl;
+            modelled [index].showjobstaturl=modelled[index].showjobstaturl;
+            modelled [index].jobstatusdesc=modelled[index].jobstatusdesc;
+
+        });
+        var resultObj = {
+            status: result.status, 
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+        context.deferred.resolve(resultObj);
+    };
+    function transformFailure(deferred,result) {
+        context.deferred.reject(result);
+    };
+    function addJob(task) {
+        var options = {
+            method: 'GET', 
+            url: 'http://localhost:8080/examples/ServeJSON?pid=map&task='+task, 
+            headers : {'Content-Type': 'application/json'}, 
+            responseType: 'json', 
+            cache: false, 
+            transformResponse: [function(data) { return data; }]
+        };
+
+        var context = {
+            options: options
+        };
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+            $http(context.options).then(angular.bind(this,handleAddSuccess,context),
+                angular. bind(this,handleAddFailure,context)),
+                context.deferred.promise;
+    };
+    function handleAddSuccess(context,response) {
+        var result = response.data;
+        var modelled = 0;
+        modelled=result.LOGS;
+        var resultObj = {
+            status: result.status, 
+            map: modelled,
+            data: void 0,
+            headers: result.headers
+        };
+
+        context.deferred.resolve(resultObj);
+    };
+    function handleAddFailure(context,response) {
+        var result = response.data;
+        transformFailure(context,result);
+    }
+    return {
+        populateData: populateData, 
+        addJob:addJob
+    };
+}]);
+----
+### clientService
+----
+"use strict";
+autoDCDApp.service('clientService', ['$http','$q', function ($http,$q) {
+    var clientConfig= {};
+    function populateData () {
+        var options = {
+            method: 'GET',
+            url: 'http://localhost:8080/examples/ServeJSON?pid=map&task=disp_client', 
+            headers : {'Content-Type': 'application/json'},
+            responseType: 'json', 
+            cache: false, 
+            transformResponse: [function(data) { return data;}]
+        };
+
+        var context = {
+            options: options
+        };
+
+        return context.deferred = angular.isDefined(context.deferred) || $q.defer(),
+        $http(context.options).then(angular.bind(this,handleSuccess,context), angular.bind(this,handleFailure,context)),
+        context.deferred.promise;
+    };
+
+    function handleSuccess(context,response) {
+        var result = response.data;
+        transformSuccess(context,result);
+    };
+
+    function handleFailure(context,response) {
+    var result = response.data;
+        transformFailure(context,result);
+    };
+
+    function transformSuccess(context,result) {
+        var modelled = 0;
+        modelled=result. CLIENTS;
+        for (var i=0; i< modelled.length; i++) {
+            modelled [i].clientid=modelled [i].clientid; 
+            modelled [i].clientname=modelled [i].clientname;
+            modelled [i].seturl=modelled[i].seturl;
+            modelled [i].addprojecturl=modelled [i].addprojecturl;
+            modelled [i].expandprojecturl=modelled[i].expandprojecturl;
+        };
+
+        var resultObj = {
+            status: result.status, 
+            map: modelled, 
+            data: void 0,
+            headers: result.headers
+        };
+        context.deferred.resolve(resultObj);
+    };
+
+    function transformFailure(deferred,result) {
+        context.deferred.reject(result);
+    };
+
+    function setClientInfo(config) {
+        clientConfig = config;
+    };
+
+    function getClientInfo {
+        return clientConfig;
+    };
+
+    return {
+        populateData: populateData, 
+        setClientinfo: setClientinfo,
+        getClientinfo: getClientInfo
+    };
+
+}]);
+----
+
+## Directives
+### fileModel
+----
+autoDCDApp.directive('fileModel', ['$parse', function ($parse) {
+    return {
+        restrict: 'A',
+        link: function(scope, element, attrs) {
+            var model = $parse(attrs.fileModel);
+            var modelSetter = model.assign;
+            element.bind(change, function() {
+                scope.$apply(function(){
+                    modelSetter(scope, element[0].files [0]);
+                });
+            });
+        }
+    }
+}]);
+
+----
+
+## State Provider
+----
+"use strict";
+autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
+
+    $urlRouterProvider.otherwise('/home');
+
+    $stateProvider
+        .state('showclient', { url: '/showclient', templateUrl: 'show_client_view.html' })
+        .state('addclient', { url: '/addclient', templateUrl: 'add_client_view.html' })
+        .state('disphelp', { url: '/disphelp', templateUrl: 'display_help_view.html' })
+
+        .state('expandclient_1_0', {
+            url: '/expandelient', 
+            templateUrl: 'expand _client_view_1_0.html', 
+            controller: 'clientController', 
+            controllerAs: 'ctrl', 
+            resolve: {
+                expanded_client : function () { return { value: true }; } 
+            }
+        })
+
+        .state('setupclient', {
+            parent: 'expandclient_1_0',
+            url: '/setupclient/:ClientID/:ClientName', 
+            templateUrl: 'login _inside_1_0.html', 
+            controller: 'loginController', 
+            controllerAs: 'ctrl',
+            resolve: {
+                set_client : function () {
+                    return { value: true };
+                },
+                Client: ['$stateParams', function($stateParams) {
+                    return { id: $stateParams.ClientID,value: $stateParams.ClientName };
+                }],
+                setproject : function () { return { value: false } }, 
+
+                project: ['$stateParams', function($stateParams) {
+                    return { id: $stateParams.projectID, value: $stateParams.projectName };  
+                }],
+                set_study : function () { return { value: false } }
+            }
+        })
+        .state('displogview_1_0',{
+            url: '/displogmodal',
+            templateUrl: 'expand_joblog_view_1_0.html',
+            controller: 'LogController',
+            controllerAs: 'ctrl',
+            resolve: {
+                expanded_log: function() {
+                    return { value: true }
+                }
+            }
+        })
+        .state('expandjob_1_0', {
+            parent: 'expandlist_1_0', 
+            url: '/expandjob/:clientID/:clientName/:projectID/:projectName/:studyID/:studyName/listID',
+            templateUrl: 'expand_job_view_1_0.html', 
+            controller: 'jobController', 
+            controllerAs: 'ctrl', 
+            resolve: {
+                expanded_job: function() {  return { value: true};  },
+                client: ['$stateParams', function($stateParams) { return { id: $stateParams.clientID,value: $stateParams.clientName }}],
+                project: ['$stateParams', function($stateParams) { return { id: $stateParams.projectID,value: $stateParams.projectName }}],
+                study: ['$stateParams', function($stateParams) { return { id: $stateParams.studyID,value: $stateParams.studyName }; }],
+                list: ['$stateParams', function($stateParams) { return { id: $stateParams.listID}; }]
+            }
+        })
+        .state('checkjobstatus_1_0', {
+            parent: 'expandjob_1_0', 
+            url: '/checkjobstatus_1_0/:jobID'
+        })
+        .state('addstudy_1_0', {
+            parent: 'expandproject_1_0', 
+            url: 'addstudy/:clientID/:clientName/:projectID/:projectName',
+            templateUrl: 'add_study_module_1_0.html',
+            controller: 'studyController', 
+            controllerAs: 'ctrl',
+            resolve: {
+                expanded_study: function () { return { value: true }; },
+                client: ['$stateParams', function($stateParams) { return { id: $stateParams.clientID,value: $stateParams.clientName }; }],
+                project: ['$stateParams', function($stateParams) { return { id: $stateParams.projectID,value: $stateParams.projectName }; }]
+            }
+        })
+        .state('expandlist_1_0', {
+            parent: 'expandstudy_1_0',
+            url: '/expandlist/:clientID/:clientName/:projectID/:projectName/:studyID/:studyName', 
+            templateUrl: 'expand_list_view_1_0.html', 
+            controller: 'listController', 
+            controllerAs: 'ctrl', 
+            resolve: {
+                expanded_list: function () { return { value: true }; },
+                client: ['$stateParams', function($stateParams) {
+                    return { 
+                        id: $stateParams.clientID,
+                        value: $stateParams.clientName 
+                    }
+                    }],
+                project: ['$stateParams', function($stateParams) {
+                        return { 
+                            id: $stateParams.projectID,
+                            value: $stateParams.projectName 
+                        }
+                    }],
+                study: ['$stateParams', function($stateParams) {
+                        return { 
+                            id: $stateParams.studyID, 
+                            value: $stateParams.studyName 
+                        }
+                    }]
+                }
+            })          
+            .state('addlist_1_0', {
+                parent: 'expandstudy_1_0', 
+                url: '/addlist/:clientID/:clientName/:projectID/:projectName/:studyID/:studyName', 
+                templateUrl: 'add _list_module_1_0.html', 
+                controller: 'listController',
+                controllerAs: 'ctrl', 
+                resolve: {
+                    expanded_list: function () { return { value: true }; },
+                    client: ['$stateParams', function($stateParam) {
+                        return {
+                            id: $stateParams.clientID,
+                            value: $stateParams.clientName
+                        }
+                    }],
+                    project: ['$stateParams', function($stateParams) {
+                        return { 
+                            id: $stateParams.projectID, 
+                            value: $stateParams.projectName 
+                        };
+                    }],
+                    study: ['$stateParams', function($stateParams){
+                        return { 
+                            id: $stateParams.studyID,
+                            value: $stateParams.studyName 
+                        };
+                    }]
+                }
+            })
+            .state('expandproject_1_0', {
+                parent: 'expandclient_1_0',
+                url: 'expandproject/:ClientID/:ClientName', 
+                templateUrl: 'expand_project_view_1_0.html', 
+                controller: 'projectController', 
+                controllerAs: 'ctrl',
+                resolve: {
+                    expanded_project : function () { return { value: true } },
+                    Client: ['$stateParams', function($stateParams) {
+                        return {
+                                id: $stateParams.ClientID,
+                                value: $stateParams.ClientName
+                            }
+                    }]
+                }
+            })
+            .state('addproject_1_0',{
+                parent: 'expandclient_1_0', 
+                url: '/addproject/:ClientID/:ClientName', 
+                templateUrl: 'add_project_ module_1_0.html', 
+                controller: 'projectController', 
+                controllerAs: 'ctrl',
+                resolve: {
+                    expanded_project: function () {return { value: true}; },
+                    Client: ['$stateParams', function($stateParams) {
+                        return {
+                            id: $stateParams.ClientID, 
+                            value: $stateParams. ClientName 
+                        };
+                    }]
+                }
+            })
+            .state('expandstudy_1_0', {
+                parent: 'expandproject 1_0',
+                url: '/expandstudy/:clientID/:clientName/:projectID/:projectName',
+                templateUrl: 'expand_study_view_1_0.html', 
+                controller: 'studyController', 
+                controllerAs: 'ctrl',
+                resolve: {
+                    expanded_study: function() {return { value: true };  },
+                    client: ['$stateParams', function($stateParams) {  return { id: $stateParams.clientID,value: $stateParams.clientName } }],
+                    project: ['$stateParams', function($stateParams) { return { id: $stateParams.projectID,value: SstateParams.projectName } }]
+                }
+            })
+            .state('expandlog_1_0', {
+                parent: 'displogview_1_0',
+                url: '/expandlog',
+                templateUrl: 'expand_log_view_1_0.html',
+                controller: 'LogViewController',
+                controllerAs: 'ctrl', 
+                resolve: {
+                    expanded_log: function() {
+                        return { value: true }
+                    },
+                    Log: ['$stateParams', function($stateParams) {
+                        return { id: $stateParams.JobID, value: $stateParams.JobName }
+                    }]
+                }
+            })
+            .state('showlog_1_0',{
+                parent: 'expandlog_1_0', 
+                url: '/showlogHtml/:logText',
+                templateUrl: 'expand_logmesg_view_1_0.html',
+                controller: 'LogMsgViewController', 
+                controllerAs: 'ctrl',
+                resolve: {
+                    expanded_log: function () { return { value: true }; }, 
+                    Log: ['$stateParams', function($stateParams) {  
+                        return { value: §stateParams.logText }; 
+                    }]
+                }
+            })
+            .state('showlogSq_1_0',{
+                parent: 'expandlog_1_0', 
+                url: '/showlogSql/:logText',
+                templateUrl: 'expand_logmesgSql_view_1_0.html',
+                controller: 'LogMsgSqlViewController', 
+                controllerAs: 'ctrl',
+                resolve: {
+                    expanded_log: function () { return { value: true } },
+                    Log: ['$stateParams', function($stateParams) {
+                        return { value: $stateParams.logText };
+                    }]
+                }
+            })
+            .state('addjob_1_0', {
+                parent: 'expandlist 1_0',
+                url: '/addjob/:clientID/:clientName/:projectID/:projectName/:studyID/:studyName/:listID',
+                templateUrl: 'add job_ module _1_0.html', 
+                controller: 'jobController', 
+                controllerAs: 'ctrl',
+                resolve: {
+                    expanded_job: function () { return { value: true }; },
+                    client: ['$stateParams', function($stateParams) {  return { id: $stateParams.clientID, value: $stateParams.clientName }; }],
+                    project: ['$stateParams', function($stateParams) {  return { id: $stateParams.projectID, value: $stateParams.projectName }; }],
+                    study: ['$stateParams', function($stateParams) {  return { id: $stateParams.studyID, value: $stateParams.studyName };}],
+                    list: ['$stateParams', function($stateParams) {    return { id: $stateParams. listID }; }]
+                }
+            })               
+});
 ----
 
 ----
