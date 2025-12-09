@@ -1680,7 +1680,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("projectname", "AutoDCD Dev 2.1.4");
                 jprjarray.add (jelement);
                 json.put("PROJECTS" jprjarray);
-            } else if (request.getParameter("task").equals("disp _study")) {
+            } else if (request.getParameter("task").equals("disp_study")) {
                 JSONArray jstdyarray = new JSONArray();
                 jelement.put("seturl", "http://qweoctdwebl:8088/cgi/map_spec.pl?pid=map&sel_snl=dis1&guid=4773:sthotakura:20160512.074544&task=disp_map_task&cln_id=609&cln_name=ARDS 2.2 Dev&prj id=849&prj name=AutoDCDDev&study_id=1308&study_name=2014-10-Study-A");
                 jelement.put("addlistur!", "http://qweoctdwebl:8088/cgi/map_spec.pl?pid=map&sel_snl=dis1&guid=4773:sthotakura:20160512.074544&task=disp_new&new_task=add_ list&cln_ id=609&cIn_name=ARDS 2.2Dev&pri_id=847&pri_name=AutoDCD Dev&study _id=1308&study_ name=2014-10-Study-A");
@@ -1747,7 +1747,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("jobstatusdesc","17078 - SDTM LDC; 20160415.130822; Completed with 1domains failed; sid=1312;lid=1494;dmn=ALL");
                 jjobarray.add(jelement);
                 json.put("JOBS",jjobarray);
-            } else if (request.getParameter("task"). equals("disp_job_status")) {
+            } else if (request.getParameter("task").equals("disp_job_status")) {
                 JSONArray jstatusarray = new JSONArray();
                 jelement.put("statId","49007");
                 jelement.put("jobld", "17374");
@@ -1780,7 +1780,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("appUser", "sthotakura");
                 jstatusarray.add(jelement);
                 json.put("STATUS",jstatusarray);
-            } else if (request. getParameter ("task"). equals("add _project")) {
+            } else if (request.getParameter ("task").equals("add_project")) {
                 JSONArray addprjarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
                 jelement.put("loglevel","LOG _LEVEL: 3");
@@ -1789,7 +1789,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("jobid", "Job ID: 17374"); 
                 jelement.put("jobargs", "Job Args: sid=1312;lid=1494;dmn=ALL"); 
                 jelement.put("appuser", "App User: sthotakura");
-                jelement.put("outnum", "Out Num: 0"): 
+                jelement.put("outnum", "Out Num: 0");
                 jelement.put("outmsg", "Out Msg: OK");
                 jelement.put("success", "PL/SQL procedure successfully completed");
                 jelement.put("info 1", "INFO(sp_addajob_sp) 1 - check inputs..."); 
@@ -1799,13 +1799,13 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("infos","INFO(sp_addajob_sp) 5 - commit all changes...");
                 addprjarray.add(jelement);
                 json.put("LOGS",addprjarray);
-            } else if (request.getParameter ("task").equals("add _study")) {
+            } else if (request.getParameter ("task").equals("add_study")) {
                 JSONArray addstdyarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
                 jelement.put("loglevel", "LOG_LEVEL: 3"); 
                 jelement.put("msglevel", "MSG_LEVEL: 1");
                 jelement.put("gid","G_JID: 0");
-                jelement.put("jobid","Job "Job ID: 17374); 
+                jelement.put("jobid","Job ID: 17374"); 
                 jelement.put("jobargs", "Job Args: sid=1312;lid=1494;dmn=ALL"); 
                 jelement.put("appuser", "App User: sthotakura");
                 jelement.put("outnum", "Out Num: 0"); 
@@ -1818,13 +1818,13 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("info5", "INFO(sp_addajob_sp) 5 - commit all changes..."); 
                 addstdyarray.add(jelement);
                 json.put("LOGS", addstdyarray);
-            } else if (request.getParameter("task").equals("add _list")) {
+            } else if (request.getParameter("task").equals("add_list")) {
                 JSONArray addIstarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
                 jelement.put("loglevel", "LOG_LEVEL: 3"); 
-                jelement. put("msglevel", "MSG_LEVEL: 1");
+                jelement.put("msglevel", "MSG_LEVEL: 1");
                 jelement.put("gid", "G_JID: 0");
-                jelement.put"jobid", "Job ID: 17374"); 
+                jelement.put("jobid", "Job ID: 17374");
                 jelement.put("jobargs", "Job Args: sid=1312;lid=1494;dmn=ALL"); 
                 jelement.put("appuser", "App User: sthotakura");
                 jelement.put("outnum", "Out Num: 0"); 
@@ -1837,7 +1837,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("infoS", "INFO(sp_addajob_sp) 5 - commit all changes...");
                 addlstarray.add(jelement);
                 json.put("LOGS", addIstarray);
-            } else if (request.getParameter("task").equals("add _job")) {
+            } else if (request.getParameter("task").equals("add_job")) {
                 JSONArray addjobarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
                 jelement.put("loglevel", "LOG _LEVEL: 3"); 
@@ -1854,9 +1854,9 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("info3", "INFO(sp_addajob_sp) 3 - compose job _args..."); 
                 jelement.put("info4", "INFO(sp_addajob_sp) 4 - add a new job..."); 
                 jelement.put("infos", "INFO(sp_addajob_sp) 5 - commit all changes...");
-                addjobarray. addjelement);
+                addjobarray.add(jelement);
                 json.put("LOGS", addjobarray);
-            } else if (request. getParameter ("task"). equals("run _a_job")) {
+            } else if (request.getParameter ("task").equals("run_a_job")) {
                 JSONArray runjobarray = new JSONArray();
                 jelement.put("parameter", "parameter - 17374:1494: ALL: null:null:null"); 
                 jelement.put("loglevel", "LOG_LEVEL: 3"); 
@@ -1878,7 +1878,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("info8", "INFO(sp_schajob_sp) 5 - build sql statement..."); 
                 jelement.put("info9" "INFO(sp_schajob_sp) 7 - submit the job..."); 
                 jelement.put("info 10","INFO(sp_schajob_sp) 8 - update the job...");
-                runjobarray.add jelement);
+                runjobarray.add(jelement);
                 json.put("LOGS",runjobarray);
             } else if (request.getParameter ("task").equals ("add_a_job")) {
                 JSONArray runjobarray = new JSONArray();
@@ -1897,7 +1897,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("info3", "INFO(sp_schajob_sp) 3 - lock the study..."); 
                 jelement.put("info4", "INFO(sp_addajob_sp) 4 - add a new job..."); 
                 jelement.put("info5", "INFO(sp_addajob_sp) 5 - commit all changes...");
-                runjobarray.add jelement();
+                runjobarray.add (jelement);
                 json.put("LOGS", runjobarray);
             } else if (request.getParameter("task").equals("run_renametable")) {
                 JSONArray runjobarray = new JSONArray();
@@ -1908,16 +1908,16 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("success", "PL/SQL procedure successfully completed");
                 runjobarray.add(jelement);
                 json.put("LOGS", runjobarray);
-            } else if (request.getParameter ("task").equals("run _droptable")) {
+            } else if (request.getParameter ("task").equals("run_droptable")) {
                 JSONArray runjobarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
                 jelement.put("loglevel", "LOG_LEVEL: 3");
                 jelement.put("msglevel", "MSG_LEVEL: 1");
-                jelement.put("gid", "G _JID: 0");
+                jelement.put("gid", "G_JID: 0");
                 jelement.put("success", "PL/SQL procedure successfully completed");
-                runjobarray.add jelement);
+                runjobarray.add (jelement);
                 json.put("LOGS", runjobarray);
-            } else if (request.getParameter ("task").equals("run _cptable")) {
+            } else if (request.getParameter ("task").equals("run_cptable")) {
                 JSONArray runjobarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
                 jelement.put("loglevel", "LOG _LEVEL: 3");
@@ -1926,15 +1926,16 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("success", "PL/SQL procedure successfully completed");
                 runjobarray.add(jelement);
                 json.put("LOGS", runjobarray);
-            } else if (request.getParameter ("task"). equals("add _a dblink")) {
+            } else if (request.getParameter ("task"). equals("add_a_dblink")) {
                 JSONArray runjobarray = new JSONArray();
                 jelement.put("parameter", "parameter - 1494:ALL:null:null:null:null");
-                jelement.put("loglevel", "LOG_LEVEL: 3"); jelement.put("msglevel", "MSG_LEVEL: 1");
+                jelement.put("loglevel", "LOG_LEVEL: 3"); 
+                jelement.put("msglevel", "MSG_LEVEL: 1");
                 jelement.put("gid", "G_JID: 0");
                 jelement.put("success", "PL/SQL procedure successfully completed"); 
                 runjobarray.add(jelement);
                 json.put("LOGS", runjobarray);
-            } else if (request.getParameter("task").equals("set a _client")) {
+            } else if (request.getParameter("task").equals("set_a_client")) {
                 jelement. put("client", "ARDS 2.2 Dev");
                 json.put("RESULT" jelement);
             } else if (request.getParameter ("task").equals("set_a_project")) {
@@ -1943,11 +1944,11 @@ public class ServeJSON extends HttpServlet {
             } else if (request.getParameter("task").equals("set_a_study")) {
                 jelement.put("study" "2016-99-Study-X");
                 json.put("RESULT" jelement);
-            } else if (request.getParameter("task").equals("display _logfiles")) {
+            } else if (request.getParameter("task").equals("display_logfiles")) {
                 JSONArray logfilesarray = new JSONArray();
                 jelement.put("jobld", "17374");
                 jelement.put("logTitle","//orswb l/share/autodcd/joblogs/dis1/SVC_octapache_app/2016/05/12/");
-                jelement.put"logText", "20160512.072922: SDTM LDC Completed with 2 domains");
+                jelement.put("logText", "20160512.072922: SDTM LDC Completed with 2 domains");
                 logfilesarray.add(jelement);
                 jelement.put("jobld", "17374");
                 jelement.put("logTitle", "//orswb/share/autodcd/joblogs/dis1/SVC_octapache _app/2016/05/12/");
@@ -1977,7 +1978,7 @@ public class ServeJSON extends HttpServlet {
                 jelement.put("logType", "sql");
                 logviewarray.add(jelement);
                 json.put("LOGS", logviewarray);
-            } else if (request.getParameter("task").equals("expand _logmesg")) {
+            } else if (request.getParameter("task").equals("expand_logmesg")) {
                 JSONArray logmesgarray = new JSONArray();
                 jelement.put("sq|Script", "sql_script = SELECT SDTM.class _name,SDTM.domain_ name, SDTM.variable_ name, SDTM.variable_label, SDTM.variable_type, SDTM.variable_ length,
                 SDTM.variable_permissibility, SDTM.variable_origin, SDTM.variable_role, SDTM.variable_position, SPEC.spec_id,UPPER(TRIM(SPEC.source _dataset)) AS SOURCE_DATASET, UPPER(TRIM(SPEC.variable)) AS VARIABLE,
@@ -2067,49 +2068,53 @@ public class ServeJSON extends HttpServlet {
                 OCTA_SEQ from ANOTHERSCHEMA.ae_cd_source ae_cd) WHERE AETERM IS NOT NULL)");
                 logmesgsqlarray.add(jelement);
                 json.put("LOGS", logmesgsqlarray);
-            } else if (request.getParameter ("task"). equals("load _a_spec")) {
+            } else if (request.getParameter("task").equals("load _a_spec")) {
                 JSONArray logmesgDesarray = new JSONArray();
                 jelement.put("fileText", "DCS file uploaded successfully");
                 logmesgDcsarray.add(jelement);
                 json.put("LOGS", logmesgDcsarray);
-            ) else if (request.getParameter ("task").equals("run _Idspecs")) {
+            ) else if (request.getParameter ("task").equals("run_Idspecs")) {
                 JSONArray logldspecarray = new JSONArray();
                 jelement.put("logText", "DCS file loaded into DB successfully");
                 logldspecarray.add (jelement);
-                json.put("LOGS", log|dspecarray);
+                json.put("LOGS", logldspecarray);
             } else if (request.getParameter("task").equals("run _Idviews")) {
                 JSONArray logldspecarray = new JSONArray();
                 jelement.put("logText", "DCS views loaded into DB successfully");
                 logldspecarray.add(jelement);
                 json.put("LOGS", logldspecarray);
-            } else if (request.getParameter("task").equals("run _crtviews")) {
+            } else if (request.getParameter("task").equals("run_crtviews")) {
                 JSONArray logldspecarray = new JSONArray();
                 jelement.put("logText", "View created successfully");
                 logldspecarray.add(jelement);
                 json.put("LOGS",logldspecarray);
-            } else if (request.getParameter("task").equals("select _a_view")) {
+            } else if (request.getParameter("task").equals("select_a_view")) {
                 JSONArray logldspecarray = new JSONArray();
                 jelement.put("logText", "View code select success");
                 logldspecarray.add(jelement);
                 json.put("LOGS", logldspecarray);
-            ) else if (request. getParameter ("task"). equals("select _a_spec")) {
-                JSONArray logldspecarray = new JSONArray());
+            } else if (request.getParameter ("task"). equals("select_a_spec")) {
+                JSONArray logldspecarray = new JSONArray();
                 jelement.put("logText", "Spec select success");
                 logldspecarray.add(jelement);
                 json.put("LOGS", log|dspecarray);
-            ) else if (request. getParameter("task").equals("add _client")) {
+            } else if (request.getParameter("task").equals("add_client")) {
                 JSONArray logldspecarray = new JSONArray();
-                jelement.put("logText", "Client Added success"); logldspecarray.add(jelement);
+                jelement.put("logText", "Client Added success"); 
+                logldspecarray.add(jelement);
                 json.put("LOGS", logldspecarray);
+
                 response.setContentType("application/json");
                 response.setCharacterEncoding("UTF-8"); 
-                response.get Writer).writejson.toString);
+                response.getWriter().write(json.toString);
             }
         } catch (JSONException je) {
             je.printStackTrace();
         }
     }
 }
+
+
 ----
 
 ----
