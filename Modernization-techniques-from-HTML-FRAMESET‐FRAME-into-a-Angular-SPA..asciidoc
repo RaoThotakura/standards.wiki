@@ -1497,7 +1497,7 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
             .state('addproject_1_0',{
                 parent: 'expandclient_1_0', 
                 url: '/addproject/:ClientID/:ClientName', 
-                templateUrl: 'add_project_ module_1_0.html', 
+                templateUrl: 'add_project_module_1_0.html', 
                 controller: 'projectController', 
                 controllerAs: 'ctrl',
                 resolve: {
@@ -1511,7 +1511,7 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
                 }
             })
             .state('expandstudy_1_0', {
-                parent: 'expandproject 1_0',
+                parent: 'expandproject_1_0',
                 url: '/expandstudy/:clientID/:clientName/:projectID/:projectName',
                 templateUrl: 'expand_study_view_1_0.html', 
                 controller: 'studyController', 
@@ -1564,9 +1564,9 @@ autoDCDApp.config(function routeConfig($stateProvider, $urlRouterProvider) {
                 }
             })
             .state('addjob_1_0', {
-                parent: 'expandlist 1_0',
+                parent: 'expandlist_1_0',
                 url: '/addjob/:clientID/:clientName/:projectID/:projectName/:studyID/:studyName/:listID',
-                templateUrl: 'add_job_module _1_0.html', 
+                templateUrl: 'add_job_module_1_0.html', 
                 controller: 'jobController', 
                 controllerAs: 'ctrl',
                 resolve: {
