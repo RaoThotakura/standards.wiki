@@ -1,4 +1,4 @@
-The background behind using MSW for unit testing of service AP| is the existing Jest based mocking of the Ul layer service and request, responses is inadequate for an accurate testing of services.
+The background behind using MSW for unit testing of service API is the existing Jest based mocking of the Ul layer service and request, responses is inadequate for an accurate testing of services.
 
 The Jest mocking approach mocks the source code and the request - response within the unit test script.
 
@@ -47,7 +47,10 @@ afterEach(() => server.resetHandlers())
 afterAll(() => server.close())
 ----
 
-4. At individual test stub level invoke the rest handlers server.use(addPhoneSuccessResponse);
+4. At individual test stub level invoke the rest handlers 
+----
+server.use(addPhoneSuccessResponse);
+----
 
 5. Set up the request and other configuration need to make the actual service call
 ----
