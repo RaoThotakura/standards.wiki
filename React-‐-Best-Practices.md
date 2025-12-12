@@ -1,15 +1,16 @@
 ## React library
-﻿﻿﻿React component names must always start with a capital letter, while HTML tags must be lowercase.
-﻿﻿﻿A component can't return multiple JSX tags. You have to wrap them into a shared parent, like a < div›...«/div> or an empty «>...<> wrapper.
-﻿﻿﻿Utilize the style attribute when your styles depend on JavaScript variables.
-﻿﻿﻿When the else branch is not required, you can also use a shorter logical && syntax
-﻿﻿﻿Utilize the map() function to transform an array of items into an array of possible html items
-﻿﻿﻿For each item in a list, you should pass a string or a number that uniquely identifies that item among its siblings. Usually, a key should be coming from your data, such as a database ID
-﻿﻿﻿Do not call the event handler function: you only need to pass it down. React will call your event handler when the user clicks the button.
-﻿﻿﻿To collect data from multiple children, or to have two child components communicate with each other, declare the shared state in their parent The parent component can pass that state back down to the children via props. This keeps the child components in sync with each other and with their parent.
-﻿﻿﻿callback functions must be engineer friendly and user defined that are semantic. Do not repeat the same callBack function names provided by
-﻿﻿﻿For instance onSuccess, onError are already provided in react-query.
-﻿﻿﻿If there is a case for high amount of logic when these callback are invoked, create a user defined name that is readable by all
+
+* ﻿React component names must always start with a capital letter, while HTML tags must be lowercase.
+* ﻿﻿﻿A component can't return multiple JSX tags. You have to wrap them into a shared parent, like a < div›...«/div> or an empty «>...<> wrapper.
+* ﻿﻿﻿Utilize the style attribute when your styles depend on JavaScript variables.
+* ﻿﻿﻿When the else branch is not required, you can also use a shorter logical && syntax
+* ﻿﻿﻿Utilize the map() function to transform an array of items into an array of possible html items
+* ﻿﻿﻿For each item in a list, you should pass a string or a number that uniquely identifies that item among its siblings. * Usually, a key should be coming from your data, such as a database ID
+* ﻿﻿﻿Do not call the event handler function: you only need to pass it down. React will call your event handler when the user clicks the button.
+* ﻿﻿﻿To collect data from multiple children, or to have two child components communicate with each other, declare the shared state in their parent The parent component can pass that state back down to the children via props. * This keeps the child components in sync with each other and with their parent.
+* ﻿﻿﻿callback functions must be engineer friendly and user defined that are semantic. Do not repeat the same callBack function names provided by
+    1. ﻿﻿﻿For instance onSuccess, onError are already provided in react-query.
+    2. ﻿If there is a case for high amount of logic when these callback are invoked, create a user defined name that is readable by all
 
 ### Events vs. Props naming convention
 In React, it's conventional to use onSomething names for props which represent events and handleSomething for the function definitions which handle those events.
