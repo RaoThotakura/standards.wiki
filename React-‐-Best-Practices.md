@@ -49,8 +49,9 @@ Allowed: import ' /App.scss':
 Not Allowed: import styles from “./../App.module.scss":
 
 ### Mandated package versions.
-The dependency versions are strictly adhered at a higher level. This is a required step for a variety of purposes
-﻿﻿﻿Dependency versions to be aligned with that of rxo-host-app/micro-app
-﻿﻿﻿Accurate versions result in a successful build at the level of green build certification.
-﻿﻿﻿Rules specified here Platform libraries and versions for a given MR/CR release must be adhered in order to avoid glitches during Jules build and normal development.
-﻿﻿﻿As for webpack.config.js it is mirrored with that from rxo-host-app. please refer to Platform Webpack
+The dependency versions are strictly adhered at a higher level. This is a required step for a variety of purposes.
+
+* ﻿﻿﻿Dependency versions to be aligned with that of rxo-host-app/micro-app
+* ﻿﻿﻿Accurate versions result in a successful build at the level of green build certification.
+* ﻿﻿﻿Rules specified here Platform libraries and versions for a given MR/CR release must be adhered in order to avoid glitches during Jules build and normal development.
+* ﻿﻿﻿As for webpack.config.js it is mirrored with that from rxo-host-app. please refer to Platform Webpack
