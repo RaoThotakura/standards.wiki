@@ -1,12 +1,21 @@
 The background behind using MSW for unit testing of service AP| is the existing Jest based mocking of the Ul layer service and request, responses is inadequate for an accurate testing of services.
-the Jest mocking approach mocks the source code and the request - response within the unit test script.
+
+The Jest mocking approach mocks the source code and the request - response within the unit test script.
+
 This approach works as long as the actual service layer api end point is stable or unchanged.
+
 When the actual service layer endpoint is updated, it will break at source code level on Ul layer but the unit tests will not fail because the entirety of service logic is mocked.
+
 So unless otherwise the Jest mocking functions are in sync with that of actual service layer endpoints, this approach would be helpful.
+
 Mocking the service call means we lose the integration test coverage inherent in using the genuine implementation of service.
+
 Mock Service Worker (MSW) improves unit tests of components that make API calls by defining mocks at the network level instead of mocking our own custom code.
+
 Better still, we get that benefit while also making our test code smaller, easier to read and easier to reuse.
+
 The benefit is that the scenarios can be unlimited and since the MSW operates at network level any change made to the service api signature will impact the unit test case.
+
 As can be seen and evident in the way MSW solution is organized, any kind of response can be mocked and it still aligns with the ACTUAL service layer endpoint.
 
 ### Implementing a MSW test solution is a multi-step process.
