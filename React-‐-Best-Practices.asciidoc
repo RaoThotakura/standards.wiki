@@ -45,8 +45,14 @@ React uses your keys to know what happened if you later insert, delete, or reord
 ### SASS Styling
 Named / default import of styles is not allowed in co microapps.
 
-Allowed: import ' /App.scss':
-Not Allowed: import styles from “./../App.module.scss":
+Allowed: 
+----
+import ' /App.scss':
+----
+Not Allowed: 
+----
+import styles from “./../App.module.scss":
+----
 
 ### Mandated package versions.
 The dependency versions are strictly adhered at a higher level. This is a required step for a variety of purposes.
