@@ -32,11 +32,11 @@ As can be seen and evident in the way MSW solution is organized, any kind of res
 This is needed if the browser flavor of MSW is being implemented. So in our case, the node version of MSW is being implemented.
 ----
 async function enableMocking() {
-	const (worker } = await import('./msw/browser);
-	if (process.env.NODE_ENV (== 'development) { 
+	const { worker } = await import('./msw/browser');
+	if (process.env.NODE_ENV (== 'development') { 
 		return
 	} else (
-		return worker. start()
+		return worker.start()
 	}
 }
 ----
@@ -52,8 +52,8 @@ afterAll(() => server.close())
 5. Set up the request and other configuration need to make the actual service call
 ----
 const serviceConfig = {
-	url: "http://localhost:3000$(addPhoneUrl)
-	method: 'POST,
+	url: `http://localhost:3000${addPhoneUrl}`
+	method: 'POST',
 	requestData: {
 		assessmentld: ", 
 		groupld: 'primary-ena-group',
@@ -64,7 +64,7 @@ const serviceConfig = {
 		}
 		phonesOnProfileCount: 1, 
 		riskld: '',
-		serviceSelected: ‘ONLINE_VERIFICATION,
+		serviceSelected: ‘ONLINE_VERIFICATION',
 	}
 } as executeQueryTypes;
 ----
@@ -88,11 +88,9 @@ STEPS:
 
 A direct invocation to the qa2 endpoint where AEM is hosted is made inside a handler. This is used to intercept the actual content provider call made in the unit test spec.
 ----
-const staticEndpoint = ‘https://ccbcontent-qa2.rao.chase.com/content/pq/rxo/Phone-demographics-common-module?locale=en&tag=digital-channels/cxo-
-web/demographics-common-module/phone&version=20240317&_format=true';
+const staticEndpoint = ‘https://ccbcontent-qa2.rao.chase.com/content/pq/rxo/Phone-demographics-common-module?locale=en&tag=digital-channels/rxo-web/demographics-common-module/phone&version=20240317&_format=true';
 
-export const getContentSuccessResponse =
-http.get($(staticEndpoint)*, ({ request, params }) => HttpResponse.json({ data: db}, ( status: 200 }));
+export const getContentSuccessResponse = http.get(`${staticEndpoint}`, ({ request, params }) => HttpResponse.json({ data: db}, ( status: 200 }));
 ----
 
 #### The content block that is being validated is mocked in a local json file like below. So this is served in the handler call above as 'db' object.
