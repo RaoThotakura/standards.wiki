@@ -21,8 +21,11 @@ As can be seen and evident in the way MSW solution is organized, any kind of res
 ### Implementing a MSW test solution is a multi-step process.
 
 1. Define the rest handlers for each of scenarios to be mocked.
+
+----
 ﻿﻿﻿http status 200 - addPhoneSuccessResponse
 ﻿﻿﻿http status 400 - addPhoneFailedResponse
+----
 
 2. Instantiate the mock server at microapp and predicated by only DEV enviornment.
 
@@ -39,9 +42,9 @@ async function enableMocking() {
 ----
 3. Invoke the rest handlers in the unit test script starting off with these 
 ----
-beforeAll() => server.listen())
-afterEach(( => server.resetHandlers())
-afterAll(( => server.close))
+beforeAll(() => server.listen())
+afterEach(() => server.resetHandlers())
+afterAll(() => server.close())
 ----
 
 4. At individual test stub level invoke the rest handlers server.use(addPhoneSuccessResponse);
@@ -60,7 +63,7 @@ const serviceConfig = {
 			primary: false,
 		}
 		phonesOnProfileCount: 1, 
-		riskld: “
+		riskld: '',
 		serviceSelected: ‘ONLINE_VERIFICATION,
 	}
 } as executeQueryTypes;
