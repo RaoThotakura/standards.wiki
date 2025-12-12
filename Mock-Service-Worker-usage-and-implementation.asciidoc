@@ -1,0 +1,163 @@
+The background behind using MSW for unit testing of service AP| is the existing Jest based mocking of the Ul layer service and request, responses is inadequate for an accurate testing of services.
+the Jest mocking approach mocks the source code and the request - response within the unit test script.
+This approach works as long as the actual service layer api end point is stable or unchanged.
+When the actual service layer endpoint is updated, it will break at source code level on Ul layer but the unit tests will not fail because the entirety of service logic is mocked.
+So unless otherwise the Jest mocking functions are in sync with that of actual service layer endpoints, this approach would be helpful.
+Mocking the service call means we lose the integration test coverage inherent in using the genuine implementation of service.
+Mock Service Worker (MSW) improves unit tests of components that make API calls by defining mocks at the network level instead of mocking our own custom code.
+Better still, we get that benefit while also making our test code smaller, easier to read and easier to reuse.
+The benefit is that the scenarios can be unlimited and since the MSW operates at network level any change made to the service api signature will impact the unit test case.
+As can be seen and evident in the way MSW solution is organized, any kind of response can be mocked and it still aligns with the ACTUAL service layer endpoint.
+
+### Implementing a MSW test solution is a multi-step process.
+
+1. Define the rest handlers for each of scenarios to be mocked.
+﻿﻿﻿http status 200 - addPhoneSuccessResponse
+﻿﻿﻿http status 400 - addPhoneFailedResponse
+
+2. Instantiate the mock server at microapp and predicated by only DEV enviornment.
+
+This is needed if the browser flavor of MSW is being implemented. So in our case, the node version of MSW is being implemented.
+----
+async function enableMocking() {
+	const (worker } = await import('./msw/browser);
+	if (process.env.NODE_ENV (== 'development) { 
+		return
+	} else (
+		return worker. start()
+	}
+}
+----
+3. Invoke the rest handlers in the unit test script starting off with these 
+----
+beforeAll() => server.listen())
+afterEach(( => server.resetHandlers())
+afterAll(( => server.close))
+----
+
+4. At individual test stub level invoke the rest handlers server.use(addPhoneSuccessResponse);
+
+5. Set up the request and other configuration need to make the actual service call
+----
+const serviceConfig = {
+	url: "http://localhost:3000$(addPhoneUrl)
+	method: 'POST,
+	requestData: {
+		assessmentld: ", 
+		groupld: 'primary-ena-group',
+		newPhoneNumber: {
+			assocAcctCount: 1, 
+			phoneNumber: 4543432321'; 
+			primary: false,
+		}
+		phonesOnProfileCount: 1, 
+		riskld: “
+		serviceSelected: ‘ONLINE_VERIFICATION,
+	}
+} as executeQueryTypes;
+----
+
+6. Set up an expectation like this
+
+----
+const data = await axiosWrapper().call(
+				url, 
+				method, 
+				getServiceHeadersForJson(), 
+				requestData);
+expect(data).toEqual(phone);
+----
+
+### Implementing MSW over a remote static content endpoint from AEM is different than the approach of REST service layer API.
+
+STEPS:
+
+#### Handler now uses http api instead of 'rest' as a result of migration from MSW V1 to V2.
+
+A direct invocation to the qa2 endpoint where AEM is hosted is made inside a handler. This is used to intercept the actual content provider call made in the unit test spec.
+----
+const staticEndpoint = ‘https://ccbcontent-qa2.rao.chase.com/content/pq/rxo/Phone-demographics-common-module?locale=en&tag=digital-channels/cxo-
+web/demographics-common-module/phone&version=20240317&_format=true';
+
+export const getContentSuccessResponse =
+http.get($(staticEndpoint)*, ({ request, params }) => HttpResponse.json({ data: db}, ( status: 200 }));
+----
+
+#### The content block that is being validated is mocked in a local json file like below. So this is served in the handler call above as 'db' object.
+
+----
+{
+	"commonContent": {
+		“tags”:  [
+			"digital-channels/rxo-web/demographics-common-module/phone"
+		],
+		"items": {
+			"AlertsDisclaimer": {
+				"id": "AlertsDisclaimer",
+				"value": "<strong>Keep in mind:</strong> 
+                             		To get alerts or use services such as Zelle®, 
+                             		tell us a mobile phone number.”
+			}
+      		}
+    	}
+}
+
+----
+
+#### At test spec level a huge amount of mocking is needed to simulate the I18nextProvider. 
+
+This is vital in the actual construction of the endpoint using its various parameters like below
+----
+jest.mock('@react/i18n', () => ({
+	...jest.requireActual('@react/i18n'),
+	Trans: ({ i18nKey): {i18nKey: string )) => i18nKey,
+	shouldUnescape: Boolean, 
+	components: {},
+}));
+----
+#### And then a test function component is created to actually invoke the 118nextProvider like below:
+----
+const ContentProviderFixture = ({
+	children,
+}: {
+	children: React.ReactNode;
+}) => {
+	const (118n) = use/18n({backend: backendOptions({
+					backendUrl: ‘https://ccbcontent-qa2.rao.chase.com',
+				}),
+				debug: false,
+			});
+	return (
+		<|18nextProvider
+			i18n=(i18n)
+			defaultNS=“rxo/Phone-demographics-common-module">
+			<Suspense fallback=(<p>Loading...</p>)>{children)</Suspense>
+		</I18nextProvider>
+	);
+};
+----
+#### Since the actual 't' call is made several nested levels below the component (AddPhone) that is being tested, it is impossible for the test spec to perform a deep nested call.
+
+So thats why the test component makes the ’t’ instead of invoking entire hierarchy.
+
+----
+const ComponentUnderTest = () => (
+const {t} = useTranslation();
+return <div>{t(‘commonContent.items. AlertsDisclaimer.value') as any)</div>;
+----
+
+#### At the test spec level, the above test component is invoked. And then an assertion is setup to verify if the content is present in DOM. 
+
+----
+test('should display expected content in the document', async () => {
+
+server.use(getContentSuccessResponse);
+
+render <ContentProviderFixture>
+<ComponentUnderTest />
+</ContentProviderFixture>, (wrapper });
+
+expect(
+await screen.findByText('<strong>Keep in mind:</strong> To get alerts or use services such as Zelle®, tell us a mobile phone number.”),).toBelnTheDocument();
+});
+----
