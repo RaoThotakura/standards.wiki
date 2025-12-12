@@ -47,7 +47,7 @@ Named / default import of styles is not allowed in co microapps.
 
 Allowed: 
 ----
-import ' /App.scss':
+import '/App.scss':
 ----
 Not Allowed: 
 ----
