@@ -32,8 +32,8 @@ As can be seen and evident in the way MSW solution is organized, any kind of res
 This is needed if the browser flavor of MSW is being implemented. So in our case, the node version of MSW is being implemented.
 ----
 async function enableMocking() {
-	const { worker } = await import('./msw/browser');
-	if (process.env.NODE_ENV (== 'development') { 
+	const { worker } = await import('../msw/browser');
+	if (process.env.NODE_ENV !== 'development') { 
 		return
 	} else (
 		return worker.start()
@@ -151,9 +151,10 @@ const ContentProviderFixture = ({
 So thats why the test component makes the ’t’ instead of invoking entire hierarchy.
 
 ----
-const ComponentUnderTest = () => (
-const {t} = useTranslation();
-return <div>{t(‘commonContent.items. AlertsDisclaimer.value') as any)</div>;
+const ComponentUnderTest = () => {
+     const {t} = useTranslation();
+     return <div>{t(‘commonContent.items.AlertsDisclaimer.value') as any)</div>;
+}
 ----
 
 #### At the test spec level, the above test component is invoked. And then an assertion is setup to verify if the content is present in DOM. 
