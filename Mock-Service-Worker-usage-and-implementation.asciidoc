@@ -62,7 +62,7 @@ const serviceConfig = {
 		groupld: 'primary-ena-group',
 		newPhoneNumber: {
 			assocAcctCount: 1, 
-			phoneNumber: 4543432321'; 
+			phoneNumber: '4543432321',
 			primary: false,
 		}
 		phonesOnProfileCount: 1, 
@@ -123,7 +123,7 @@ This is vital in the actual construction of the endpoint using its various param
 ----
 jest.mock('@react/i18n', () => ({
 	...jest.requireActual('@react/i18n'),
-	Trans: ({ i18nKey): {i18nKey: string )) => i18nKey,
+	Trans: ({ i18nKey }: {i18nKey: string }) => i18nKey,
 	shouldUnescape: Boolean, 
 	components: {},
 }));
@@ -141,10 +141,10 @@ const ContentProviderFixture = ({
 				debug: false,
 			});
 	return (
-		<|18nextProvider
-			i18n=(i18n)
+		<I18nextProvider
+			i18n={i18n}
 			defaultNS=“rxo/Phone-demographics-common-module">
-			<Suspense fallback=(<p>Loading...</p>)>{children)</Suspense>
+			<Suspense fallback={<p>Loading...</p>}>{children}</Suspense>
 		</I18nextProvider>
 	);
 };
@@ -156,7 +156,7 @@ So thats why the test component makes the ’t’ instead of invoking entire hie
 ----
 const ComponentUnderTest = () => {
      const {t} = useTranslation();
-     return <div>{t(‘commonContent.items.AlertsDisclaimer.value') as any)</div>;
+     return <div>{t(‘commonContent.items.AlertsDisclaimer.value') as any}</div>;
 }
 ----
 
