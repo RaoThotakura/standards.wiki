@@ -162,6 +162,7 @@ Java representation of a single LARAMIE Session Metadata Document. This document
 * When an application (subsystem) is shut down by an explicit LOGOUT operation then the session id of the session would be used to delete the metadata node structure of that particular session. The session id contained in the <Session id=> tag would be passed session metadata document object to delete the node structure of that application as well as all the child applications.
 * There are two kinds of LOGOUT operations. The first at <SessionRoot> level, which deletes the entire session tree. The second at <Service> level which deletes the respective application as well as the entire child applications accessed by it.
 * Determine the expiration of sessions at different levels by using following use cases: -
+
 ##### Use Case 1:
 Action:		
 Parent Session is accessed by a user request.
