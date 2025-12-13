@@ -1,0 +1,208 @@
+This PoC is about how to leverage Session Metadata Management as part of Single Sign On login management by using open source technologies like XMLBeans, XSD and XML.
+
+## Goal
+Need to implement the following technical requirements for a LARAMIE Session.
+Session Metadata Management.
+Session Metadata Manager Service.
+Semantic Service Functionality.
+XML Bean generation.
+
+Following tasks need to be performed to satisfy the above requirement.
+### Provide class definitions (XML Beans) to work with following XML Documents. 
+
+The class definitions would contain bean structure of getter and setter methods. These methods are proposed to be generated using an XMLBeans tool, which uses a specific XML Schema Definition for each of these documents. There is another tool, which generates the corresponding XSD but it is always accurate to hand code the XSD to get a correct data type mapping of the XML Document with its corresponding Java data types. These class definitions are used in the LARAMIE Session Metadata Object.
+
+#### LARAMIE Subject Document
+----
+<?xml version="1.0" encoding="UTF-8" ?>
+<subject>
+   <identities>
+      <identity type="USER_ID">rmccarthy</identity>  // user account
+      <identity type="ORG_ID">mwv</identity>
+      <identity type="ROLE_ID">planner</identity>
+      <identity type="ROLE_ID">stand-editor</identity>
+   </identities>
+</subject>
+----
+
+#### Session Metadata Document
+
+----
+<?xml version="1.0" encoding="UTF-8" ?>
+<SessionTree>
+    <Version>1</Version>
+    <ServiceCount>1</ServiceCount>   <!--Portal-->
+    <Service>
+        <Name>PORTAL</Name>           <!--Service ID -->
+        <Login required=”true” provider=”NATIVE:LDAP”>
+            <Subject>
+                <Identities>
+                    <Identity type="USER_ID">rmccarthy</Identity>  <!-- user account -->
+                    <Identity type="ORG_ID">mwv</Identity>
+                    <Identity type="ROLE_ID">planner</Identity>
+                    <Identity type="ROLE_ID">stand-editor</Identity>
+                </Identities>
+            </Subject>
+            <Authentication>
+                <Issuer>Jetspeed</Issuer>
+                <Method>password</Method>
+                <Instant>2004-09-03T17:45:29Z</Instant>
+            </Authentication>
+            <Session id="XF5AGAG2AFART158JUTEFD">
+                <Created>2004-09-03T17:45:30Z</Created>   <!--datetime stamp, GMT, ISO 8601 format -->
+                <Accessed>2004-09-03T17:45:30Z</Accessed> <!-- datetime stamp, GMT, ISO 8601 format-->
+                <Expires>2004-09-03T18:15:30Z</Expires>   <!-- datetime stamp, GMT, ISO 8601 format--> 
+                <KeepAlive>false</KeepAlive>
+                <State>ACTIVE</State>          <!-- ACTIVE, INACTIVE, EXPIRED--> 
+            </Session>
+        </Login>
+        <Services>
+            <Service>
+                <Name>WEBFRIS</Name>                 <!--Service ID -->
+                <Login required=”true” provider=”REFERENCE:PORTAL” />
+                <Services/>
+            </Service>
+            <Service>
+                <Name>GROWTH-YIELD</Name>            <!--Service ID -->
+                <Login required=”true” provider=”REFERENCE:PORTAL” />
+                <Services/>
+            </Service>
+            <Service>
+                <Name>FIELD-WORKER</Name>            <!-- Service ID--> 
+                <Login required=”true” provider=”NATIVE:LDAP”>
+                    <Subject>
+                        <Identities>
+                            <Identity type="USER_ID">rmccarthy</Identity>  <!--user account --> 
+                            <Identity type="ORG_ID">mwv</Identity>
+                            <Identity type="ROLE_ID">planner</Identity>
+                            <Identity type="ROLE_ID">stand-editor</Identity>
+                        </Identities>
+                    </Subject>
+                    <Authentication>
+                        <Issuer>FieldWorker</Issuer>
+                        <Method>password</Method>
+                        <Instant>2004-09-03T17:45:29Z</Instant>
+                    </Authentication>
+                    <Session id="ASKDFJALJ105751AJSYQWEOINM">
+                        <Created>2004-09-03T17:45:30Z</Created>   <!--datetime stamp, GMT, ISO 8601 format --> 
+                        <Accessed>2004-09-03T17:45:30Z</Accessed> <!--datetime stamp, GMT, ISO 8601 format -->
+                        <Expires>2004-09-03T18:15:30Z</Expires>   <!-- datetime stamp, GMT, ISO 8601 format--> 
+                        <KeepAlive>false</KeepAlive>
+                        <State>ACTIVE</State>  <!--ACTIVE, INACTIVE, EXPIRED --> 
+                    </Session>
+                </Login>
+                <Services/>
+            </Service>
+        </Services>
+    </Service>
+</SessionTree>
+----
+
+### Provide class implementations to implement following functionalities whose samples are mentioned in the requirements document named
+
+#### Interface to Semantic Services
+The implementation of this interface will be deployed on the Semantic Services tier.  It will be called by the LARAMIE Session Metadata Manager. This interface is used to manage the Session Metadata Document state and persistence.
+
+#### LARAMIE Session Metadata Manager
+Maintains state of LARAMIE Sessions.  Also interacts with Semantic Services. There shall be a single instance of the Laramie Session Manager per company – recommend using modified Singleton Design Pattern based on Hashtable of instances.
+
+#### LARAMIE Session Metadata Object
+Java representation of a single LARAMIE Session Metadata Document. This document includes Root session metadata, all child session metadata, and all descendent child session metadata.  It is anticipated that XMLBeans shall be used for this object (auto-generated). XMLBeans provides the objects, accessor and mutator methods associated with elements and attributes in the Laramie Session Metadata Document structure.  Other key methods (for a LARAMIE Session Metadata Object) are included in the <<SessionTree.doc>>. A sample Session Metadata Document is given at point 1.
+
+### The validations to be added to LARAMIE Session Metadata object.
+
+* The root session associated with a single portal session is represented by <SessionTree> tag in the Session Metadata Document.
+* The <Subject> tag is used after user authentication and used to update the session metadata document.
+* The  <Identity type=> is used to grant a role to the user for an application represented by a <Service> tag in the session metadata document.
+* Each service (subsystem), which the user accesses through a single portal session is represented by a <Service> tag in the Session Metadata Document. The subsystem can be any of the following list: -
+   * LARAMIE/webFRIS Application Server.
+   * Any*GIS Server.
+   * Cruiser 2 Server.
+   * LARAMIE/webFRIS Modeling Server.
+   * Query/Report Server.
+
+* A <Name> child node of the <Service> tag in Session Metadata document specifies the name of each of the subsystems.
+* Each service (subsystem) is represented by a unique id called portal session id using the <Session id=> tag to specify the session id.
+* If the service (subsystem) makes a non-interactive login to another subsystem then this is represented by a <Services> tag, which is one level below the <Service> tag.
+* If the service (subsystem> makes a non-interactive login a group of services then each of those services is represented by a <Service> tag subordinate to a <Services> tag above.
+* The above hierarchical structure is represented as follows:
+
+----
+<Service>
+    <Services>
+        <Service/>
+    </Services>
+</Service>
+----
+
+#### Note: Currently WebFris supports a tree depth equal to 2 as follows: -
+----
+<SessionRoot>	<!-- Portal -->
+	<Services>
+		<Service>   <!-- Level 1 (Any subsystem/application accessed thru Portal) -->
+			<Services>
+				<Service/>  <!--- Level 2 (Any application accessed by level 1) -->
+			</Services>
+		</Service>
+	</Services>
+</SessionRoot>
+----
+* In the above scenario each of the services is represented by a unique session id using the <Session id=> tag subordinate to its <Service> tag in the Session metadata document.
+* In the above scenario each of the services is associated with a name using the <Name> tag subordinate to its <Service> tag in the Session metadata document.
+* The version number of the portal session is represented by the <Version> tag subordinate to the <SessionTree>. This tag would be updated when the Session Metadata Manager tries to update a Session Metadata Document in Semantic Services. This is done by first checking against the version number in the semantic repository. If it matches then it is updated, else metadata manager fetches a fresh copy of the Session Metadata document, update it and make another call to Semantic Services.
+* A single portal session can by be in any of the 3 states: - ACTIVE, EXPIRED, INACTIVE (deleted/archived). This is represented in the Session Metadata document by a <State> tag subordinate to  <Session id=> tag. 
+* The <State> tag is used for registration of Session Metadata Manager with Semantic Services. When the Session Metadata Manager initializes the value of <State> would be ACTIVE. When the Session Metadata Manager shuts down, the value of <State> would be INACTIVE.
+* Whenever the Session Metadata document is accessed, the  <Accessed> and <Expires> tags in the Session Metadata document would be updated as per following rules.
+* <Accessed> tag would be updated with a date time value in the server when this XML Document is accessed.
+* <Expires> tag would be updated with the access time and a time limit commonly set to 30 minutes.
+* The <Version>, <Accessed> and <Expires> tag would be updated each time the session data in the body of the Session Metadata document is updated. As a result of this the Version number is incremented by 1 as per rule <12>. The <Accessed> and <Expires> tags would be updated in 2 places i.e. in the session body and document header.
+* The <Accessed> and <Expires> tags in the document header would be updated when any of subsystems accessed through the portal is accessed.
+* The <Accessed> and <Expires> tags in the session body would be updated when that particular service represented by a child session <Session id=> node is accessed.
+* There shall be a one-to-one relationship between a LARAMIE/webFRIS portal session and a Session Metadata Document, where the document is keyed on the Portal Session ID.
+* When an application (subsystem) is shut down by an explicit LOGOUT operation then the session id of the session would be used to delete the metadata node structure of that particular session. The session id contained in the <Session id=> tag would be passed session metadata document object to delete the node structure of that application as well as all the child applications.
+* There are two kinds of LOGOUT operations. The first at <SessionRoot> level, which deletes the entire session tree. The second at <Service> level which deletes the respective application as well as the entire child applications accessed by it.
+* Determine the expiration of sessions at different levels by using following use cases: -
+##### Use Case 1:
+Action:		
+Parent Session is accessed by a user request.
+Verify the date time in the <Expires> tag if it equals current time.
+Verify any sessions subordinate to this parent are ACTIVE.
+Verify the value in <KeepAlive> tag if it equals false.
+Expected Result:
+Remove the tree structure of the child sessions of this parent.
+Update the tree structure of the parent session with new session information.
+
+##### Use Case 2:
+Action:		
+Parent Session is accessed by a user request.
+Verify the date time in the <Expires> tag if it equals current time.
+Verify if no sessions subordinate to this parent are ACTIVE.
+Expected Result:
+Update the tree structure of the parent session with new session.
+
+##### Use Case 3:
+Action:		
+Parent Session is accessed by a user request.
+Verify the date time in the <Expires> tag if it equals current time.
+Verify if atleast 1 session subordinate to this parent is ACTIVE.
+Verify the value in <KeepAlive> tag if it equals true.
+Expected Result:
+Retain the tree structure of the child sessions of this parent.
+Update the tree structure of the parent session with new session information.
+
+* Interface to Semantic Services shall be responsible for persisting, providing, creating, modifying and deleting Session Metadata Documents and Document fragments as per above specifications.   Session Metadata Document is represented by above XML Document above.
+
+
+### Dependencies.
+
+The following is list of internal dependencies on which Session Metadata Management module depends on: -
+
+* LARAMIE Portlet Action for handling requests sent from user interfaces (systems).
+* LARAMIE Session Turbine Service which is deployed on Portal, which acts as a wrapper for Session Metadata Manager.
+* LARAMIE Session, which is the object representation of a LARAMIE Session Metadata Document that has information about all ACTIVE sessions.
+* The following systems between which session relationships with Portal are managed by Session Metadata Manager.
+* LARAMIE/webFRIS Application Server.
+* Any*GIS Server.
+* Cruiser 2 Server.
+* LARAMIE/webFRIS Modeling Server.
+* Query/Report Server.
