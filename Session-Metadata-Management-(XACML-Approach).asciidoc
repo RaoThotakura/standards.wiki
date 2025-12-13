@@ -98,7 +98,7 @@ The class definitions would contain bean structure of getter and setter methods.
 </SessionTree>
 ----
 
-### Provide class implementations to implement following functionalities whose samples are mentioned in the requirements document named
+### Provide class implementations to implement following functionalities whose samples are mentioned in the requirements document named <<SessionTree.doc>>.
 
 #### Interface to Semantic Services
 The implementation of this interface will be deployed on the Semantic Services tier.  It will be called by the LARAMIE Session Metadata Manager. This interface is used to manage the Session Metadata Document state and persistence.
