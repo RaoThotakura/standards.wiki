@@ -164,30 +164,42 @@ Java representation of a single LARAMIE Session Metadata Document. This document
 * Determine the expiration of sessions at different levels by using following use cases: -
 
 ##### Use Case 1:
-Action:		
+
+###### Action:	
+	
 Parent Session is accessed by a user request.
 Verify the date time in the <Expires> tag if it equals current time.
 Verify any sessions subordinate to this parent are ACTIVE.
 Verify the value in <KeepAlive> tag if it equals false.
-Expected Result:
+
+###### Expected Result:
+
 Remove the tree structure of the child sessions of this parent.
 Update the tree structure of the parent session with new session information.
 
 ##### Use Case 2:
-Action:		
+
+###### Action:
+
 Parent Session is accessed by a user request.
 Verify the date time in the <Expires> tag if it equals current time.
 Verify if no sessions subordinate to this parent are ACTIVE.
-Expected Result:
+
+###### Expected Result:
+
 Update the tree structure of the parent session with new session.
 
 ##### Use Case 3:
-Action:		
+
+###### Action:		
+
 Parent Session is accessed by a user request.
 Verify the date time in the <Expires> tag if it equals current time.
 Verify if atleast 1 session subordinate to this parent is ACTIVE.
 Verify the value in <KeepAlive> tag if it equals true.
-Expected Result:
+
+###### Expected Result:
+
 Retain the tree structure of the child sessions of this parent.
 Update the tree structure of the parent session with new session information.
 
