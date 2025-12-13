@@ -8,6 +8,7 @@ Semantic Service Functionality.
 XML Bean generation.
 
 Following tasks need to be performed to satisfy the above requirement.
+
 ### Provide class definitions (XML Beans) to work with following XML Documents. 
 
 The class definitions would contain bean structure of getter and setter methods. These methods are proposed to be generated using an XMLBeans tool, which uses a specific XML Schema Definition for each of these documents. There is another tool, which generates the corresponding XSD but it is always accurate to hand code the XSD to get a correct data type mapping of the XML Document with its corresponding Java data types. These class definitions are used in the LARAMIE Session Metadata Object.
