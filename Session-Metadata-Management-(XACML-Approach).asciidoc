@@ -1,4 +1,4 @@
-This PoC is about how to leverage Session Metadata Management as part of Single Sign On login management by using open source technologies like XMLBeans, XSD and XML.
+This PoC is about how to leverage Session Metadata Management as part of Single Sign On login management by using open source technologies like XMLBeans, Java, XML Schema Definitions and XML Document.
 
 ## Goal
 Need to implement the following technical requirements for a LARAMIE Session.
