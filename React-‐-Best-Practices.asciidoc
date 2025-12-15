@@ -223,6 +223,16 @@ export interface AddPhoneForm {
 ##### Define the onsubmit handler.
 
 ----
+  const onError = (errors: any, e: any) => {
+    console.log(errors, e);
+  };
+
+ <AddPhoneNumberForm
+   formProps={formProps}
+   handleSubmit={handleSubmit(onSubmit,onError)}
+   locale={locale}>
+ </AddPhoneNumberForm>
+
  const { addPhoneNumber, isLoading } = useAddPhone();
  const onSubmit = (data: AddPhoneForm, event: any) => {
     event.preventDefault();
