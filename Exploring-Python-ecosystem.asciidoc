@@ -339,8 +339,6 @@ def not_found(error):
 ### Case Study Flask rendering approach for a Fetch API
 To start server : flask --app updateFlask run --debug
 
-----
-
 Here the retrieve and update actions are specified in a HTML template. Retrieve action is meant to display a specific row that is supposed 
 to be updated. Then update action consumes the form data from UI and passes it to the update db agnostic sqlmodel call which updates the
 actual db table. The fetch call is what invokes the controller endpoint to perform the update. The challenge is that the portion of the 
