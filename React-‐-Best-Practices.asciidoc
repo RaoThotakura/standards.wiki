@@ -175,6 +175,25 @@ export interface AddPhoneForm {
 
 ##### Link the validation rules, schema using react-hook-form register API, error handler, event trigger  with the html form level. (Continuation of step 3)
 ----
+
+	import {
+  		isNumberThatStartsWithOneOrZero,
+	} from './validateUtil';
+
+
+	import { AddPhoneForm } from './AddPhone.types';
+
+	function AddPhoneNumberForm({
+  		formProps,
+  		handleSubmit,
+  		locale,
+	}: {
+  		formProps: UseFormReturn<AddPhoneForm>;
+  		handleSubmit: () => void;
+  		locale: any;
+	}) 
+
+
         <TextInput
           data-testid="id-phone-number"
           label={locale.phoneNumberLabel}
@@ -209,17 +228,120 @@ export interface AddPhoneForm {
 ##### Define the onsubmit handler.
 
 ----
+ const { addPhoneNumber, isLoading } = useAddPhone();
+ const onSubmit = (data: AddPhoneForm, event: any) => {
+    event.preventDefault();
+    addPhoneNumber(data.phoneNumber);
+  };
+----
+
+##### Implement the on submit mutate handler function as a custom react hook “useAddPhone”
+
+----
+  function addPhoneNumber(phoneNumber: string) {
+    mutate({
+      domainUrl: DOMAIN_URL,
+      requestData: {
+        assessmentId: '',
+        groupId: 'primary-ena-group',
+        newPhoneNumber: {
+          assocAcctCount: 1,
+          phoneNumber,
+          primary: false,
+        },
+        phonesOnProfileCount: 1,
+        riskId: '',
+        serviceSelected: 'ONLINE_VERIFICATION',
+      },
+    });
+  }
+----
+
+##### Define the axios (XMLHttpRequest) call that would be implemented separately in order to pass form data to the service layer end point.
+
+----
+function axiosWrapper() {
+    return {
+        /**
+         * 
+         * @param url fully qualified url path to resource
+         * @param headers required headers to make API call
+         * @param method HTTP verb for type of request for API (GET, POST, PUT, etc...)
+         * @param requestData any data that may be passed along with call
+         * @returns Promise of axios response
+         */
+        call(url: string, method: string, headers: any, requestData: any) {
+            return axios({
+                url,
+                method,
+                data: requestData,
+                headers
+            }).then((response:any) => response.data);
+        }
+    }
+}
 
 ----
 
-##### Define mutation call to pass form data to the service layer end point.
+##### Implement the axis (XMLHttpRequest) call to pass form data to the service layer end point.
+
+----
+const executeQueryJson = (serviceConfig: executeQueryTypes) => {
+    const { url, method, requestData } = serviceConfig;
+    return axiosWrapper().call(url, method, getServiceHeadersForJson(), requestData);
+}
+
+const addPhone = ({ domainUrl, requestData}: any) => {
+    const serviceConfig = {
+        url: `${domainUrl}${addPhoneUrl}`,
+        method: 'POST',
+        requestData
+    } as executeQueryTypes;
+
+    return executeQueryJson(serviceConfig);
+};
+----
+
+##### Define mutation call that would wrap the axios call in order to pass form data to the service layer end point.
 
 ----
 
+  const { mutate, isSuccess, isError, isLoading, data } = useMutation({    
+    mutationFn: addPhone,
+    onSuccess: (data, variables, context) => onSuccess(data, variables),
+    onError: (error :any, variables, context) => navigateToError (error.response?.data,variables)
+  });
 ----
 
 ##### Implement the promise mechanism on MUTATE side.
 
 ----
+  // Add call SUCESS handler
+  function onSuccess(response: AddPhoneResponse, request: AddPhoneRequestData) {
+    const session: AddPhoneSession = {
+      ...createEmpySession(),
+      redirectUrl: queryParameters.get('return_to'),
+      phoneNumber: request.requestData.newPhoneNumber.phoneNumber
+    };
 
+    // success scenario
+    if (response.code === 'SUCCESS') {
+      const { assessmentId, riskId, riskLevelCode } = response;
+      switch (riskLevelCode) {
+        case 'A':
+          saveSession({ ...session, assessmentId, riskId, riskLevelCode });
+          HandleCaaSNavigation(riskId);
+          break;
+        // riskLevelCode is used in confirmation page to show confirm/error component
+        case 'R':
+        case 'G':
+          saveSession({ ...session, riskLevelCode, skippedCaas: true });
+          navigate(PHONE.CONFIRM_URL);
+      }
+      // failure/error scenarios
+    } else {
+      saveSession({ ...session, generalError: true, skippedCaas: true });
+      navigate(PHONE.CONFIRM_URL);
+    }
+  }
 ----
