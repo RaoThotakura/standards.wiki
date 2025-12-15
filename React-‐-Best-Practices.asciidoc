@@ -71,3 +71,155 @@ This case study delves into each step involved in processing of a HTML form in a
 
 Also address how the form data is passed into the service layer by means of a mutation API of tanstack react query library.
  
+#### Form data processing is a multi-step process.
+
+##### Import of dependencies
+
+----
+----
+
+##### Specify the validation rules
+----
+  export function isNumberThatStartsWithOneOrZero(
+    val: string,
+    message: string,
+  ): true | string {
+    
+    return (val.charAt(0) !== '1' && val.charAt(0) !== '0') || message;
+  }
+
+----
+##### Construct HTML form node set.
+
+----
+<form onSubmit={handleSubmit}>
+
+     <TextInput
+          data-testid="id-phone-number"
+          label={locale.phoneNumberLabel}
+          variant="box"
+          centered={false}
+        ></TextInput>
+ 
+      {/* Phone Number Confirm */}
+      <TextInput
+        id="phone-confirm"
+        data-testid="id-confirm-phone-number"
+        label={locale.confirmPhoneNumberLabel}
+        variant="box"
+        centered={false}
+      ></TextInput>
+
+</form>
+----
+
+##### Define the form data schema
+
+----
+function getSchema(locale: any) {
+  return {
+    phoneNumber: {
+      required: locale.validation.phoneNumber.required,
+      validate: {
+        // functions return true if value passes validation, otherwise it returns a string with the validation message
+        // validateFn: (val: string) => true | string
+        isSequence: (val: string) =>
+          val.length !== 10 ||
+          isNumberSequence(val, locale.validation.phoneNumber.sequence),
+        startsWithOneOrZero: (val: string) =>
+          isNumberThatStartsWithOneOrZero(
+            val,
+            locale.validation.phoneNumber.startsWithOneOrZero,
+          ),
+        startsWithSame: (val: string) =>
+          isNumberThatStartsWithRepeatingNumber(
+            val,
+            locale.validation.phoneNumber.startsRepeating,
+          ),
+        minLen: (val: string) =>
+          isStringMinimumLength(
+            10,
+            val,
+            locale.validation.phoneNumber.phoneNumberLength,
+          ),
+      },
+      maxLength: {
+        value: 10,
+        message: locale.validation.phoneNumber.phoneNumberLength,
+      },
+    },
+    confirmPhoneNumber: {
+      required: locale.validation.confirmPhoneNmber.required,
+      validate: {
+        isSameAs: (val: string, form: AddPhoneForm) =>
+          isStringSameAs(
+            val,
+            form.phoneNumber,
+            locale.validation.confirmPhoneNmber.mustMatch,
+          ),
+      },
+    },
+  };
+}
+
+----
+
+##### Define the typescript type definition for the form fields
+
+----
+export interface AddPhoneForm {
+  phoneNumber: string;
+  confirmPhoneNumber: string;
+}
+----
+
+##### Link the validation rules, schema using react-hook-form register API, error handler, event trigger  with the html form level. (Continuation of step 3)
+----
+        <TextInput
+          data-testid="id-phone-number"
+          label={locale.phoneNumberLabel}
+          errorMessagePrefix="Error"
+          errorMessage={
+            (errors.phoneNumber && errors.phoneNumber.message) || ''
+          }
+          {...register('phoneNumber', schema.phoneNumber)}
+          onBlur={() => {
+            trigger('phoneNumber');
+          }}
+
+        ></TextInput>
+
+      <TextInput
+        id="phone-confirm"
+        data-testid="id-confirm-phone-number"
+        label={locale.confirmPhoneNumberLabel}
+        errorMessagePrefix="Error"
+        errorMessage={
+          (errors.confirmPhoneNumber && errors.confirmPhoneNumber.message) || ''
+        }
+        {...register('confirmPhoneNumber', schema.confirmPhoneNumber)}
+        onBlur={() => {
+          trigger('confirmPhoneNumber');
+        }}
+  
+      ></TextInput>
+
+----
+
+##### Define the onsubmit handler.
+
+----
+
+----
+
+##### Define mutation call to pass form data to the service layer end point.
+
+----
+
+----
+
+##### Implement the promise mechanism on MUTATE side.
+
+----
+
+----
