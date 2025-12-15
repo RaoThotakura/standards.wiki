@@ -227,17 +227,22 @@ export interface AddPhoneForm {
     console.log(errors, e);
   };
 
+ const { addPhoneNumber, isLoading } = useAddPhone();
+ const onSubmit = (data: AddPhoneForm, event: any) => {
+    event.preventDefault();
+    addPhoneNumber(data.phoneNumber);
+  };
+----
+
+##### Consume the onsubmit and on error handler at the component level
+
+----
  <AddPhoneNumberForm
    formProps={formProps}
    handleSubmit={handleSubmit(onSubmit,onError)}
    locale={locale}>
  </AddPhoneNumberForm>
 
- const { addPhoneNumber, isLoading } = useAddPhone();
- const onSubmit = (data: AddPhoneForm, event: any) => {
-    event.preventDefault();
-    addPhoneNumber(data.phoneNumber);
-  };
 ----
 
 ##### Implement the on submit mutate handler function as a custom react hook “useAddPhone”
