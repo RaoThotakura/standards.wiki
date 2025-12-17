@@ -73,7 +73,7 @@ import { useForm, UseFormReturn } from ‘react-hook-form';
 import axios from 'axios';
 ----
 
-##### Specify the validation rules
+##### Specify the validation rules (atom)
 ----
   export function isNumberThatStartsWithOneOrZero(
     val: string,
@@ -84,7 +84,7 @@ import axios from 'axios';
   }
 
 ----
-##### Construct HTML form node set.
+##### Construct HTML form node set. (molecule)
 
 ----
 <form onSubmit={handleSubmit}>
@@ -108,7 +108,7 @@ import axios from 'axios';
 </form>
 ----
 
-##### Define the form data schema
+##### Define the form data schema (atom)
 
 ----
 function getSchema(locale: any) {
@@ -159,7 +159,7 @@ function getSchema(locale: any) {
 
 ----
 
-##### Define the typescript type definition for the form fields
+##### Define the typescript type definition for the form fields (atom)
 
 ----
 export interface AddPhoneForm {
@@ -168,7 +168,7 @@ export interface AddPhoneForm {
 }
 ----
 
-##### Link the validation rules, schema using react-hook-form register API, error handler, event trigger  with the html form level. (Continuation of step 3)
+##### Link the validation rules, schema using react-hook-form register API, error handler, event trigger  with the html form level. (Continuation of step 3) (organism)
 ----
 
 	import {
@@ -220,7 +220,7 @@ export interface AddPhoneForm {
 
 ----
 
-##### Define the onsubmit handler.
+##### Define the onsubmit handler. (atom)
 
 ----
   const onError = (errors: any, e: any) => {
@@ -234,7 +234,7 @@ export interface AddPhoneForm {
   };
 ----
 
-##### Consume the onsubmit and on error handler at the component level
+##### Consume the onsubmit and on error handler at the component level (molecule)
 
 ----
  <AddPhoneNumberForm
@@ -245,7 +245,7 @@ export interface AddPhoneForm {
 
 ----
 
-##### Implement the on submit mutate handler function as a custom react hook “useAddPhone”
+##### Implement the on submit mutate handler function as a custom react hook “useAddPhone” (atom)
 
 ----
   function addPhoneNumber(phoneNumber: string) {
@@ -267,7 +267,7 @@ export interface AddPhoneForm {
   }
 ----
 
-##### Define the axios (XMLHttpRequest) call that would be implemented separately in order to pass form data to the service layer end point.
+##### Define the axios (XMLHttpRequest) call that would be implemented separately in order to pass form data to the service layer end point.(atom)
 
 ----
 function axiosWrapper() {
@@ -293,7 +293,7 @@ function axiosWrapper() {
 
 ----
 
-##### Implement the axis (XMLHttpRequest) call to pass form data to the service layer end point.
+##### Implement the axis (XMLHttpRequest) call to pass form data to the service layer end point. (molecule)
 
 ----
 const executeQueryJson = (serviceConfig: executeQueryTypes) => {
@@ -312,7 +312,7 @@ const addPhone = ({ domainUrl, requestData}: any) => {
 };
 ----
 
-##### Define mutation call that would wrap the axios call in order to pass form data to the service layer end point.
+##### Define mutation call that would wrap the axios call in order to pass form data to the service layer end point. (atom)
 
 ----
 
@@ -323,7 +323,7 @@ const addPhone = ({ domainUrl, requestData}: any) => {
   });
 ----
 
-##### Implement the promise mechanism on MUTATE side.
+##### Implement the promise mechanism on MUTATE side. (molecule)
 
 ----
   // Add call SUCESS handler
