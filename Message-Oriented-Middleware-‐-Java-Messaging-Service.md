@@ -182,7 +182,7 @@ Alternatively, you can use the default ConnectionFactory, which does not specify
 <p class="p1"><i>TransactionTimeout</i></p>
 <p class="p1">JMS transacted Sessions use a chained transaction mode -- a new transaction is begun whenever a transaction is committed or rolled back. Transaction Timeout specifies how many seconds WebLogic Server waits for a transaction to complete before it rolls back the transaction.</p>
 <p class="p1">If you want to supply any of the ConnectionFactory arguments, add the following property:</p>
-<p class="p1">weblogic.jms.connectionFactoryArgs.<i>factoryName</i>=</p>
+<p class="p1">weblogic.jms.connectionFactoryArgs.<i>factoryName</i>=\</p>
 <p class="p1">ClientID=<i>clientID</i>,\ </p>
 <p class="p1">DeliveryMode=<i>mode</i>,\</p>
 <p class="p1">TransactionTimeout=<i>seconds</i></p>
