@@ -66,24 +66,24 @@ Messages sent to a Topic while a client is not listening are never seen by that 
 <p class="p1">A JMS message (javax.jms.Message) contains a set of standard header fields, application-specific properties, and a message body.</p>
 <p class="p1"><strong>Message header fields</strong></p>
 <p class="p1">JMS Messages contain a standard set of headers that are always transmitted with the message. They are available to message consumers that receive messages and some fields can be set by the message producers that send messages.</p>
-<p class="p1">JMSDestination</p>
+<p class="p1"><i>JMSDestination</i></p>
 <p class="p1">The JMSDestination field contains the destination (Queue or Topic name) where the message is to be delivered. The value of the field is set when the message is sent via the client's message producer. Any previous value is ignored.</p>
-<p class="p1">JMSDeliveryMode</p>
+<p class="p1"><i>JMSDeliveryMode</i></p>
 <p class="p1">The JMSDeliveryMode field contains either NON_PERSISTENT or PERSISTENT. NON PERSISTENT messages are not stored in the JMS database, so they can be lost following a failure. A PERSISTENT message is stored in the JMS database when the message is sent. The send operation is not considered successful until the message has been written to the database. A NON_PERSISTENT message is guaranteed to be delivered at most once. A PERSISTENT message is guaranteed to be delivered once, and only once.</p>
-<p class="p1">JMSTimestamp</p>
+<p class="p1"><i>JMSTimestamp</i></p>
 <p class="p1">The JMSTimestamp field contains the time the message was transferred from the client's MessageProducer to WebLogic JMS. The value stored in the field is a Java millis time value. The timestamp is written in the message when WebLogic JMS accepts the message for delivery, which may be later than when the client sends the message.</p>
-<p class="p1">JMSCorrelationID</p>
+<p class="p1"><i>JMSCorrelationID</i></p>
 <p class="p1">The JMSCorrelationID field can be used to link messages. The field can hold a WebLogic JMS message ID, an application-specific string, or a byte array. A common use for this field is to set up requests and responses. When a client sends a message, it remembers its message ID. When a receiving client receives the message, it copies the message ID into the JMSCorrelationID field of a response message that it sends to the first client. All JMS message IDs start with an ID: prefix. If the JMSCorrelationID is used for some other application-specific string, it must not begin with the ID: prefix.</p>
 <p class="p1">The byte[] JMSCorrelationID is available for external JMS providers and is not supported by WebLogic JMS. Calling setJMSCorrelationIDAsBytes) throws a java. lang. UnsupportedOperationException.</p>
-<p class="p1">JMSReplyTo</p>
+<p class="p1"><i>JMSReplyTo</i></p>
 <p class="p1">A client stores a Queue or Topic name in the JMSReplyTo field before sending a message. It is up to the receiving client to decide whether to reply to the message. The JMSReplyTo field can also be NULL, which may have a semantic meaning to the receiving client, such as a notification event.</p>
-<p class="p1">JMSRedelivered</p>
+<p class="p1"><i>JMSRedelivered</i></p>
 <p class="p1">The JMSRedelivered field is only of interest to a receiving client. If set, then JMS may have delivered the Message earlier. It can mean that the client has already received the message, but did not acknowledge it, or that the session's recover method was called to restart the session beginning after the last acknowledged message. See the section on Sessions for more information.</p>
-<p class="p1">JMSType</p>
+<p class="p1"><i>JMSType</i></p>
 <p class="p1">The JMSType field contains the message type identifier set by the sending client. The JMS specification allows some flexibility with this field in order to accommodate diverse JMS providers. Some messaging systems allow applications to formally define message types within the messaging system. For those systems, the JMSType field could contain a message type ID that provides access to the stored type definitions. WebLogic JMS does not restrict the use of this field.</p>
-<p class="p1">JMSExpiration</p>
+<p class="p1"><i>JMSExpiration</i></p>
 <p class="p1">The client can set a time-to-live value on a message when it is sent. WebLogic JMS calculates the JMSExpiration value as the sum of the client's time-to-live and the current GMT. If the client specifies time-to-live as 0, JMSExpiration is set to 0, which means the message never expires.WebLogic JMS periodically scans the JMS database and deletes any persistent messages that have expired, including messages waiting to be delivered to durable subscribers.</p>
-<p class="p1">JMSPriority</p>
+<p class="p1"><i>JMSPriority</i></p>
 <p class="p1">JMS defines ten priority levels, 0 to 9. The lowest priority is 0. The sending client sets the priority level in the JMSPriority field before sending the message. Levels 0-4 are to be considered gradations of normal priority and level 5-9 are to be considered gradations of expedited priority. JMS does not require that JMS providers honor message priority, but only to "do their best." Currently, WebLogic JMS does not honor message priority. However, a simple priority mechanism can be implemented using message property fields.</p>
 <p class="p1"><strong>Message property fields</strong></p>
 <p class="p1">The property fields section of a Message contains additional header fields added by the sending client. The properties are standard Java name/value pairs. The values can be boolean, byte, short, int, long, float, double, and String data types.
@@ -91,26 +91,26 @@ Although message property fields may be used for application-specific purposes, 
 <p class="p1"><strong>Message body</strong></p>
 <p class="p1">The Message body contains the message content. JMS defines six message types:</p>
 
-<p class="p1">javax.jms.Message</p>
+<p class="p1"><i>javax.jms.Message</i></p>
 <p class="p1">Contains only message headers and properties, but no message body. All other message types extend Message.</p>
-<p class="p1">javax.jms.BytesMessage</p>
+<p class="p1"><i>javax.jms.BytesMessage</i></p>
 <p class="p1">Contains a stream of bytes, which must be understood by the sender and receiver. The access methods for this message type are stream-oriented readers and writers based on the java.io.DatalnputStream and java.io.DataOutputStream.</p>
-<p class="p1">javax.jms.StreamMessage</p>
+<p class="p1"><i>javax.jms.StreamMessage</i></p>
 <p class="p1">Similar to a BytesMessage, except that only Java primitive types are written to or read from the stream.</p>
-<p class="p1">javax.jms.ObjectMessage</p>
+<p class="p1"><i>javax.jms.ObjectMessage</i></p>
 <p class="p1">Holds a single serializable Java object.</p>
-<p class="p1">javax.jms.MapMessage</p>
+<p class="p1"><i>javax.jms.MapMessage</i></p>
 <p class="p1">Holds a set of name/value pairs where names are Strings and values are Java primitive types. The pairs can be read sequentially or randomly by specifying a name.</p>
-<p class="p1">javax.jms.TextMessage</p>
+<p class="p1"><i>javax.jms.TextMessage</i></p>
 <p class="p1">Holds a single String. In addition to applications where it is natural to represent messages as text, the TextMessage can carry more complex data represented with XML.</p>
 <p class="p1"><strong>Configuring WebLogic JMS</strong></p>
 <p class="p1">The WebLogic Server has built-in defaults for JMS, so you can use some JMS features without any special configuration. To use persistent messages or durable subscriptions, or to set up custom JMS applications the WebLogic administrator can perform any of these configuration tasks:</p>
 
-<p class="p1">1.Create a database for JMS.</p>
-<p class="p1">2.Define a JDBC connection pool for the IMS database.</p>
-<p class="p1">3.Define connection factories.</p>
-<p class="p1">4.Define JMS Topics and Queues.</p>
-<p class="p1">5.Create database tables for transacted. durable subscribers.</p>
+<p class="p1">1. Create a database for JMS.</p>
+<p class="p1">2. Define a JDBC connection pool for the IMS database.</p>
+<p class="p1">3. Define connection factories.</p>
+<p class="p1">4. Define JMS Topics and Queues.</p>
+<p class="p1">5. Create database tables for transacted. durable subscribers.</p>
 
 <p class="p1">Once these steps are completed, JMS clients can begin sending and receiving messages through the JMS API.</p>
 <p class="p1">You can use the WebLogic Console to perform most of this work. The Console lists JMS objects that have been created, allows you to create factories, Topics, and Queues. You can also initialize a database for JMS, which creates the JMS system tables.</p>
@@ -120,9 +120,33 @@ JMS stores persistent messages in a database, accessed through a JDBC connection
 The JMS connection pool can use any database that you can access through a JDBC driver. WebLogic provides JDBC drivers for Oracle, Microsoft SQL Server, and Informix Dynamic Server. If the database can store Java objects directly (Cloudscape, for example) then JMS stores messages in the database as Java objects. Otherwise, Message objects are serialized and stored in a blob (or database vendor equivalent type) column.
 <p class="p1">Important: If you combine JMS and EJBs in an application, and require operations on both within the same transaction, both must use the same database connection pool. See Using transactions with JMS for more information about developing JMS applications that use transactions.</p>
 
-<p class="p1">
-weblogic.jms.tableNamePrefix=master.dbo.
-would make WebLogic JMS reference master.dbo.JMSMessages rather than JMSMessages when accessing the JMSMessages table. Note that the trailing dot is necessary and the prefix should be of a form that will result in a valid table name when prepended to the JMS table name.
+<p class="p1">The JMS examples are set up to work with the Cloudscape Java database. An evaluation version of Cloudscape is included in your WebLogic distribution and a "demo" database containing the JMS system tables is provided.
+The JMS database contains five system tables, used internally by JMS. You can create the tables using the WebLogic Console or using the utils. Schema utility. The utils. Schema utility is a Java program that takes command line arguments to specify the JDBC driver, database connection information and the name of a file containing the semicolon-terminated SQL Data Definition Language (DDL) commands that create the database tables. By convention, the DDL file has a ddl extension. We have included DDL files for Cloudscape, MSSQL Server, IBM DB2, and Oracle databases.</p>
+<p class="p1">To execute utils. Schema, your CLASSPATH must contain the weblogic/classes directory. Here is the syntax for the utils. Schema command:</p>
+
+<p class="p1">java utils.Schema <i>url JDBC _driver [options] DDL file</i></p>
+ <p class="p1"><i>url</i> The database connection URL. This is a colon-separated URL as defined by the JDBC specification.</p>
+ <p class="p1"><i>JDBC_ driver</i></p>
+<p class="p1">The full package name of the JDBC Driver class.</p>
+ <p class="p1"><i>options</i></p>
+ <p class="p1">If the database requires a username and password, you supply them with options, like this:</p>
+<p class="p1"><i>-u username -p password</i></p>
+<p class="p1">You can also include the -verbose option, which causes utils. Schema to echo the SQL commands as they are executed.</p>
+<p class="p1"><i>DDL file</i></p>
+<p class="p1">The full pathname of a text file containing the SQL commands to execute. Lines beginning with pound signs #) are comments. An SQL command can span several lines and is terminated with a semicolon (;). The weblogic/classes/weblogic/jms/ddl directory contains JMS DDL files for Cloudscape, MSSQL Server, IBM DB2, and Oracle databases. You can copy and edit one of these files if you want to use a different database.</p>
+<p class="p1">Here is a utils.Schema command to create the JMS tables in an Oracle server named DEMO, with the username "scott" and password "tiger":</p>
+<p class="p1">java utils.Schema jdbc:weblogic: oracle:DEMO\</p>
+ <p class="p1">weblogic.jdbc.oci.Driver-u scott -p tiger -verbose\</p>
+<p class="p1">/weblogic/classes/weblogic/jms/ddl/jms_oracle.ddl</p>
+<p class="p1">With the Cloudscape database, no username or password are required. However, the Cloudscape JDBC driver uses the cloudscape.system.home system property to find the directory containing its database files. You supply the value for this property with the -D Java command option. Also, you must have the Cloudscape classes in your CLASSPATH. If you are using the evaluation version of Cloudscape, add weblogic/eval/cloudscape/lib/embeddedJBMS.zip to your CLASSPATH before you execute utils. Schema. Here is the utils. Schema command for Cloudscape:</p>
+<p class="p1">java -Dcloudscape.system.home=/wetlogic/eval/cloudscape/data \</p>
+ <p class="p1">utils.Schema jdbc:cloudscape:demoPool; create-true \</p>
+<p class="p1">COM.cloudscape.core.JDBCDriver -verbose \</p>
+<p class="p1">/weblogic/classes/weblogic/jms/ddl/jms_cloudscape.ddl</p>
+<p class="p1">The Cloudscape JDBC URL specifies the demo database, which is included in the WebLogic distribution. The JMS tables have already been created in this database. Running the utils. Schema command will drop the tables and recreate them. If you are using JMS and EJB together in transactions, you should create the JMS tables in the same database you use for EJB persistence. You define a single JDBC connection pool and then assign both EJB and JMS to that connection pool, as described in the next section.</p>
+<p class="p1">The property, weblogic.jms.tableNamePrefix can be used to specify a prefix that is added to the table name when WebLogic JMS accesses the JMS tables. This is usefull when the DBMS requires a fully qualified name when accessing tables. For example, the following weblogic.properties entry:</p>
+<p class="p1">weblogic.jms.tableNamePrefix=master.dbo.</p>
+<p class="p1">would make WebLogic JMS reference master.dbo.JMSMessages rather than JMSMessages when accessing the JMSMessages table. Note that the trailing dot is necessary and the prefix should be of a form that will result in a valid table name when prepended to the JMS table name.
 <p class="p1">The weblogic.jms.tableNamePrefix can also be used to differentiate the JMS tables of two different WebLogic Servers.
 Therefore allowing the tables to be housed within a single DBMS. For example, server A's weblogic.properties file could contain the entry:</p>
 <p class="p1">weblogic.jms.tableNamePrefix=A</p>
@@ -150,25 +174,25 @@ In this scenerio, server A's JMS would reference A.JMSTableName (for example, AJ
 <p class="p1">The factory Name part of the property is a virtual name for this ConnectionFactory. The jndiName part is the string clients use to look up the ConnectionFactory in JNDI.</p>
 <p class="p1">WebLogic JMS provides two default factories, javax. jms.QueueConnectionFactory and javax.jms. TopicConnectionFactory. Since you can use the default connection factories, you usually do not have to configure connection factories.</p>
 <p class="p1">A ConnectionFactory can, however, be customized with three arguments: ClientID, DeliveryMode, and Transaction Timeout.</p>
-<p class="p1">ClientID</p>
+<p class="p1"><i>ClientID</i></p>
 <p class="p1">The ClientID argument sets the client ID for a durable subscription. Since only one JMS connection can use a durable subscription at a time, you would define a separate ConnectionFactory for each durable client.
 Alternatively, you can use the default ConnectionFactory, which does not specify a ClientID. Then clients can create durable subscriptions by specifying unique client IDs to the createDurableSubscription method.</p>
-<p class="p1">DeliveryMode</p>
+<p class="p1"><i>DeliveryMode</i></p>
 <p class="p1">The delivery mode can be persistent or nonpersistent. When you set the delivery mode to persistent, the messages sent from connections created by the ConnectionFactory are saved in the database by default. You can set the delivery mode on individual Messages, overriding the delivery mode specified for the Connection. a different delivery mode for messages. The delivery mode for Connections created by the the default connection factories is nonpersistent.</p>
-<p class="p1">TransactionTimeout</p>
+<p class="p1"><i>TransactionTimeout</i></p>
 <p class="p1">JMS transacted Sessions use a chained transaction mode -- a new transaction is begun whenever a transaction is committed or rolled back. Transaction Timeout specifies how many seconds WebLogic Server waits for a transaction to complete before it rolls back the transaction.</p>
 <p class="p1">If you want to supply any of the ConnectionFactory arguments, add the following property:</p>
-<p class="p1">weblogic.jms.connectionFactoryArgs.factoryName=</p>
-<p class="p1">ClientID-clientID,\ </p>
-<p class="p1">DeliveryMode=mode,\</p>
-<p class="p1">TransactionTimeout=seconds</p>
+<p class="p1">weblogic.jms.connectionFactoryArgs.<i>factoryName</i>=</p>
+<p class="p1">ClientID=<i>clientID</i>,\ </p>
+<p class="p1">DeliveryMode=<i>mode</i>,\</p>
+<p class="p1">TransactionTimeout=<i>seconds</i></p>
 <p class="p1">The factoryName has the same value as in the associated weblogic.jms.connectionFactoryName property.</p>
 <p class="p1"><strong>Define JMS Queues and Topics</strong></p>
 <p class="p1">The JMS Queues and Topics that clients access may be defined in the weblogic.properties file with weblogic.jms.queue and weblogic.jms.topic properties. (You can also define them with JMS APIs or in the WebLogic Console.) Here is the syntax for these properties:</p>
-<p class="p1">weblogic.jms.queue.queueName=jndiName</p>
-<p class="p1">weblogic.jms.topic.topicName=jndiName</p>
-<p class="p1">The queue Name or topicName part is the name of the Queue or Topic property. The jndiName is the string that clients use to look up the Queue or Topic in the JNDI namespace.</p>
-<p class="p1">The Queue and Topic used by several of the JMS examples are added to the JNDI namespace by default. The jndiName of the example Queue is javax.jms.exampleQueue. The jndiName of the example Topic is javax.jms.example Topic.</p>
+<p class="p1">weblogic.jms.queue.<i>queueName=jndiName</i></p>
+<p class="p1">weblogic.jms.topic.<i>topicName=jndiName</i></p>
+<p class="p1">The <i>queueName</i> or <i>topicName</i> part is the name of the Queue or Topic property. The <i>jndiName</i> is the string that clients use to look up the Queue or Topic in the JNDI namespace.</p>
+<p class="p1">The Queue and Topic used by several of the JMS examples are added to the JNDI namespace by default. The <i>jndiName</i> of the example Queue is javax.jms.exampleQueue. The <i>jndiName</i> of the example Topic is javax.jms.example Topic.</p>
 <p class="p1"><strong>Create database tables for transacted, durable subscribers</strong></p>
 <p class="p1">This configuration task is relevant, only if your system uses persistent message delivery and may contain multiple, active, transacted, durable subscribers.</p>
 <p class="p1">Internally, WebLogic JMS uses JMSMessageQueue tables to store the state of durable subscribers. By default, WebLogic JMS uses one table for all active durable subscribers. If the DBMS used as the backing store for JMS doesnot support row-level locking, this can lead to deadlocks in the system. MSSQL Server and Cloudscape do not support row-level locking. To avoid deadlocks, you can configure WebLogic JMS to use a separate JMSMessageQueue table for the transacted operations of each active durable subscriber by performing the following steps:</p>
