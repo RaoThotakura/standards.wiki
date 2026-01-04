@@ -107,7 +107,7 @@ Although message property fields may be used for application-specific purposes, 
 <p class="p1">The WebLogic Server has built-in defaults for JMS, so you can use some JMS features without any special configuration. To use persistent messages or durable subscriptions, or to set up custom JMS applications the WebLogic administrator can perform any of these configuration tasks:</p>
 
 <p class="p1">1. Create a database for JMS.</p>
-<p class="p1">2. Define a JDBC connection pool for the IMS database.</p>
+<p class="p1">2. Define a JDBC connection pool for the JMS database.</p>
 <p class="p1">3. Define connection factories.</p>
 <p class="p1">4. Define JMS Topics and Queues.</p>
 <p class="p1">5. Create database tables for transacted. durable subscribers.</p>
@@ -124,9 +124,9 @@ The JMS connection pool can use any database that you can access through a JDBC 
 The JMS database contains five system tables, used internally by JMS. You can create the tables using the WebLogic Console or using the utils. Schema utility. The utils. Schema utility is a Java program that takes command line arguments to specify the JDBC driver, database connection information and the name of a file containing the semicolon-terminated SQL Data Definition Language (DDL) commands that create the database tables. By convention, the DDL file has a ddl extension. We have included DDL files for Cloudscape, MSSQL Server, IBM DB2, and Oracle databases.</p>
 <p class="p1">To execute utils. Schema, your CLASSPATH must contain the weblogic/classes directory. Here is the syntax for the utils. Schema command:</p>
 
-<p class="p1">java utils.Schema <i>url JDBC _driver [options] DDL file</i></p>
+<p class="p1">java utils.Schema <i>url JDBC_driver [options] DDL file</i></p>
  <p class="p1"><i>url</i> The database connection URL. This is a colon-separated URL as defined by the JDBC specification.</p>
- <p class="p1"><i>JDBC_ driver</i></p>
+ <p class="p1"><i>JDBC_driver</i></p>
 <p class="p1">The full package name of the JDBC Driver class.</p>
  <p class="p1"><i>options</i></p>
  <p class="p1">If the database requires a username and password, you supply them with options, like this:</p>
