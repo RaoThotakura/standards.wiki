@@ -3,15 +3,13 @@
 <head>
 
 <meta http-equiv="Content-Style-Type" content="text/css">
-<title></title>
+
 <meta name="Generator" content="Cocoa HTML Writer">
 <meta name="CocoaVersion" content="2575.7">
-<style type="text/css">
-p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-</style>
+
 </head>
 <body>
-<p class="p1">I. Introduction</p>
+<p class="p1"><strong>I. Introduction</strong></p>
 <p class="p1"><strong>WebLogic JMS overview</strong></p>
 <p class="p1">Java Message Service (JMS) allows Java programs to exchange messages with other Java programs sharing a messaging system. A messaging system accepts messages from "producer" clients and delivers them to "consumer" clients.</p>
 <p class="p1">Messaging systems, sometimes called Message-Oriented Middleware (MOM) products, enable Java clients to use their services by supplying a Java layer called a JMS Provider, which implements JMS for the specific product.</p>
