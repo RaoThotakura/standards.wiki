@@ -36,6 +36,39 @@ topic hierarchy | not supported | supported
 <p class="p1">The publish/subscribe messaging model is organized around Topics. TopicPublishers (producers) send messages to a Topic. TopicSubscribers (consumers) retrieve messages from a Topic. Unlike the point-to-point model, many TopicSubscribers can receive the same message.</p>
 <p class="p1">The PTP and pub/sub messaging models are very similar. They are implemented with classes that extend common root classes. For example, the PTP: <i>javax.jms.Queue</i> class and the pub/sub <i>javax.jms.Topic</i> class each extend a common <i>javax.jms.Destination class</i>.</p>
 <p class="p1">A newly created Connection is stopped -- no messages are received until the Connection is started. Typically, the other JMS objects are set up to handle messages before the Connection is started. Messages may be produced on a stopped Connection, but cannot be delivered to a stopped connection.</p>
+
+The object hierarchy is below:
+
+Connection
+	- Session
+		- MessageProducers
+		- MessageConsumers
+QueueConnection
+	- QueueSession
+TopicConnection
+	-TopicSession
+
+<Connection>
+	<Session>
+		<MessageProducer/>
+		<MessageConsumer/>
+	</Session>
+</Connection>
+
+<QueueConnection>
+	<QueueSession>
+		<MessageProducer::QueueSender/>
+		<MessageConsumer::QueueReceiver/>
+		<QueueBrowser/>
+	</QueueSession>
+</QueueConnection>
+<TopicConnection>
+	<TopicSession>
+		<MessageProducer::TopicPublisher>
+		<MessageConsumer::TopicSubscriber/>
+	</TopicSession>
+</TopicConnection>
+
 <p class="p1"><strong>Sessions</strong></p>
 <p class="p1">A JMS Session is a context for producing and consuming messages. A Session creates MessageProducers and MessageConsumers, the objects that transmit and receive messages. A Session can also create a temporary Queue or Topic, which exists only for the duration of the session. Sessions are created by the JMS Connection.QueueConnections create QueueSessions and TopicConnections create TopicSessions.</p>
 <p class="p1">Sessions can be transacted. A transacted Session has one active transaction at a time. Messages sent or received during a transaction are treated as an atomic unit. If the client rolls back the transaction, the messages it received during the transaction are not acknowledged and messages it sent are discarded. When a client commits a transaction, all of the messages received during the transaction are acknowledged by the messaging system and messages it sent are accepted for delivery. JMS can participate in distributed transactions with other Java services that use the Java Transaction Service (JTS), such as EJB. The javadocs for JTS are on the JavaSoft website.
