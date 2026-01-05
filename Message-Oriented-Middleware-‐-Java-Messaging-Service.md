@@ -81,6 +81,14 @@ topic hierarchy | not supported | supported
     public final static String JNDI_FACTORY="weblogic.jndi.WIInitialContextFactory";
     public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
     public final static String TOPIC="javax.jms.exampleTopic"; 
+
+    private TextMessage msg;
+    private TopicConnectionFactory connectionFactory;
+    private TopicConnection connection;
+    private TopicSession session;
+    private TopicSubscriber subscriber;
+    private Topic topic; 
+    private String msgText;
 </code>
 <p class="p1"><strong>MessageProducers and MessageConsumers</strong></p>
 <p class="p1">The Session object creates message senders and receivers attached to Queues and Topics. The message sender/receiver objects are subclassed from the MessageProducer and MessageConsumer classes. A MessageProducer sends messages to a Queue or Topic. A MessageConsumer receives messages from a Queue or Topic. The point-to-point and pub/sub messaging models have different names for these objects, as this table shows:</p>
