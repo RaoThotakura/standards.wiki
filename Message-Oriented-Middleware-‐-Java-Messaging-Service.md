@@ -46,6 +46,11 @@ topic hierarchy | not supported | supported
 <p class="p1">Client programs retrieve Queues and Topics with JNDI. Like ConnectionFactories, Queues and Topics can be configured in the weblogic.properties file, in the WebLogic Console, or programmatically by using JMS interfaces. As part of their configuration in the weblogic.properties file and in the WebLogic Console, Queues and Topics are automatically bound to JNDI names. If configured programmatically, the message destinations must be bound explicitly using the appropriate JNDI interface.</p>
 <p class="p1">Clients can also create temporary Queues and Topics that exist only for the duration of the JMS connection in which they are created.</p>
 <p class="p1">On the client side, Queue and Topic objects are handles to the object on the server. Their only methods simply return their names. To access them for messaging, you create message producers and consumers that attach to them.</p>
+<code>
+    public final static String JNDI_FACTORY="weblogic.jndi.WIInitialContextFactory";
+    public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
+    public final static String TOPIC="javax.jms.exampleTopic"; 
+</code>
 <p class="p1"><strong>MessageProducers and MessageConsumers</strong></p>
 <p class="p1">The Session object creates message senders and receivers attached to Queues and Topics. The message sender/receiver objects are subclassed from the MessageProducer and MessageConsumer classes. A MessageProducer sends messages to a Queue or Topic. A MessageConsumer receives messages from a Queue or Topic. The point-to-point and pub/sub messaging models have different names for these objects, as this table shows:</p>
 
@@ -119,13 +124,6 @@ Although message property fields may be used for application-specific purposes, 
 JMS stores persistent messages in a database, accessed through a JDBC connection pool, which you define in the weblogic.properties file. If you do not use persistent messages, you do not need to assign a connection pool for JMS.
 The JMS connection pool can use any database that you can access through a JDBC driver. WebLogic provides JDBC drivers for Oracle, Microsoft SQL Server, and Informix Dynamic Server. If the database can store Java objects directly (Cloudscape, for example) then JMS stores messages in the database as Java objects. Otherwise, Message objects are serialized and stored in a blob (or database vendor equivalent type) column.
 <p class="p1">Important: If you combine JMS and EJBs in an application, and require operations on both within the same transaction, both must use the same database connection pool. See Using transactions with JMS for more information about developing JMS applications that use transactions.</p>
-
-<code>
-    public final static String JNDI_FACTORY="weblogic.jndi.WIInitialContextFactory";
-    public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
-    public final static String TOPIC="javax.jms.exampleTopic"; 
-</code>
-
 <p class="p1">The JMS examples are set up to work with the Cloudscape Java database. An evaluation version of Cloudscape is included in your WebLogic distribution and a "demo" database containing the JMS system tables is provided.
 The JMS database contains five system tables, used internally by JMS. You can create the tables using the WebLogic Console or using the utils. Schema utility. The utils. Schema utility is a Java program that takes command line arguments to specify the JDBC driver, database connection information and the name of a file containing the semicolon-terminated SQL Data Definition Language (DDL) commands that create the database tables. By convention, the DDL file has a ddl extension. We have included DDL files for Cloudscape, MSSQL Server, IBM DB2, and Oracle databases.</p>
 <p class="p1">To execute utils. Schema, your CLASSPATH must contain the weblogic/classes directory. Here is the syntax for the utils. Schema command:</p>
