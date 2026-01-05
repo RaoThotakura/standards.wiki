@@ -120,6 +120,12 @@ JMS stores persistent messages in a database, accessed through a JDBC connection
 The JMS connection pool can use any database that you can access through a JDBC driver. WebLogic provides JDBC drivers for Oracle, Microsoft SQL Server, and Informix Dynamic Server. If the database can store Java objects directly (Cloudscape, for example) then JMS stores messages in the database as Java objects. Otherwise, Message objects are serialized and stored in a blob (or database vendor equivalent type) column.
 <p class="p1">Important: If you combine JMS and EJBs in an application, and require operations on both within the same transaction, both must use the same database connection pool. See Using transactions with JMS for more information about developing JMS applications that use transactions.</p>
 
+<code>
+    public final static String JNDI_FACTORY="weblogic.jndi.WIInitialContextFactory";
+    public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
+    public final static String TOPIC="javax.jms.exampleTopic"; 
+</code>
+
 <p class="p1">The JMS examples are set up to work with the Cloudscape Java database. An evaluation version of Cloudscape is included in your WebLogic distribution and a "demo" database containing the JMS system tables is provided.
 The JMS database contains five system tables, used internally by JMS. You can create the tables using the WebLogic Console or using the utils. Schema utility. The utils. Schema utility is a Java program that takes command line arguments to specify the JDBC driver, database connection information and the name of a file containing the semicolon-terminated SQL Data Definition Language (DDL) commands that create the database tables. By convention, the DDL file has a ddl extension. We have included DDL files for Cloudscape, MSSQL Server, IBM DB2, and Oracle databases.</p>
 <p class="p1">To execute utils. Schema, your CLASSPATH must contain the weblogic/classes directory. Here is the syntax for the utils. Schema command:</p>
