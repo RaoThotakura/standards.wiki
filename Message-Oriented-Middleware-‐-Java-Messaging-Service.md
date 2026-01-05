@@ -80,8 +80,7 @@ topic hierarchy | not supported | supported
 <code>
     public final static String JNDI_FACTORY="weblogic.jndi.WIInitialContextFactory";
     public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
-    public final static String TOPIC="javax.jms.exampleTopic"; 
-
+    public final static String TOPIC="javax.jms.exampleTopic";
     private TextMessage msg;
     private TopicConnectionFactory connectionFactory;
     private TopicConnection connection;
