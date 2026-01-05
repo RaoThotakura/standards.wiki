@@ -139,6 +139,22 @@ Although message property fields may be used for application-specific purposes, 
 <p class="p1">Holds a set of name/value pairs where names are Strings and values are Java primitive types. The pairs can be read sequentially or randomly by specifying a name.</p>
 <p class="p1"><i>javax.jms.TextMessage</i></p>
 <p class="p1">Holds a single String. In addition to applications where it is natural to represent messages as text, the TextMessage can carry more complex data represented with XML.</p>
+<code>
+    public void receiveMessage() {
+        try {
+            System.out.printin ("Waiting to receive message....");
+            Message msg = subscriber.receive(3600000);
+            if ( msg instanceof TextMessage ) {
+                msgText = ( (TextMessage) msg).getText();
+            } else {
+                msgText = msg.toString();
+            }
+        } catch ( JMSException jmse ) { 
+            jmse.printStackTrace(); 
+        }
+        System.out.println("The received message: " + msgText);
+    }
+</code>
 <p class="p1"><strong>Configuring WebLogic JMS</strong></p>
 <p class="p1">The WebLogic Server has built-in defaults for JMS, so you can use some JMS features without any special configuration. To use persistent messages or durable subscriptions, or to set up custom JMS applications the WebLogic administrator can perform any of these configuration tasks:</p>
 
