@@ -41,6 +41,37 @@ topic hierarchy | not supported | supported
 <p class="p1">Sessions can be transacted. A transacted Session has one active transaction at a time. Messages sent or received during a transaction are treated as an atomic unit. If the client rolls back the transaction, the messages it received during the transaction are not acknowledged and messages it sent are discarded. When a client commits a transaction, all of the messages received during the transaction are acknowledged by the messaging system and messages it sent are accepted for delivery. JMS can participate in distributed transactions with other Java services that use the Java Transaction Service (JTS), such as EJB. The javadocs for JTS are on the JavaSoft website.
 <p class="p1">To guarantee that messages are delivered, Sessions retain received messages until the receiving client acknowledges them. When a Session is transacted, the acknowledgement is automatic -- a side effect of committing the transaction.
 <p class="p1">In non-transacted Sessions, the client creating the Session selects one of three acknowledgement modes.</p> <p class="p1">The most efficient in terms of resource usage is <strong>DUPS_OK_ACKNOWLEDGE</strong>, which allows the session to "lazily" acknowledge receipt on behalf of the client.This mode can result in duplicate messages if there is a failure and you should avoid it if your application is not able to handle duplicates. </p><p class="p1">If you create a Session with <strong>AUTO_ACKNOWLEDGE</strong>, the Session acknowledges receipt of a message when the client method that receives the message has returned from processing it.</p><p class="p1"> A Session created with <strong>CLIENT_ACKNOWLEDGE</strong> relies on the client to call an acknowledge method on a received message. Once this method is called, the Session acknowledges all messages received since the last acknowledgement. This allows the client to receive and process a batch of messages and then acknowledge them all with one call.</p>
+<code>
+    public void init (Context ctx, String topicName) throws NamingException, JMSException {
+        connectionFactory = (TopicConnectionFactory) ctx.lookup(JMS_FACTORY);
+        connection = connectionFactory.createTopicConnection() ;
+        connection.setClientID("trader");
+        session = connection.createTopicSession(false, Session.AUTO_ACKNOWLEDGE);
+        try {
+            topic = (Topic) ctx.lookup(topicName);
+        } catch (NamingException ne) {
+            topic = session.createTopic(topicName);
+            ctx.bind (topicName, topic);
+        }
+        subscriber = session.createDurableSubscriber(topic, "trader");
+        connection.start();
+    }
+    private static InitialContext getInitialContext () throws NamingException {
+        InitialContext ic = null;
+        Hashtable env = new Hashtable();
+        env.put(Context.INITIAL_CONTEXT_FACTORY, JNDI_FACTORY);
+        env.put(Context.PROVIDER_URL, "http://venus.planet.raosystems.com: 7001");
+        env.put(Context.SECURITY_PRINCIPAL, "system"); 
+        env.put(Context.SECURITY_CREDENTIALS, "password");
+        try {
+            ic = new InitialContext(env);
+        } catch (NamingException ne) {
+            System.out.println("JNDI Exception: ");
+            ne.printStackTrace();
+        }
+        return ic;
+    }
+</code>
 <p class="p1"><strong>Destinations - Queues and Topics</strong></p>
 <p class="p1">JMS Queues and Topics extend javax.jms.Destination. Queues manage messages for the point-to-point messaging model and Topics manage messages for the publish/subscribe model.</p>
 <p class="p1">Client programs retrieve Queues and Topics with JNDI. Like ConnectionFactories, Queues and Topics can be configured in the weblogic.properties file, in the WebLogic Console, or programmatically by using JMS interfaces. As part of their configuration in the weblogic.properties file and in the WebLogic Console, Queues and Topics are automatically bound to JNDI names. If configured programmatically, the message destinations must be bound explicitly using the appropriate JNDI interface.</p>
