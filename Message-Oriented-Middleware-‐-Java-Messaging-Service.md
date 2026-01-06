@@ -48,26 +48,26 @@ QueueConnection
 TopicConnection
 	-TopicSession
 
-<Connection>
-	<Session>
-		<MessageProducer/>
-		<MessageConsumer/>
-	</Session>
-</Connection>
+&lt;Connection&gt;
+	&lt;Session&gt;
+		&lt;MessageProducer/&gt;
+		&lt;MessageConsumer/&gt;
+	&lt;/Session&gt;
+&lt;/Connection&gt;
 
-<QueueConnection>
-	<QueueSession>
-		<MessageProducer::QueueSender/>
-		<MessageConsumer::QueueReceiver/>
-		<QueueBrowser/>
-	</QueueSession>
-</QueueConnection>
-<TopicConnection>
-	<TopicSession>
-		<MessageProducer::TopicPublisher>
-		<MessageConsumer::TopicSubscriber/>
-	</TopicSession>
-</TopicConnection>
+&lt;QueueConnection&gt;
+	&lt;QueueSession&gt;
+		&lt;MessageProducer::QueueSender/&gt;
+		&lt;MessageConsumer::QueueReceiver/&gt;
+		&lt;QueueBrowser/&gt;
+	&lt;/QueueSession&gt;
+&lt;/QueueConnection&gt;
+&lt;TopicConnection&gt;
+	&lt;TopicSession&gt;
+		&lt;MessageProducer::TopicPublisher&gt;
+		&lt;MessageConsumer::TopicSubscriber/&gt;
+	&lt;/TopicSession&gt;
+&lt;/TopicConnection&gt;
 
 <p class="p1"><strong>Sessions</strong></p>
 <p class="p1">A JMS Session is a context for producing and consuming messages. A Session creates MessageProducers and MessageConsumers, the objects that transmit and receive messages. A Session can also create a temporary Queue or Topic, which exists only for the duration of the session. Sessions are created by the JMS Connection.QueueConnections create QueueSessions and TopicConnections create TopicSessions.</p>
