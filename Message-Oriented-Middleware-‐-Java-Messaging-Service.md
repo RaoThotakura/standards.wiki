@@ -48,12 +48,12 @@ QueueConnection
 TopicConnection
 	-TopicSession
 
-&lt;Connection&gt;
-	&lt;Session&gt;
-		&lt;MessageProducer/&gt;
-		&lt;MessageConsumer/&gt;
-	&lt;/Session&gt;
-&lt;/Connection&gt;
+&lt;Connection&gt;\n
+	&lt;Session&gt;\n
+		&lt;MessageProducer/&gt;\n
+		&lt;MessageConsumer/&gt;\n
+	&lt;/Session&gt;\n
+&lt;/Connection&gt;\n
 
 &lt;QueueConnection&gt;
 	&lt;QueueSession&gt;
