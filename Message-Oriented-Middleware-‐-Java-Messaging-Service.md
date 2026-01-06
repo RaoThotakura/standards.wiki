@@ -40,20 +40,15 @@ topic hierarchy | not supported | supported
 The object hierarchy is below:
 
 Connection
-
-	- Session
-
-		- MessageProducers
-
-		- MessageConsumers
+ - Session
+   - MessageProducers
+   - MessageConsumers
 
 QueueConnection
-
-	- QueueSession
+ - QueueSession
 
 TopicConnection
-
-	-TopicSession
+ - TopicSession
 
 <code>
 &lt;Connection&gt;
@@ -62,15 +57,19 @@ TopicConnection
         &lt;MessageConsumer/&gt;
     &lt;/Session&gt;
 &lt;/Connection&gt;
+</code>
 
+<code>
 &lt;QueueConnection&gt;
     &lt;QueueSession&gt;
-	&lt;MessageProducer::QueueSender/&gt;
-	&lt;MessageConsumer::QueueReceiver/&gt;
-	&lt;QueueBrowser/&gt;
+        &lt;MessageProducer::QueueSender/&gt;
+        &lt;MessageConsumer::QueueReceiver/&gt;
+        &lt;QueueBrowser/&gt;
     &lt;/QueueSession&gt;
 &lt;/QueueConnection&gt;
+</code>
 
+<code>
 &lt;TopicConnection&gt;
     &lt;TopicSession&gt;
         &lt;MessageProducer::TopicPublisher/&gt;
@@ -78,6 +77,7 @@ TopicConnection
     &lt;/TopicSession&gt;
 &lt;/TopicConnection&gt;
 </code>
+
 
 <p class="p1"><strong>Sessions</strong></p>
 <p class="p1">A JMS Session is a context for producing and consuming messages. A Session creates MessageProducers and MessageConsumers, the objects that transmit and receive messages. A Session can also create a temporary Queue or Topic, which exists only for the duration of the session. Sessions are created by the JMS Connection.QueueConnections create QueueSessions and TopicConnections create TopicSessions.</p>
