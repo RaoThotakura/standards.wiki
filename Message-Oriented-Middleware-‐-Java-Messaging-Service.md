@@ -78,7 +78,6 @@ TopicConnection
 &lt;/TopicConnection&gt;
 </code>
 
-<p class="p1"/>
 <p class="p1"><strong>Sessions</strong></p>
 <p class="p1">A JMS Session is a context for producing and consuming messages. A Session creates MessageProducers and MessageConsumers, the objects that transmit and receive messages. A Session can also create a temporary Queue or Topic, which exists only for the duration of the session. Sessions are created by the JMS Connection.QueueConnections create QueueSessions and TopicConnections create TopicSessions.</p>
 <p class="p1">Sessions can be transacted. A transacted Session has one active transaction at a time. Messages sent or received during a transaction are treated as an atomic unit. If the client rolls back the transaction, the messages it received during the transaction are not acknowledged and messages it sent are discarded. When a client commits a transaction, all of the messages received during the transaction are acknowledged by the messaging system and messages it sent are accepted for delivery. JMS can participate in distributed transactions with other Java services that use the Java Transaction Service (JTS), such as EJB. The javadocs for JTS are on the JavaSoft website.
