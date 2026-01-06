@@ -119,18 +119,7 @@ TopicConnection
 <p class="p1">Client programs retrieve Queues and Topics with JNDI. Like ConnectionFactories, Queues and Topics can be configured in the weblogic.properties file, in the WebLogic Console, or programmatically by using JMS interfaces. As part of their configuration in the weblogic.properties file and in the WebLogic Console, Queues and Topics are automatically bound to JNDI names. If configured programmatically, the message destinations must be bound explicitly using the appropriate JNDI interface.</p>
 <p class="p1">Clients can also create temporary Queues and Topics that exist only for the duration of the JMS connection in which they are created.</p>
 <p class="p1">On the client side, Queue and Topic objects are handles to the object on the server. Their only methods simply return their names. To access them for messaging, you create message producers and consumers that attach to them.</p>
-<code>
-    public final static String JNDI_FACTORY="weblogic.jndi.WIInitialContextFactory";
-    public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
-    public final static String TOPIC="javax.jms.exampleTopic";
-    private TextMessage msg;
-    private TopicConnectionFactory connectionFactory;
-    private TopicConnection connection;
-    private TopicSession session;
-    private TopicSubscriber subscriber;
-    private Topic topic; 
-    private String msgText;
-</code>
+
 <p class="p1"><strong>MessageProducers and MessageConsumers</strong></p>
 <p class="p1">The Session object creates message senders and receivers attached to Queues and Topics. The message sender/receiver objects are subclassed from the MessageProducer and MessageConsumer classes. A MessageProducer sends messages to a Queue or Topic. A MessageConsumer receives messages from a Queue or Topic. The point-to-point and pub/sub messaging models have different names for these objects, as this table shows:</p>
 
@@ -266,13 +255,29 @@ In this scenerio, server A's JMS would reference A.JMSTableName (for example, AJ
 <p class="p1">The name of the connection pool is "demoPool." The url parameter gives the JDBC driver's connection URL. "demo" is the name of the Cloudscape database you created for JMS. The driver parameter specifies the JDBC driver class, which must be in the CLASSPATH of the WebLogic Server. This connection pool is created when the WebLogic Server starts, with one active database connection. As more connections are required, connections are added to the pool 2 at a time until the maximum of 5 connections is reached.
 <p class="p1">The weblogic.allow property permits all users to get connections from the connection pool. You can restrict this access control list (ACL) if you choose. The WebLogic "system" user and any user who sends JMS messages must be included in the list.</p>
 <p class="p1"><strong>Define JMS Connection Factories, Queues, and Topics</strong></p>
-<p class="p1">ConnectionFactories allow JMS clients to create JMS connections. They are configurable so that they create connections with predefined attributes. The JMS specification classifies ConnectionF actories, Queues, and Topics as
+<p class="p1">ConnectionFactories allow JMS clients to create JMS connections. They are configurable so that they create connections with predefined attributes. The JMS specification classifies ConnectionFactories, Queues, and Topics as
 "administered" objects. They are configured by the messaging system administrator and added to the JNDI namespace to allow access to JMS clients.</p>
 <p class="p1">To define a WebLogic JMS ConnectionFactory, add a weblogic.jms.connectionFactoryName property:</p>
 <p class="p1">weblogic.jms.connectionFactoryName.factoryName=jndiName</p>
 
+<code>
+    public final static String JNDI_FACTORY="weblogic.jndi.WIInitialContextFactory";
+    public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
+</code>
+
 <p class="p1">The factory Name part of the property is a virtual name for this ConnectionFactory. The jndiName part is the string clients use to look up the ConnectionFactory in JNDI.</p>
-<p class="p1">WebLogic JMS provides two default factories, javax. jms.QueueConnectionFactory and javax.jms. TopicConnectionFactory. Since you can use the default connection factories, you usually do not have to configure connection factories.</p>
+<p class="p1">WebLogic JMS provides two default factories, javax.jms.QueueConnectionFactory and javax.jms.TopicConnectionFactory. Since you can use the default connection factories, you usually do not have to configure connection factories.</p>
+<code>
+    public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
+    public final static String TOPIC="javax.jms.exampleTopic";
+    private TextMessage msg;
+    private TopicConnectionFactory connectionFactory;
+    private TopicConnection connection;
+    private TopicSession session;
+    private TopicSubscriber subscriber;
+    private Topic topic; 
+    private String msgText;
+</code>
 <p class="p1">A ConnectionFactory can, however, be customized with three arguments: ClientID, DeliveryMode, and Transaction Timeout.</p>
 <p class="p1"><i>ClientID</i></p>
 <p class="p1">The ClientID argument sets the client ID for a durable subscription. Since only one JMS connection can use a durable subscription at a time, you would define a separate ConnectionFactory for each durable client.
