@@ -192,9 +192,20 @@ Although message property fields may be used for application-specific purposes, 
         }
         System.out.println("The received message: " + msgText);
     }
+
+    private TextMessage msg;
+    private String msgText;
+
 </code>
 <p class="p1"><strong>Configuring WebLogic JMS</strong></p>
 <p class="p1">The WebLogic Server has built-in defaults for JMS, so you can use some JMS features without any special configuration. To use persistent messages or durable subscriptions, or to set up custom JMS applications the WebLogic administrator can perform any of these configuration tasks:</p>
+
+<code>
+    public final static String TOPIC="javax.jms.exampleTopic";
+    private TopicConnection connection;
+    private TopicSession session;
+    private TopicSubscriber subscriber;
+</code>
 
 <p class="p1">1. Create a database for JMS.</p>
 <p class="p1">2. Define a JDBC connection pool for the JMS database.</p>
@@ -268,7 +279,6 @@ In this scenerio, server A's JMS would reference A.JMSTableName (for example, AJ
 <p class="p1">The factory Name part of the property is a virtual name for this ConnectionFactory. The jndiName part is the string clients use to look up the ConnectionFactory in JNDI.</p>
 <p class="p1">WebLogic JMS provides two default factories, javax.jms.QueueConnectionFactory and javax.jms.TopicConnectionFactory. Since you can use the default connection factories, you usually do not have to configure connection factories.</p>
 <code>
-    public final static String JMS_FACTORY="javax.jms.TopicConnectionFactory";
     public final static String TOPIC="javax.jms.exampleTopic";
     private TextMessage msg;
     private TopicConnectionFactory connectionFactory;
@@ -296,11 +306,15 @@ Alternatively, you can use the default ConnectionFactory, which does not specify
 <p class="p1">The JMS Queues and Topics that clients access may be defined in the weblogic.properties file with weblogic.jms.queue and weblogic.jms.topic properties. (You can also define them with JMS APIs or in the WebLogic Console.) Here is the syntax for these properties:</p>
 <p class="p1">weblogic.jms.queue.<i>queueName=jndiName</i></p>
 <p class="p1">weblogic.jms.topic.<i>topicName=jndiName</i></p>
+<code>
+    public final static String TOPIC="javax.jms.exampleTopic";
+    private Topic topic; 
+</code>
 <p class="p1">The <i>queueName</i> or <i>topicName</i> part is the name of the Queue or Topic property. The <i>jndiName</i> is the string that clients use to look up the Queue or Topic in the JNDI namespace.</p>
 <p class="p1">The Queue and Topic used by several of the JMS examples are added to the JNDI namespace by default. The <i>jndiName</i> of the example Queue is <i>javax.jms.exampleQueue</i>. The <i>jndiName</i> of the example Topic is <i>javax.jms.exampleTopic.</i></p>
 <p class="p1"><strong>Create database tables for transacted, durable subscribers</strong></p>
 <p class="p1">This configuration task is relevant, only if your system uses persistent message delivery and may contain multiple, active, transacted, durable subscribers.</p>
-<p class="p1">Internally, WebLogic JMS uses JMSMessageQueue tables to store the state of durable subscribers. By default, WebLogic JMS uses one table for all active durable subscribers. If the DBMS used as the backing store for JMS doesnot support row-level locking, this can lead to deadlocks in the system. MSSQL Server and Cloudscape do not support row-level locking. To avoid deadlocks, you can configure WebLogic JMS to use a separate JMSMessageQueue table for the transacted operations of each active durable subscriber by performing the following steps:</p>
+<p class="p1">Internally, WebLogic JMS uses JMSMessageQueue tables to store the state of durable subscribers. By default, WebLogic JMS uses one table for all active durable subscribers. If the DBMS used as the backing store for JMS does not support row-level locking, this can lead to deadlocks in the system. MSSQL Server and Cloudscape do not support row-level locking. To avoid deadlocks, you can configure WebLogic JMS to use a separate JMSMessageQueue table for the transacted operations of each active durable subscriber by performing the following steps:</p>
 <p class="p1">1.Create additional JMSMessageQueue tables in the database.</p>
 <p class="p1">2.Define the maximum number of active, transacted, durable subscribers within the weblogic.properties file.</p>
 <p class="p1"><strong>Create additional JMSMessageQueue tables</strong></p>
