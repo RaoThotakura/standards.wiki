@@ -57,28 +57,26 @@ TopicConnection
 
 <code>
 &lt;Connection&gt;
-	&lt;Session&gt;
-		&lt;MessageProducer/&gt;
-		&lt;MessageConsumer/&gt;
-	&lt;/Session&gt;
+    &lt;Session&gt;
+        &lt;MessageProducer/&gt;
+        &lt;MessageConsumer/&gt;
+    &lt;/Session&gt;
 &lt;/Connection&gt;
 
-
 &lt;QueueConnection&gt;
-	&lt;QueueSession&gt;
-		&lt;MessageProducer::QueueSender/&gt;
-		&lt;MessageConsumer::QueueReceiver/&gt;
-		&lt;QueueBrowser/&gt;
-	&lt;/QueueSession&gt;
+    &lt;QueueSession&gt;
+	&lt;MessageProducer::QueueSender/&gt;
+	&lt;MessageConsumer::QueueReceiver/&gt;
+	&lt;QueueBrowser/&gt;
+    &lt;/QueueSession&gt;
 &lt;/QueueConnection&gt;
 
 &lt;TopicConnection&gt;
-	&lt;TopicSession&gt;
-		&lt;MessageProducer::TopicPublisher/&gt;
-		&lt;MessageConsumer::TopicSubscriber/&gt;
-	&lt;/TopicSession&gt;
+    &lt;TopicSession&gt;
+        &lt;MessageProducer::TopicPublisher/&gt;
+        &lt;MessageConsumer::TopicSubscriber/&gt;
+    &lt;/TopicSession&gt;
 &lt;/TopicConnection&gt;
-
 </code>
 
 <p class="p1"><strong>Sessions</strong></p>
